@@ -1,0 +1,16 @@
+.tunnel {
+  height: 100vh;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  position: relative;
+}
+.tunnel .card {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(80vw, 900px);
+  height: 60vh;
+  backface-visibility: hidden;
+  /* für den "Boden-Platten"-Look aus dem Screenshot: */
+  /* transform: rotateX(65deg); */
+}
