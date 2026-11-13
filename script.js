@@ -1,22 +1,36 @@
-const cards = gsap.utils.toArray(".tunnel .card");
-const gap = 800;
+gsap.registerPlugin(ScrollTrigger);
 
-gsap.set(cards, { xPercent: -50, yPercent: -50 });
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cards = gsap.utils.toArray(".c-card");
 
-ScrollTrigger.create({
-  trigger: ".tunnel",
-  start: "top top",
-  end: "+=" + cards.length * 1200,
-  pin: true,
-  scrub: true,
-  onUpdate: (self) => {
-    const shift = self.progress * cards.length * gap;
-    cards.forEach((card, i) => {
-      const z = -i * gap + shift;           // Position in der Tiefe
-      const opacity = z > 0
-        ? gsap.utils.clamp(0, 1, 1 - z / 400)           // vorne: ausblenden
-        : gsap.utils.clamp(0, 1, 1 + z / (gap * 2.5));  // hinten: einblenden
-      gsap.set(card, { z, opacity });
+if (!reduceMotion) {
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    if (!next) return; // letzte Karte bleibt stehen
+
+    // 1) Karte oben festhalten, bis die nächste Karte oben ankommt
+    ScrollTrigger.create({
+      trigger: card,
+      start: "top top",
+      endTrigger: next,
+      end: "top top",
+      pin: true,
+      pinSpacing: false
     });
-  }
-});
+
+    // 2) Während die nächste Karte hochfährt: alte Karte schrumpft, kippt und verschwindet
+    gsap.to(card, {
+      scale: 0.6,
+      rotationX: -12,
+      yPercent: -6,
+      opacity: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: next,
+        start: "top bottom",
+        end: "top top",
+        scrub: 0.5
+      }
+    });
+  });
+}
