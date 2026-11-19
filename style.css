@@ -1,13 +1,58 @@
+/* =========================================================
+   BASIS (beide Seiten)
+   ========================================================= */
+:root {
+  --bg: #8e8b88;
+  --ink: #111;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 5vw 22px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav a:nth-child(1) { justify-self: start; }
+.nav a:nth-child(3) { justify-self: end; }
+.nav a:hover,
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================================
+   GALERIE (index.html)
+   ========================================================= */
+html.gallery,
+html.gallery body {
   height: 100%;
-  background: #4e2760;             /* Violett wie im Screenshot */
-  overflow: hidden;
+  overflow: hidden;                /* die Seite scrollt nicht, nur die Galerie */
   overscroll-behavior: none;
 }
 
@@ -24,14 +69,119 @@ html, body {
   inset: 0;
 }
 
-/* Größe und Margins setzt das Skript */
+/* Bild = Link. Größe und Margins setzt das Skript */
 .tile {
   position: absolute;
   top: 50%;
   left: 50%;
-  object-fit: cover;
+  display: block;
   transform-origin: 50% 50%;
-  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;            /* der Link bekommt den Klick */
   user-select: none;
   -webkit-user-drag: none;
+}
+
+/* =========================================================
+   PROJEKTSEITE (projekt.html)
+   ========================================================= */
+html.project .nav {
+  background: var(--bg);
+}
+
+.page {
+  padding-top: 68px;               /* Platz für die Navigation */
+}
+
+/* Bildstreifen */
+.strip {
+  display: flex;
+  gap: 8px;
+  height: min(44vw, 74vh);
+}
+.strip img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Textbereich */
+.info {
+  padding: clamp(56px, 11vw, 160px) 5vw clamp(48px, 6vw, 96px);
+}
+
+.info h1 {
+  margin-left: 7.5%;
+  font-size: clamp(2.6rem, 8.2vw, 9rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.info h1 small {
+  margin-left: 0.4em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.meta {
+  margin: clamp(24px, 4vw, 64px) 0 0 17%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.info h2 {
+  margin: clamp(36px, 6vw, 96px) 0 10px 17%;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin-left: 17%;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.credit {
+  margin: clamp(36px, 6vw, 96px) 0 0 17%;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Handy: Streifen wird seitlich wischbar, Text bekommt mehr Breite */
+@media (max-width: 760px) {
+  .strip {
+    height: 110vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip img {
+    flex: 0 0 78vw;
+    scroll-snap-align: start;
+  }
+
+  .info h1,
+  .meta,
+  .info h2,
+  .text,
+  .credit {
+    margin-left: 0;
+  }
+  .info h1 small { display: inline-block; }
 }

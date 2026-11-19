@@ -1,41 +1,50 @@
 /* =========================================================
-   1) BILDER (hier eigene Bilder eintragen)
+   1) BILDER und ZIEL
    ========================================================= */
 const images = [
-  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/zzor.jpeg",
-  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/pincho.jpeg",
-  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/marisa.jpeg",
-  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/vicente.jpeg",
-  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/leoben.jpeg"
+  "bilder/foto-01.jpg",
+  "bilder/foto-02.jpg",
+  "bilder/foto-03.jpg",
+  "bilder/foto-04.jpg",
+  "bilder/foto-05.jpg",
+  "bilder/foto-06.jpg",
+  "bilder/foto-07.jpg",
+  "bilder/foto-08.jpg",
+  "bilder/foto-09.jpg",
+  "bilder/foto-10.jpg"
 ];
+
+const TARGET_PAGE = "projekt.html";   // Seite, die beim Anklicken eines Bildes öffnet
 
 /* =========================================================
    2) EINSTELLUNGEN
    ========================================================= */
-const TILE_H_FACTOR = 0.78;    // Bildhöhe vorne = Fensterhöhe mal Wert
-const TILE_W_FACTOR = 0.275;   // Bildbreite vorne = Fensterbreite mal Wert
-const TILE_W_MOBILE = 0.42;    // dasselbe für schmale Fenster (Handy)
-const Y_SHIFT       = 0.03;    // Bilder leicht nach unten schieben (Platz für eine Leiste oben)
+const RATIO           = 0.75;   // Breite / Höhe der Bilder (Hochformat 3:4)
+const TILE_H_FACTOR   = 0.78;   // Bildhöhe vorne = Fensterhöhe mal Wert
+const MAX_W_DESKTOP   = 0.40;   // Bildbreite höchstens so viel der Fensterbreite
+const MAX_W_MOBILE    = 0.50;   // dasselbe für schmale Fenster (Handy)
+const MARGIN_FACTOR   = 0.05;   // Rand links/rechts (Anteil der Fensterbreite)
+const Y_SHIFT         = 0.03;   // Bilder leicht nach unten (Platz für die Navigation)
 
-const STEP          = 0.2;     // Verkleinerung pro Bild (0.2 = jedes Bild 20 % kleiner als das vorige)
-const CURVE         = 1.5;     // Abstand zur Mitte: größer = Bilder rücken schneller zusammen
-const SCROLL_PER_STEP = 0.6;   // Scrollweg pro Bild, Anteil der Fensterhöhe (kleiner = schneller)
+const STEP            = 0.2;    // Verkleinerung pro Bild (0.2 = jedes Bild 20 % kleiner)
+const CURVE           = 1.5;    // Abstand zur Mitte: größer = Bilder rücken schneller zusammen
+const SCROLL_PER_STEP = 0.6;    // Scrollweg pro Bild (Anteil der Fensterhöhe)
 
-const FADE_FRONT    = 0.8;     // Ausblenden nach vorne (in Bildabständen)
-const MIN_SCALE     = 0.08;    // unter dieser Größe ist ein Bild unsichtbar
+const FADE_FRONT      = 0.8;    // Ausblenden nach vorne (in Bildabständen)
+const MIN_SCALE       = 0.08;   // unter dieser Größe ist ein Bild unsichtbar
+const CLICKABLE_ABOVE = 0.5;    // Bild ist erst ab dieser Deckkraft anklickbar
 
-const WHEEL_SPEED   = 1.2;     // Mausrad und Touchpad
-const TOUCH_SPEED   = 2.2;     // Wischen am Handy
-const SMOOTHING     = 0.08;    // 0.02 = träge, 0.2 = direkt
+const WHEEL_SPEED     = 1.2;    // Mausrad und Touchpad
+const TOUCH_SPEED     = 2.2;    // Wischen am Handy
+const SMOOTHING       = 0.08;   // 0.02 = träge, 0.2 = direkt
 
-// So viele Positionen, dass immer genug Bilder für die Mitte da sind
-const PAIRS = Math.ceil(1 / STEP) + 3;
+const PAIRS = Math.ceil(1 / STEP) + 3;   // genug Positionen für die Mitte
 
 // Werden in layout() aus der Fenstergröße berechnet
 let CENTER_X = 0, STEP_PX = 1;
 
 /* =========================================================
-   3) BILDER ERZEUGEN (links und rechts je eines pro Position)
+   3) BILDER ERZEUGEN (jedes Bild ist ein Link)
    ========================================================= */
 const stage  = document.getElementById("stage");
 const tunnel = document.getElementById("tunnel");
@@ -43,13 +52,19 @@ const tiles  = [];
 
 for (let i = 0; i < PAIRS; i++) {
   [-1, 1].forEach(side => {                 // -1 = links, 1 = rechts
+    const a = document.createElement("a");
+    a.className = "tile";
+    a.href = TARGET_PAGE;
+    a.setAttribute("aria-label", "Open project");
+
     const img = document.createElement("img");
-    img.className = "tile";
+    img.src = images[(i * 2 + (side > 0 ? 1 : 0)) % images.length];
     img.alt = "";
     img.draggable = false;
-    img.src = images[(i * 2 + (side > 0 ? 1 : 0)) % images.length];
-    stage.appendChild(img);
-    tiles.push({ el: img, i, side });
+
+    a.appendChild(img);
+    stage.appendChild(a);
+    tiles.push({ el: a, i, side });
   });
 }
 
@@ -66,11 +81,13 @@ function layout() {
   const W = window.innerWidth;
   const H = window.innerHeight;
 
-  const tileH = H * TILE_H_FACTOR;
-  const tileW = W * (W < 760 ? TILE_W_MOBILE : TILE_W_FACTOR);
+  const maxW  = W * (W < 760 ? MAX_W_MOBILE : MAX_W_DESKTOP);
+  const tileW = Math.min(H * TILE_H_FACTOR * RATIO, maxW);
+  const tileH = tileW / RATIO;
 
-  CENTER_X = W / 2 - tileW / 2;     // vorderes Bild berührt genau den Bildschirmrand
-  STEP_PX  = H * SCROLL_PER_STEP;   // Scrollweg für ein Bild
+  // Das vorderste Bild sitzt mit dem gewünschten Rand am Bildschirmrand
+  CENTER_X = W / 2 - W * MARGIN_FACTOR - tileW / 2;
+  STEP_PX  = H * SCROLL_PER_STEP;
 
   tiles.forEach(({ el }) => {
     el.style.width      = tileW + "px";
@@ -93,7 +110,7 @@ window.addEventListener("resize", () => {
 /* =========================================================
    6) RENDER: Größe und Position jedes Bildes berechnen
    ========================================================= */
-const mod = (a, n) => ((a % n) + n) % n;     // Modulo, auch bei negativen Zahlen
+const mod = (a, n) => ((a % n) + n) % n;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 function render(offset) {
@@ -101,8 +118,7 @@ function render(offset) {
 
   tiles.forEach(({ el, i, side }) => {
 
-    // q = Abstand zur Vorderseite in Bildern: 0 = ganz vorne, wächst Richtung Mitte.
-    // Bereich -1 ... PAIRS-1, danach beginnt es wieder von vorne (Endlosschleife).
+    // q = Abstand zur Vorderseite in Bildern (0 = ganz vorne), Endlosschleife
     const q = mod((PAIRS - 1 - i) - shift + 1, PAIRS) - 1;
 
     // Größe: vorne 1, pro Bild um STEP kleiner
@@ -114,31 +130,28 @@ function render(offset) {
     const opacity   = Math.min(fadeFront, fadeBack);
 
     if (opacity < 0.01) {
-      el.style.visibility = "hidden";        // wird nicht mehr gezeichnet
+      el.style.visibility = "hidden";
       return;
     }
 
-    // Abstand der Bildmitte von der Bildschirmmitte
     const x = side * CENTER_X * Math.pow(s, CURVE);
 
-    el.style.visibility = "visible";
-    el.style.opacity    = opacity;
-    el.style.zIndex     = Math.round(s * 1000);   // größere Bilder liegen vorne
-    el.style.transform  = `translate(${x}px, 0) scale(${s})`;
+    el.style.visibility    = "visible";
+    el.style.opacity       = opacity;
+    el.style.zIndex        = Math.round(s * 1000);        // größere Bilder liegen vorne
+    el.style.pointerEvents = opacity > CLICKABLE_ABOVE ? "auto" : "none";
+    el.style.transform     = `translate(${x}px, 0) scale(${s})`;
   });
 }
 
 /* =========================================================
    7) EINGABE: Scrollen ändert nur das Ziel (target)
    ========================================================= */
-
-// Mausrad und Touchpad
 window.addEventListener("wheel", (e) => {
   e.preventDefault();
   target += e.deltaY * WHEEL_SPEED;
 }, { passive: false });
 
-// Wischen am Handy
 let lastY = null;
 
 tunnel.addEventListener("touchstart", (e) => {
@@ -154,7 +167,6 @@ tunnel.addEventListener("touchmove", (e) => {
 
 tunnel.addEventListener("touchend", () => { lastY = null; });
 
-// Pfeiltasten und Leertaste
 window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown" || e.key === " ") target += STEP_PX * 0.5;
   if (e.key === "ArrowUp") target -= STEP_PX * 0.5;
@@ -166,7 +178,7 @@ window.addEventListener("keydown", (e) => {
 let running = false;
 
 function loop() {
-  current += (target - current) * SMOOTHING;   // 8 % der Reststrecke pro Frame
+  current += (target - current) * SMOOTHING;
   render(current);
 
   if (Math.abs(target - current) > 0.1) {
@@ -190,4 +202,4 @@ function start() {
 /* =========================================================
    9) START
    ========================================================= */
-layout();   // Größen berechnen und Startposition zeichnen
+layout();
