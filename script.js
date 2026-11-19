@@ -1,162 +1,136 @@
 /* =========================================================
-   1) INHALTE
-   Pro Eintrag: Titel, Zielseite und mehrere Frames (Hover-Animation)
+   1) BILDER (hier eigene Bilder eintragen)
    ========================================================= */
-const items = [
-  {
-    title: "Zzor / Bass",
-    href: "raum.html?p=zzor",
-    frames: ["bilder/zzor-1.jpg", "bilder/zzor-2.jpg", "bilder/zzor-3.jpg"]
-  },
-
-  // weitere Personen ...
+const images = [
+  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/zzor.jpeg",
+  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/pincho.jpeg",
+  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/marisa.jpeg",
+  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/vicente.jpeg",
+  "https://www.ats.hugo-salazar.com/wp-content/uploads/2023/04/leoben.jpeg"
 ];
 
 /* =========================================================
    2) EINSTELLUNGEN
    ========================================================= */
-const PAIRS       = 10;            // Anzahl Positionen in der Tiefe (je 2 Bilder)
-const GAP         = 600;           // Tiefenabstand (muss größer als die Bildbreite sein)
-const WALL_X      = 430;           // Abstand der Wände von der Mitte
-const LENGTH      = PAIRS * GAP;   // Gesamtlänge des Tunnels
-const CAMERA      = 400;           // Tiefe, bei der Bilder an der Kamera vorbei sind
-const WHEEL_SPEED = 1.2;           // Mausrad und Touchpad
-const TOUCH_SPEED = 2.2;           // Wischen am Handy
-const SMOOTHING   = 0.08;          // 0.02 = träge, 0.2 = direkt
-const FRAME_MS    = 180;           // Zeit pro Frame beim Hover
+const TILE_H_FACTOR = 0.78;    // Bildhöhe vorne = Fensterhöhe mal Wert
+const TILE_W_FACTOR = 0.275;   // Bildbreite vorne = Fensterbreite mal Wert
+const TILE_W_MOBILE = 0.42;    // dasselbe für schmale Fenster (Handy)
+const Y_SHIFT       = 0.03;    // Bilder leicht nach unten schieben (Platz für eine Leiste oben)
+
+const STEP          = 0.2;     // Verkleinerung pro Bild (0.2 = jedes Bild 20 % kleiner als das vorige)
+const CURVE         = 1.5;     // Abstand zur Mitte: größer = Bilder rücken schneller zusammen
+const SCROLL_PER_STEP = 0.6;   // Scrollweg pro Bild, Anteil der Fensterhöhe (kleiner = schneller)
+
+const FADE_FRONT    = 0.8;     // Ausblenden nach vorne (in Bildabständen)
+const MIN_SCALE     = 0.08;    // unter dieser Größe ist ein Bild unsichtbar
+
+const WHEEL_SPEED   = 1.2;     // Mausrad und Touchpad
+const TOUCH_SPEED   = 2.2;     // Wischen am Handy
+const SMOOTHING     = 0.08;    // 0.02 = träge, 0.2 = direkt
+
+// So viele Positionen, dass immer genug Bilder für die Mitte da sind
+const PAIRS = Math.ceil(1 / STEP) + 3;
+
+// Werden in layout() aus der Fenstergröße berechnet
+let CENTER_X = 0, STEP_PX = 1;
 
 /* =========================================================
-   3) FRAMES VORLADEN (kein Flackern beim ersten Hover)
+   3) BILDER ERZEUGEN (links und rechts je eines pro Position)
    ========================================================= */
-items.forEach(item => {
-  item.frames.forEach(src => {
-    const pre = new Image();
-    pre.src = src;
-  });
-});
-
-/* =========================================================
-   4) KACHELN ERZEUGEN
-   ========================================================= */
-const stage = document.getElementById("stage");
+const stage  = document.getElementById("stage");
 const tunnel = document.getElementById("tunnel");
-const tiles = [];
+const tiles  = [];
 
 for (let i = 0; i < PAIRS; i++) {
   [-1, 1].forEach(side => {                 // -1 = links, 1 = rechts
-    const item = items[(i * 2 + (side > 0 ? 1 : 0)) % items.length];
-
-    const a = document.createElement("a");
-    a.className = "tile";
-    a.href = item.href;
-    a.setAttribute("aria-label", item.title);
-
     const img = document.createElement("img");
-    img.src = item.frames[0];
+    img.className = "tile";
     img.alt = "";
     img.draggable = false;
-
-    a.appendChild(img);
-    stage.appendChild(a);
-
-    const tile = { el: a, img, i, side, frames: item.frames, frame: 0, timer: null };
-    a._tile = tile;                         // vom Element zurück zur Kachel
-    tiles.push(tile);
-
-    // Tastatur: Fokus startet dieselbe Animation wie Hover
-    a.addEventListener("focus", () => startAnim(tile));
-    a.addEventListener("blur",  () => stopAnim(tile));
+    img.src = images[(i * 2 + (side > 0 ? 1 : 0)) % images.length];
+    stage.appendChild(img);
+    tiles.push({ el: img, i, side });
   });
 }
 
 /* =========================================================
-   5) HOVER-ANIMATION (wie ein GIF)
+   4) EINGABE-ZUSTAND (vor layout(), weil layout() current nutzt)
    ========================================================= */
-function startAnim(tile) {
-  if (tile.timer) return;                   // läuft schon
-  tile.timer = setInterval(() => {
-    tile.frame = (tile.frame + 1) % tile.frames.length;
-    tile.img.src = tile.frames[tile.frame];
-  }, FRAME_MS);
-}
-
-function stopAnim(tile) {
-  clearInterval(tile.timer);
-  tile.timer = null;
-  tile.frame = 0;
-  tile.img.src = tile.frames[0];
-}
+let target  = 0;   // wohin die Galerie soll
+let current = 0;   // wo sie gerade ist
 
 /* =========================================================
-   6) HOVER-ERKENNUNG
-   Wir fragen selbst, was unter der Maus liegt. So aktualisiert sich
-   der Hover auch, wenn der Tunnel sich unter einer stillen Maus bewegt.
+   5) LAYOUT: alles aus der Fenstergröße berechnen
    ========================================================= */
-const mouse = { x: -1, y: -1 };
-let hovered = null;
+function layout() {
+  const W = window.innerWidth;
+  const H = window.innerHeight;
 
-function setHovered(tile) {
-  if (tile === hovered) return;
-  if (hovered) stopAnim(hovered);
-  hovered = tile;
-  if (tile) startAnim(tile);
+  const tileH = H * TILE_H_FACTOR;
+  const tileW = W * (W < 760 ? TILE_W_MOBILE : TILE_W_FACTOR);
+
+  CENTER_X = W / 2 - tileW / 2;     // vorderes Bild berührt genau den Bildschirmrand
+  STEP_PX  = H * SCROLL_PER_STEP;   // Scrollweg für ein Bild
+
+  tiles.forEach(({ el }) => {
+    el.style.width      = tileW + "px";
+    el.style.height     = tileH + "px";
+    el.style.marginLeft = (-tileW / 2) + "px";
+    el.style.marginTop  = (-tileH / 2 + H * Y_SHIFT) + "px";
+  });
+
+  render(current);
 }
 
-function updateHover() {
-  if (mouse.x < 0) { setHovered(null); return; }
-  const el = document.elementFromPoint(mouse.x, mouse.y);
-  const link = el && el.closest ? el.closest(".tile") : null;
-  setHovered(link ? link._tile : null);
-}
-
-window.addEventListener("pointermove", (e) => {
-  if (e.pointerType !== "mouse") return;    // Handy hat kein Hover
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-  updateHover();
-});
-
-document.addEventListener("pointerleave", () => {
-  mouse.x = -1;
-  updateHover();
+// Nur bei Breitenänderung neu rechnen (am Handy ändert sich beim Scrollen die Höhe)
+let lastW = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  layout();
 });
 
 /* =========================================================
-   7) RENDER: Position jeder Kachel berechnen
+   6) RENDER: Größe und Position jedes Bildes berechnen
    ========================================================= */
+const mod = (a, n) => ((a % n) + n) % n;     // Modulo, auch bei negativen Zahlen
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
 function render(offset) {
-  tiles.forEach((tile) => {
-    const { el, i, side } = tile;
+  const shift = offset / STEP_PX;            // Scrollstand in Bildabständen
 
-    const p = (((i * GAP + offset) % LENGTH) + LENGTH) % LENGTH;
-    const z = p - (LENGTH - CAMERA);
+  tiles.forEach(({ el, i, side }) => {
 
-    // Hinten schon nach kurzer Strecke voll sichtbar, vorne erst spät ausblenden
-    const fadeIn  = Math.min(1, p / 120);
-    const fadeOut = z > 150 ? Math.max(0, 1 - (z - 150) / 250) : 1;
-    const opacity = Math.min(fadeIn, fadeOut);
+    // q = Abstand zur Vorderseite in Bildern: 0 = ganz vorne, wächst Richtung Mitte.
+    // Bereich -1 ... PAIRS-1, danach beginnt es wieder von vorne (Endlosschleife).
+    const q = mod((PAIRS - 1 - i) - shift + 1, PAIRS) - 1;
 
-    el.style.opacity = opacity;
-    el.style.transform =
-      `translate3d(${side * WALL_X}px, 0, ${z}px) rotateY(${-side * 90}deg)`;
+    // Größe: vorne 1, pro Bild um STEP kleiner
+    const s = 1 - STEP * q;
 
-    // Jede sichtbare Kachel reagiert auf Hover und Klick, egal wie tief sie liegt.
-    // Nur komplett unsichtbare Kacheln werden gesperrt.
-    const interactive = opacity > 0.05;
-    el.style.pointerEvents = interactive ? "auto" : "none";
+    // Vorne ausblenden, in der Mitte einblenden
+    const fadeFront = clamp01((q + FADE_FRONT) / FADE_FRONT);
+    const fadeBack  = clamp01((s - MIN_SCALE) / 0.12);
+    const opacity   = Math.min(fadeFront, fadeBack);
 
-    // Wird eine gehoverte Kachel unsichtbar, die Animation beenden
-    if (!interactive && tile === hovered) setHovered(null);
+    if (opacity < 0.01) {
+      el.style.visibility = "hidden";        // wird nicht mehr gezeichnet
+      return;
+    }
+
+    // Abstand der Bildmitte von der Bildschirmmitte
+    const x = side * CENTER_X * Math.pow(s, CURVE);
+
+    el.style.visibility = "visible";
+    el.style.opacity    = opacity;
+    el.style.zIndex     = Math.round(s * 1000);   // größere Bilder liegen vorne
+    el.style.transform  = `translate(${x}px, 0) scale(${s})`;
   });
-
-  updateHover();
 }
 
 /* =========================================================
-   8) EINGABE: ändert nur das Ziel (target)
+   7) EINGABE: Scrollen ändert nur das Ziel (target)
    ========================================================= */
-let target  = 0;   // wohin der Tunnel soll
-let current = 0;   // wo er gerade ist
 
 // Mausrad und Touchpad
 window.addEventListener("wheel", (e) => {
@@ -182,12 +156,12 @@ tunnel.addEventListener("touchend", () => { lastY = null; });
 
 // Pfeiltasten und Leertaste
 window.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowDown" || e.key === " ") target += 300;
-  if (e.key === "ArrowUp") target -= 300;
+  if (e.key === "ArrowDown" || e.key === " ") target += STEP_PX * 0.5;
+  if (e.key === "ArrowUp") target -= STEP_PX * 0.5;
 });
 
 /* =========================================================
-   9) ANIMATIONSSCHLEIFE: läuft nur, solange sich etwas bewegt
+   8) ANIMATIONSSCHLEIFE: läuft nur, solange sich etwas bewegt
    ========================================================= */
 let running = false;
 
@@ -213,29 +187,7 @@ function start() {
   window.addEventListener(evt, start, { passive: true })
 );
 
-render(0);   // Startposition zeichnen
-
-
 /* =========================================================
-   LEISTE: Daten auf- und zuklappen
+   9) START
    ========================================================= */
-const bar = document.getElementById("bar");
-const barToggle = document.getElementById("barToggle");
-
-function setBar(open) {
-  bar.dataset.open = String(open);
-  barToggle.setAttribute("aria-expanded", String(open));
-}
-
-barToggle.addEventListener("click", () => {
-  setBar(bar.dataset.open !== "true");
-});
-
-// Escape schliesst die Leiste
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") setBar(false);
-});
-
-// Beim Scrollen im Tunnel klappt sie zu, damit sie nicht im Weg ist
-window.addEventListener("wheel", () => setBar(false), { passive: true });
-tunnel.addEventListener("touchmove", () => setBar(false), { passive: true });
+layout();   // Größen berechnen und Startposition zeichnen

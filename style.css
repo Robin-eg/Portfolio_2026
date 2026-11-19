@@ -1,213 +1,37 @@
-@font-face {
-    font-family: 'inter';
-    src: url('/fonts/Inter18pt-Regular.woff2') format('woff2');
-    font-weight: 400;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: inter;
 }
 
 html, body {
   height: 100%;
-  background: #000;
-  overflow: hidden;            /* die Seite selbst scrollt nicht */
-  overscroll-behavior: none;   /* kein Gummiband-Effekt am Handy */
+  background: #4e2760;             /* Violett wie im Screenshot */
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
-/* Kamera */
 .tunnel {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  perspective: 600px;              /* kleiner = stärkere Perspektive */
-  perspective-origin: 50% 50%;     /* Fluchtpunkt */
-  touch-action: none;              /* Wischen steuert den Tunnel */
+  touch-action: none;              /* Wischen steuert die Galerie */
 }
 
-/* Bühne: muss 3D weitergeben */
 .stage {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
 }
 
-/* Kachel = Link */
+/* Größe und Margins setzt das Skript */
 .tile {
   position: absolute;
   top: 50%;
   left: 50%;
-  display: block;
-  width: 520px;
-  height: 340px;
-  margin: -170px 0 0 -260px;       /* halbe Höhe und Breite: Mittelpunkt in die Bildschirmmitte */
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  cursor: pointer;
-}
-
-/* Unsichtbare, größere Trefferfläche (hilft bei kleinen, entfernten Bildern) */
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: -120px;       /* vorher -40px */
-}
-
-.tile img {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
+  transform-origin: 50% 50%;
+  pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  pointer-events: none;            /* der Link bekommt die Maus, nicht das Bild */
-}
-
-.tile:hover,
-.tile:focus-visible {
-  filter: brightness(1.15);
-}
-
-.tile:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 4px;
-}
-
-/* Dunkler Fluchtpunkt */
-.tunnel::after {
-  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 6%);
-}
-
-/* Handy */
-@media (max-width: 760px) {
-  .tile {
-    width: 360px;
-    height: 240px;
-    margin: -120px 0 0 -180px;
-  }
-}
-
-/* =========================================================
-   LEISTE MIT DATEN
-   ========================================================= */
-.bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 0;                       /* oben statt unten: top: 0; */
-  z-index: 10;
-  color: #adadad;
-  background: rgba(0, 0, 0, 0.82);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-family: Georgia, "Times New Roman", serif;
-  padding-top: env(safe-area-inset-top, 0px);   /* iPhone-Balken */
-}
-
-.bar a {
-  color: inherit;
-  text-decoration: none;
-}
-.bar a:hover { text-decoration: underline; }
-
-.bar :focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
-.bar__main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 20px;
-}
-
-.bar__id {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
-}
-.bar__id strong { font-weight: 400; font-size: 1.1rem; }
-.bar__id span   { font-size: .9rem; color: #b9b3cc; }
-
-.bar__toggle {
-  font: inherit;
-  font-size: .95rem;
-  color: inherit;
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 8px 18px;
-  cursor: pointer;
-  transition: background .25s, color .25s;
-}
-.bar__toggle:hover,
-.bar[data-open="true"] .bar__toggle {
-  background: #f2eff8;
-  color: #14121c;
-}
-
-/* Handy und Tablet: Daten klappen auf */
-.bar__details {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows .3s ease;
-}
-.bar[data-open="true"] .bar__details {
-  grid-template-rows: 1fr;
-}
-.bar__inner {
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0 20px;
-  font-size: 1rem;
-}
-.bar[data-open="true"] .bar__inner {
-  padding-bottom: 16px;
-}
-
-/* Tablet: Daten in einer Zeile unter dem Namen */
-@media (min-width: 600px) {
-  .bar__inner {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-  }
-}
-
-/* Desktop: alles in einer Zeile, kein Knopf */
-@media (min-width: 900px) {
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .bar__main { padding: 14px 0; }
-  .bar__toggle { display: none; }
-
-  .bar__details {
-    display: block;                 /* immer offen */
-  }
-  .bar__inner {
-    overflow: visible;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 28px;
-    padding: 0;
-  }
-  .bar[data-open="true"] .bar__inner { padding-bottom: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar__details { transition: none; }
 }
