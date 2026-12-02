@@ -4,18 +4,52 @@
   const finePointer = matchMedia("(pointer: fine)").matches;
 
   /* ---------- Giant blurred words: fit each line to the screen width ---------- */
+  const inkCtx = document.createElement("canvas").getContext("2d");
+  // where the visible letters sit inside a line box with line-height 1 (in px, for a given size)
+  function ink(span, size) {
+    const cs = getComputedStyle(span);
+    inkCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+    const m = inkCtx.measureText(span.textContent.toUpperCase());
+    const fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+    const baseline = (size - (fa + fd)) / 2 + fa;
+    return { top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
+  }
+
   function fitGiant() {
     const W = document.documentElement.clientWidth;
-    document.querySelectorAll(".giant span").forEach((s) => {
+    document.querySelectorAll(".giant").forEach((g) => {
+      const spans = [...g.querySelectorAll("span")];
       // every line gets its own size so it fills the full width of the screen
-      s.style.fontSize = "100px";
-      s.style.display = "inline-block";
-      const r = s.getBoundingClientRect().width;
-      s.style.display = "";
-      if (r) s.style.fontSize = (100 * W) / r + "px";
+      const sizes = spans.map((s) => {
+        s.style.cssText = "font-size:100px;display:inline-block";
+        const r = s.getBoundingClientRect().width;
+        return r ? (100 * W) / r : 0;
+      });
+      spans.forEach((s, i) => { s.style.cssText = `font-size:${sizes[i]}px`; });
+
+      // project pages: the letters span exactly the screen height, as wide as that allows
+      if (g.closest(".project-hero")) {
+        const H = g.clientHeight;
+        let inks = spans.map((s, i) => ink(s, sizes[i]));
+        const minGap = spans.length > 1 ? H * 0.015 : 0;
+        const total = inks.reduce((a, k) => a + k.bottom - k.top, 0) + minGap * (spans.length - 1);
+        if (total > H) {
+          const f = (H - minGap * (spans.length - 1)) / (total - minGap * (spans.length - 1));
+          sizes.forEach((v, i) => (sizes[i] = v * f));
+          inks = spans.map((s, i) => ink(s, sizes[i]));
+        }
+        const inkSum = inks.reduce((a, k) => a + k.bottom - k.top, 0);
+        // first line touches the top edge, last line the bottom edge, gaps shared evenly
+        const gap = spans.length > 1 ? (H - inkSum) / (spans.length - 1) : 0;
+        let y = 0;
+        spans.forEach((s, i) => {
+          s.style.cssText = `font-size:${sizes[i]}px;line-height:1;position:absolute;left:0;right:0;top:${y - inks[i].top}px`;
+          y += inks[i].bottom - inks[i].top + gap;
+        });
+      }
+      // let the page know how tall the big word is, so content can start below it
+      g.parentElement.style.setProperty("--giant-h", g.offsetHeight + "px");
     });
-    // let the page know how tall the big word is, so content can start below it
-    document.querySelectorAll(".giant").forEach((g) => g.parentElement.style.setProperty("--giant-h", g.offsetHeight + "px"));
   }
   fitGiant();
   if (document.fonts) document.fonts.ready.then(fitGiant);

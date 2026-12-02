@@ -525,15 +525,13 @@ p { margin: 0 0 1em; }
 }
 
 /* Project pages: first line at the top, last line peeks out below the picture row */
+/* Project pages: the word is exactly one screen tall (sized and placed in main.js) */
+.project-hero { min-height: 100svh; }
 .project-hero .giant {
-  top: -0.06em;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  top: 0;
+  height: 100svh;
+  overflow: visible;
 }
-.project-hero .giant span:only-child { margin-bottom: auto; }
 
 /* counter + arrows stay readable on top of the black word */
 .gallery__ui { color: #fff; mix-blend-mode: difference; }
