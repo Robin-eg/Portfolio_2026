@@ -1,0 +1,298 @@
+/* Ann-Robin Egli — Portfolio interactions */
+(() => {
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(pointer: fine)").matches;
+
+  /* ---------- Giant blurred words: fit each line to the screen width ---------- */
+  function fitGiant() {
+    const W = document.documentElement.clientWidth;
+    document.querySelectorAll(".giant span").forEach((s) => {
+      // every line gets its own size so it fills the full width of the screen
+      s.style.fontSize = "100px";
+      s.style.display = "inline-block";
+      const r = s.getBoundingClientRect().width;
+      s.style.display = "";
+      if (r) s.style.fontSize = (100 * W) / r + "px";
+    });
+    // let the page know how tall the big word is, so content can start below it
+    document.querySelectorAll(".giant").forEach((g) => g.parentElement.style.setProperty("--giant-h", g.offsetHeight + "px"));
+  }
+  fitGiant();
+  if (document.fonts) document.fonts.ready.then(fitGiant);
+  addEventListener("resize", fitGiant);
+
+  /* ---------- Soft page transitions ---------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin && url.protocol !== "file:") return;
+    if (/^(mailto|tel):/.test(a.getAttribute("href"))) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    document.body.classList.add("is-leaving");
+    setTimeout(() => (location.href = a.href), reduceMotion ? 0 : 340);
+  });
+  addEventListener("pageshow", () => document.body.classList.remove("is-leaving"));
+
+  /* ---------- Cursor label that follows the mouse ---------- */
+  const label = document.createElement("div");
+  label.className = "cursor-label";
+  label.setAttribute("aria-hidden", "true");
+  document.body.appendChild(label);
+  let mx = 0, my = 0, lx = 0, ly = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
+  (function follow() {
+    lx += (mx - lx) * 0.25;
+    ly += (my - ly) * 0.25;
+    label.style.left = lx + "px";
+    label.style.top = ly + "px";
+    requestAnimationFrame(follow);
+  })();
+  const showLabel = (html) => { if (!finePointer) return; label.innerHTML = html; label.classList.add("is-on"); };
+  const hideLabel = () => label.classList.remove("is-on");
+
+  /* ---------- HOME: card stacks that move only when you scroll ---------- */
+  const stage = document.querySelector("[data-stage]");
+  if (stage && window.PROJECTS) {
+    const P = window.PROJECTS;
+    const inner = stage.querySelector(".stage__inner");
+    const DEPTH = 6;          // cards visible behind the front card
+    const GAP = 420;          // px of depth between two cards
+    const PX_PER_STEP = 520;  // scroll distance that moves one card out
+    const pad = (n) => String(n + 1).padStart(2, "0");
+    const mod = (n, m) => ((n % m) + m) % m;
+
+    P.forEach((p) => { const i = new Image(); i.src = p.cover; });
+
+    const sides = [["left", 0, -1], ["right", Math.floor(P.length / 2), 1]].map(([side, offset, dir]) => {
+      const pool = Array.from({ length: DEPTH + 1 }, () => {
+        const card = document.createElement("a");
+        card.className = `card card--${side}`;
+        card.innerHTML = '<img alt="" decoding="async">';
+        card.addEventListener("pointerenter", () => {
+          const idx = +card.dataset.idx;
+          showLabel(`<b>${pad(idx)}</b>${P[idx].title}`);
+        });
+        card.addEventListener("pointerleave", hideLabel);
+        inner.appendChild(card);
+        return card;
+      });
+      return { pool, offset, dir };
+    });
+
+    const setCard = (card, idx) => {
+      if (card.dataset.idx === String(idx)) return;
+      const p = P[idx];
+      card.href = p.url;
+      card.dataset.idx = idx;
+      card.setAttribute("aria-label", `${pad(idx)} ${p.title}, open project`);
+      card.querySelector("img").src = p.cover;
+    };
+
+    // on touch screens the hint says swipe instead of scroll
+    if (!finePointer) document.querySelectorAll(".home__foot span").forEach((el) => {
+      el.firstChild && el.firstChild.nodeType === 3 && (el.firstChild.textContent = el.firstChild.textContent.replace("Scroll to browse", "Swipe to browse"));
+    });
+
+    let target = 0, pos = 0;
+
+    const render = () => {
+      const base = Math.floor(pos);
+      const f = pos - base;                       // how far the front card has left (0…1)
+      const vh = innerHeight;
+      sides.forEach(({ pool, offset, dir }) => {
+        for (let s = 0; s <= DEPTH; s++) {
+          const n = base + s;                     // absolute card number → endless
+          const card = pool[mod(n, pool.length)];
+          setCard(card, mod(n + offset, P.length));
+          const d = s - f;                        // depth slot: 0 = front
+          let t, o = 1;
+          if (s === 0) {
+            // only the front card slides out: left upwards, right downwards
+            const e = f * f * (3 - 2 * f);
+            t = `translate3d(0, ${dir * e * vh * 1.3}px, 0) rotate(${dir * e * 3}deg)`;
+          } else {
+            t = `translate3d(0, 0, ${-d * GAP}px)`;
+            if (d > DEPTH - 1) o = DEPTH - d;     // fade in at the very back
+          }
+          card.style.transform = t;
+          card.style.opacity = o;
+          card.style.zIndex = DEPTH - s;
+          card.tabIndex = s === 0 ? 0 : -1;
+        }
+      });
+    };
+
+    (function tick() {
+      // no snapping: the stack stays exactly where scrolling stopped
+      const k = reduceMotion ? 1 : 0.12;
+      pos += (target - pos) * k;
+      if (Math.abs(target - pos) < 0.0005) pos = target;
+      render();
+      requestAnimationFrame(tick);
+    })();
+
+    const nudge = (amount) => {
+      if (!amount) return;
+      // keep the motion close to what is on screen, so fast flicks stay readable
+      target = Math.max(pos - 1.5, Math.min(pos + 1.5, target + amount));
+    };
+
+    addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      nudge(px / PX_PER_STEP);
+    }, { passive: false });
+
+    let touchY = null;
+    addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+    addEventListener("touchmove", (e) => {
+      if (touchY === null) return;
+      e.preventDefault();
+      const y = e.touches[0].clientY;
+      nudge(((touchY - y) * 2) / PX_PER_STEP);
+      touchY = y;
+    }, { passive: false });
+    addEventListener("touchend", () => { touchY = null; });
+
+    addEventListener("keydown", (e) => {
+      if (["ArrowDown", "PageDown", "ArrowRight", " "].includes(e.key)) { e.preventDefault(); target = Math.floor(target + 1e-6) + 1; }
+      if (["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); target = Math.ceil(target - 1e-6) - 1; }
+    });
+  }
+
+  /* ---------- PROJECT: horizontal picture row ---------- */
+  const lightbox = (() => {
+    let box, img, count, list = [], at = 0;
+    const build = () => {
+      box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.innerHTML = `
+        <img alt="">
+        <button class="btn-round lightbox__close" aria-label="Close">✕</button>
+        <button class="btn-round lightbox__prev" aria-label="Previous picture">←</button>
+        <button class="btn-round lightbox__next" aria-label="Next picture">→</button>
+        <div class="lightbox__count"></div>`;
+      document.body.appendChild(box);
+      img = box.querySelector("img");
+      count = box.querySelector(".lightbox__count");
+      box.querySelector(".lightbox__close").onclick = close;
+      box.querySelector(".lightbox__prev").onclick = () => show(at - 1);
+      box.querySelector(".lightbox__next").onclick = () => show(at + 1);
+      box.addEventListener("click", (e) => { if (e.target === box) close(); });
+      addEventListener("keydown", (e) => {
+        if (!box.classList.contains("is-open")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") show(at - 1);
+        if (e.key === "ArrowRight") show(at + 1);
+      });
+    };
+    const show = (i) => {
+      at = (i + list.length) % list.length;
+      img.src = list[at].src;
+      img.alt = list[at].alt;
+      count.textContent = `${at + 1} / ${list.length}`;
+    };
+    const open = (imgs, i) => {
+      if (!box) build();
+      list = imgs;
+      show(i);
+      box.classList.add("is-open");
+      box.querySelector(".lightbox__close").focus();
+    };
+    const close = () => box.classList.remove("is-open");
+    return { open, isOpen: () => box && box.classList.contains("is-open") };
+  })();
+
+  document.querySelectorAll("[data-gallery]").forEach((g) => {
+    const track = g.querySelector(".gallery__track");
+    const items = [...track.children];
+    const imgs = items.map((f) => f.querySelector("img"));
+    const counter = g.querySelector(".gallery__count");
+    const bar = g.querySelector(".gallery__progress i");
+
+    const current = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, dist = Infinity;
+      items.forEach((it, i) => {
+        const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    };
+    const goTo = (i, smooth = true) => {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      const it = items[i];
+      track.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - track.clientWidth / 2, behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? track.scrollLeft / max : 1})`;
+      if (counter) counter.textContent = `${String(current() + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+    };
+    track.addEventListener("scroll", update, { passive: true });
+
+    g.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current() - 1));
+    g.querySelector("[data-next]")?.addEventListener("click", () => goTo(current() + 1));
+
+    // drag to scroll with the mouse
+    let down = false, moved = false, startX = 0, startLeft = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) { moved = true; track.classList.add("is-dragging"); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove("is-dragging");
+      if (moved) goTo(current());
+    });
+
+    // click a picture to see it big
+    imgs.forEach((im, i) => {
+      im.addEventListener("click", () => { if (!moved) lightbox.open(imgs, i); });
+      im.addEventListener("pointerenter", () => showLabel("Drag · Click to enlarge"));
+      im.addEventListener("pointerleave", hideLabel);
+    });
+
+    addEventListener("keydown", (e) => {
+      if (lightbox.isOpen()) return;
+      if (e.key === "ArrowRight") goTo(current() + 1);
+      if (e.key === "ArrowLeft") goTo(current() - 1);
+    });
+
+    // start with the second picture in the middle, so the row clearly continues both ways
+    const start = () => { goTo(items.length > 2 ? 1 : 0, false); update(); };
+    if (document.readyState === "complete") start(); else addEventListener("load", start);
+  });
+
+  /* ---------- LIBRARY: floating preview ---------- */
+  const preview = document.querySelector(".preview");
+  if (preview) {
+    const pimg = preview.querySelector("img");
+    let px = 0, py = 0;
+    (function loop() {
+      px += (mx - px) * 0.18;
+      py += (my - py) * 0.18;
+      preview.style.left = px + "px";
+      preview.style.top = py + "px";
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll(".list a").forEach((a) => {
+      a.addEventListener("pointerenter", () => { pimg.src = a.dataset.img; preview.classList.add("is-on"); });
+      a.addEventListener("pointerleave", () => preview.classList.remove("is-on"));
+    });
+  }
+
+  /* year in footers */
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+})();

@@ -1,26 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" class="gallery">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ann-Robin Egli – Gallery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ann-Robin Egli — Graphic Design Portfolio</title>
+<meta name="description" content="Ann-Robin Egli — graphic design student from Switzerland. Books, editorial design, typography and photography.">
+<meta property="og:title" content="Ann-Robin Egli — Graphic Design Portfolio">
+<meta property="og:description" content="Ann-Robin Egli — graphic design student from Switzerland. Books, editorial design, typography and photography.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ececec'/%3E%3Ctext x='50' y='78' font-family='Impact,Arial Black' font-size='80' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=mx634v6s">
 </head>
 <body>
-
-  <nav class="nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Gallery</a>
-    <a href="#">Library</a>
-    <a href="#">About me</a>
-  </nav>
-
-  <section class="tunnel" id="tunnel">
-    <div class="stage" id="stage"></div>
-  </section>
-
-  <script src="script.js"></script>
+<nav class="nav" aria-label="Main">
+  <a href="index.html" aria-current="page">Gallery</a>
+  <a href="about.html">About me</a>
+</nav>
+<main class="home">
+  <h1 class="giant" aria-hidden="true"><span>Ann-Robin</span></h1>
+  <h2 class="sr-only">Ann-Robin Egli — selected projects</h2>
+  <div class="stage" data-stage>
+    <div class="stage__inner"></div>
+  </div>
+  <div class="home__foot">
+    <span><strong>Ann-Robin Egli</strong> — Graphic design student, Luzern (CH)</span>
+    <span>Scroll to browse · Click a picture to open the project · <a href="library.html" style="pointer-events:auto;text-decoration:underline">All 10 projects</a></span>
+  </div>
+</main>
+<script src="js/projects.js?v=mx634v6s"></script>
+<script src="js/main.js?v=mx634v6s"></script>
 </body>
 </html>
