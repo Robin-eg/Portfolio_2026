@@ -267,10 +267,10 @@
       if (c) { e.preventDefault(); c.click(); }
     });
 
-    const nudge = (amount) => {
+    const nudge = (amount, reach = 1.5) => {
       if (!amount) return;
       // keep the motion close to what is on screen, so fast flicks stay readable
-      target = Math.max(pos - 1.5, Math.min(pos + 1.5, target + amount));
+      target = Math.max(pos - reach, Math.min(pos + reach, target + amount));
     };
 
     addEventListener("wheel", (e) => {
@@ -279,16 +279,23 @@
       nudge(px / PX_PER_STEP);
     }, { passive: false });
 
-    let touchY = null;
-    addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+    // touch screens: a short swipe already moves a whole card, and a flick keeps the cards running
+    const TOUCH_GAIN = 6;   // how much stronger a finger moves the cards than the mouse wheel
+    let touchY = null, touchT = 0, vel = 0;
+    addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; touchT = performance.now(); vel = 0; }, { passive: true });
     addEventListener("touchmove", (e) => {
       if (touchY === null) return;
       e.preventDefault();
-      const y = e.touches[0].clientY;
-      nudge(((touchY - y) * 2) / PX_PER_STEP);
-      touchY = y;
+      const y = e.touches[0].clientY, t = performance.now();
+      const dy = touchY - y;
+      vel = 0.6 * vel + 0.4 * (dy / Math.max(1, t - touchT));   // px per ms, smoothed
+      nudge((dy * TOUCH_GAIN) / PX_PER_STEP, 3);
+      touchY = y; touchT = t;
     }, { passive: false });
-    addEventListener("touchend", () => { touchY = null; });
+    addEventListener("touchend", () => {
+      if (touchY !== null && performance.now() - touchT < 80) nudge((vel * 180 * TOUCH_GAIN) / PX_PER_STEP, 4);
+      touchY = null;
+    });
 
     addEventListener("keydown", (e) => {
       if (["ArrowDown", "PageDown", "ArrowRight", " "].includes(e.key)) { e.preventDefault(); target = Math.floor(target + 1e-6) + 1; }
