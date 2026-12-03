@@ -21,9 +21,9 @@
     const phone = matchMedia("(max-width: 820px)").matches;
     // (plus the iPhone status bar / home bar areas, so the blur is never hidden behind them)
     const safe = document.createElement("div");
-    safe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    safe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";
     document.body.appendChild(safe);
-    const safeTop = parseFloat(getComputedStyle(safe).paddingTop) || 0, safeBottom = parseFloat(getComputedStyle(safe).paddingBottom) || 0;
+    const safeTop = parseFloat(getComputedStyle(safe).paddingTop) || 0;
     safe.remove();
     const vGap = phone ? Math.round(innerHeight * 0.08) : 0;
     document.querySelectorAll(".giant").forEach((g) => {
@@ -57,7 +57,7 @@
         });
       }
       // phones: the letters of the first line touch the top of the screen exactly
-      // home: the bottom word's letters sit exactly on the bottom edge of the screen
+      // home: the bottom word sits right above the small footer text
       else if (g.classList.contains("giant--bottom")) {
         g.style.marginBottom = "0px";
         const s = spans[0], cs = getComputedStyle(s);
@@ -66,7 +66,11 @@
         const lh = parseFloat(cs.lineHeight) || sizes[0];
         const r = s.getBoundingClientRect();
         const inkBottom = r.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
-        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom) + (phone ? vGap + safeBottom : 0)}px`;
+        // the small footer text sits underneath the name, so the name's letters end just above it
+        const foot = g.parentElement.querySelector(".home__foot");
+        const footSpace = foot ? g.parentElement.getBoundingClientRect().bottom - foot.getBoundingClientRect().top : 0;
+        const above = phone ? 14 : 18;   // space between the name and the small text
+        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom) + footSpace + above}px`;
         return;
       }
       else {

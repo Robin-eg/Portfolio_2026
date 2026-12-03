@@ -555,7 +555,7 @@ p { margin: 0 0 1em; }
     pointer-events: none;
     transition: right 0.7s var(--ease-out), visibility 0s 0.7s;
   }
-  .home__foot { font-size: 12px; bottom: 16px; }
+  .home__foot { font-size: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .text-page { padding-top: clamp(60px, 14vw, 90px); }
   .gallery__ui .btn-round { width: 36px; height: 36px; }
   .foot { gap: 10px 22px; justify-content: flex-start; }
