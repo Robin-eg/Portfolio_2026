@@ -252,7 +252,7 @@ w("about.html", `${head("About me — Ann-Robin Egli", 0)}
 ${nav(0, "about")}
 <main>
   <section class="about-hero">
-    <img src="img/about-hero.jpg" alt="Ann-Robin Egli sitting on the floor, hugging one knee">
+    <img src="img/about-portrait.webp" alt="Ann-Robin Egli sitting on the floor, leaning on one knee">
     <h1 class="sr-only">About me</h1>
     <div class="giant about-giant" aria-hidden="true"><span>About me</span></div>
     <p class="about-hero__text">My name is Ann-Robin Egli. I am a 19 year old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
