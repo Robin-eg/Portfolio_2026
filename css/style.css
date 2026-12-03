@@ -435,29 +435,30 @@ p { margin: 0 0 1em; }
 
 .about-hero {
   position: relative;
-  aspect-ratio: 1512 / 982;
   width: 100%;
+  /* never taller than the screen, so the whole photo is visible at the top of the page */
+  height: min(64.94vw, max(100svh, 52vw));
   overflow: hidden;
   background: #ebebeb;
 }
 .about-hero > img {
   /* cut-out photo in front of the blurred title, on the right */
   position: absolute; z-index: 1;
-  left: 28.85%; top: 17.9%;
-  width: 72.3%; height: auto;
+  right: -1.15%; top: 17.9%;
+  height: 88.6%; width: auto;
   max-width: none;
 }
 .about-hero__text, .about-hero__contact { z-index: 2; }
 .about-hero__text {
   position: absolute;
-  left: 7.4%; top: 42.6%;
+  left: 7.4%; top: calc(var(--giant-h, 23vw) + 4.5vw);
   width: 39.5%;
   font-size: clamp(12px, 1.22vw, 19px);
   line-height: 1.24;
 }
 .about-hero__contact {
   position: absolute;
-  left: 7.4%; top: 69.4%;
+  left: 7.4%; top: calc(var(--giant-h, 23vw) + 22vw);
   display: grid;
   grid-template-columns: 13.4vw 1fr;
   column-gap: 6.1vw;
@@ -515,7 +516,7 @@ p { margin: 0 0 1em; }
   .preview { display: none; }
 
   .about-hero { aspect-ratio: auto; height: auto; }
-  .about-hero > img { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+  .about-hero > img { position: relative; left: auto; right: auto; top: auto; width: 100%; height: auto; }
   .about-hero__text, .about-hero__contact {
     position: static; width: auto;
     padding: 30px var(--pad) 0;
