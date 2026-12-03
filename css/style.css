@@ -209,23 +209,22 @@ p { margin: 0 0 1em; }
   z-index: 2;
 }
 .gallery__track {
+  position: relative;   /* so picture positions are measured from the row itself */
   display: flex;
   gap: 14px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
   scrollbar-width: none;
   cursor: grab;
   padding: 0 22px;
 }
 .gallery__track::-webkit-scrollbar { display: none; }
-.gallery__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.gallery__track.is-dragging { cursor: grabbing; }
 .gallery__track.is-dragging img { pointer-events: none; }
 
 .gallery__item {
   flex: 0 0 auto;
   margin: 0;
-  scroll-snap-align: center;
   height: clamp(260px, 38vw + 22svh, 764px);
   max-height: 64svh;
   background: transparent;   /* the photos are cut out: let the page show through */

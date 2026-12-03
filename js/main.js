@@ -294,19 +294,16 @@
     const counter = g.querySelector(".gallery__count");
     const bar = g.querySelector(".gallery__progress i");
 
-    const current = () => {
-      const mid = track.scrollLeft + track.clientWidth / 2;
-      let best = 0, dist = Infinity;
-      items.forEach((it, i) => {
-        const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid);
-        if (d < dist) { dist = d; best = i; }
-      });
-      return best;
+    // no snapping: the row stays exactly where you leave it
+    const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const current = () => {   // the first picture that is mostly in view on the left
+      const left = track.scrollLeft + padL();
+      const i = items.findIndex((it) => it.offsetLeft + it.offsetWidth / 2 > left);
+      return i < 0 ? items.length - 1 : i;
     };
-    const goTo = (i, smooth = true) => {
+    const goTo = (i) => {     // arrows: line the picture up with the left edge
       i = Math.max(0, Math.min(items.length - 1, i));
-      const it = items[i];
-      track.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - track.clientWidth / 2, behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+      track.scrollTo({ left: items[i].offsetLeft - padL(), behavior: reduceMotion ? "auto" : "smooth" });
     };
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
@@ -334,7 +331,6 @@
       if (!down) return;
       down = false;
       track.classList.remove("is-dragging");
-      if (moved) goTo(current());
     });
 
     // click a picture to see it big
@@ -349,9 +345,9 @@
       if (e.key === "ArrowLeft") goTo(current() - 1);
     });
 
-    // start with the second picture in the middle, so the row clearly continues both ways
-    const start = () => { goTo(items.length > 2 ? 1 : 0, false); update(); };
-    if (document.readyState === "complete") start(); else addEventListener("load", start);
+    // start at the first picture, without jumping once the page has loaded
+    update();
+    addEventListener("load", update);
   });
 
   /* ---------- LIBRARY: floating preview ---------- */
