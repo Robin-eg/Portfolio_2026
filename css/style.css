@@ -603,7 +603,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .process__grid { gap: 8px; } .process__item--single { width: 80%; } }
 
 /* Round buttons: drawn arrows, same line weight as the rules, centred in the circle */
-.btn-round .arrow {
+.arrow {
   display: block; width: 18px; height: 12px;
   fill: none; stroke: currentColor; stroke-width: 1.5;
   stroke-linecap: butt; stroke-linejoin: miter;
@@ -629,3 +629,6 @@ p { margin: 0 0 1em; }
   width: auto;
   height: calc(100% + 28px);
 }
+
+/* Next project: the small arrow matches the gallery button arrows */
+.next__label { align-items: center; }

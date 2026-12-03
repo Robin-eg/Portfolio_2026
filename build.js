@@ -219,7 +219,7 @@ ${p.text.map((t) => `      <p>${esc(t)}</p>`).join("\n")}
   </article>
 ${processBlock(p)}
   <a class="next" href="${next.slug}.html">
-    <span class="next__label"><span>Next project — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}</span><span>→</span></span>
+    <span class="next__label"><span>Next project — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5"/></svg></span>
     <span class="next__title">${esc(next.title)}</span>
     <img class="next__thumb" src="../${next.cover}" alt="" loading="lazy">
   </a>
