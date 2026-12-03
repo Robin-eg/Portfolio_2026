@@ -1,246 +1,62 @@
-{
-"around-the-clock-01.jpg": [
-1400,
-993
-],
-"around-the-clock-02.jpg": [
-1400,
-933
-],
-"around-the-clock-03.jpg": [
-1400,
-933
-],
-"around-the-clock-04.jpg": [
-1400,
-933
-],
-"around-the-clock-05.jpg": [
-1400,
-933
-],
-"around-the-clock-06.jpg": [
-1400,
-933
-],
-"around-the-clock-07.jpg": [
-1400,
-933
-],
-"between-the-lines-01.jpg": [
-761,
-1400
-],
-"between-the-lines-02.jpg": [
-721,
-1400
-],
-"between-the-lines-03.jpg": [
-709,
-1400
-],
-"center-of-gravity-01.jpg": [
-1400,
-1364
-],
-"center-of-gravity-02.jpg": [
-1400,
-1354
-],
-"center-of-gravity-03.jpg": [
-1400,
-1356
-],
-"center-of-gravity-04.jpg": [
-1400,
-1363
-],
-"center-of-gravity-05.jpg": [
-1379,
-1400
-],
-"center-of-gravity-06.jpg": [
-1400,
-1052
-],
-"center-of-gravity-07.jpg": [
-1400,
-1019
-],
-"center-of-gravity-08.jpg": [
-1400,
-974
-],
-"center-of-gravity-09.jpg": [
-1400,
-1094
-],
-"center-of-gravity-10.jpg": [
-1400,
-1315
-],
-"center-of-gravity-11.jpg": [
-1400,
-1302
-],
-"center-of-gravity-12.jpg": [
-1400,
-992
-],
-"cornerstones-01.jpg": [
-1057,
-1400
-],
-"cornerstones-02.jpg": [
-959,
-1400
-],
-"cornerstones-03.jpg": [
-1400,
-1011
-],
-"cornerstones-04.jpg": [
-1050,
-1400
-],
-"cornerstones-05.jpg": [
-1027,
-1400
-],
-"cornerstones-06.jpg": [
-933,
-1400
-],
-"cornerstones-07.jpg": [
-1057,
-1400
-],
-"cornerstones-08.jpg": [
-1012,
-1400
-],
-"cornerstones-09.jpg": [
-1037,
-1400
-],
-"cornerstones-10.jpg": [
-957,
-1400
-],
-"im-perfect-01.jpg": [
-1400,
-933
-],
-"im-perfect-02.jpg": [
-933,
-1400
-],
-"im-perfect-03.jpg": [
-1400,
-933
-],
-"im-perfect-04.jpg": [
-933,
-1400
-],
-"im-perfect-05.jpg": [
-933,
-1400
-],
-"im-perfect-06.jpg": [
-933,
-1400
-],
-"im-perfect-07.jpg": [
-933,
-1400
-],
-"im-perfect-08.jpg": [
-933,
-1400
-],
-"out-of-norm-01.jpg": [
-986,
-1400
-],
-"out-of-norm-02.jpg": [
-1400,
-993
-],
-"out-of-norm-03.jpg": [
-1400,
-993
-],
-"out-of-norm-04.jpg": [
-1400,
-993
-],
-"out-of-norm-05.jpg": [
-1400,
-993
-],
-"polyphony-01.jpg": [
-933,
-1400
-],
-"polyphony-02.jpg": [
-933,
-1400
-],
-"polyphony-03.jpg": [
-1400,
-933
-],
-"polyphony-04.jpg": [
-787,
-1400
-],
-"polyphony-05.jpg": [
-787,
-1400
-],
-"polyphony-06.jpg": [
-787,
-1400
-],
-"polyphony-07.jpg": [
-787,
-1400
-],
-"polyphony-08.jpg": [
-787,
-1400
-],
-"unwrapped-01.jpg": [
-1400,
-933
-],
-"unwrapped-02.jpg": [
-1400,
-933
-],
-"unwrapped-03.jpg": [
-1400,
-933
-],
-"unwrapped-04.jpg": [
-1400,
-933
-],
-"unwrapped-05.jpg": [
-1400,
-933
-],
-"unwrapped-06.jpg": [
-1400,
-933
-],
-"unwrapped-07.jpg": [
-1400,
-933
-],
-"unwrapped-08.jpg": [
-1400,
-933
-]
-}
+{"around-the-clock-01.jpg":[1400,993],
+"around-the-clock-02.jpg":[1400,933],
+"around-the-clock-03.jpg":[1400,933],
+"around-the-clock-04.jpg":[1400,933],
+"around-the-clock-05.jpg":[1400,933],
+"around-the-clock-06.jpg":[1400,933],
+"around-the-clock-07.jpg":[1400,933],
+"between-the-lines-01.jpg":[761,1400],
+"between-the-lines-02.jpg":[721,1400],
+"between-the-lines-03.jpg":[709,1400],
+"center-of-gravity-01.webp":[1026,1000],
+"center-of-gravity-02.webp":[1034,1000],
+"center-of-gravity-03.webp":[1032,1000],
+"center-of-gravity-04.webp":[1027,1000],
+"center-of-gravity-05.webp":[985,1000],
+"center-of-gravity-06.webp":[1331,1000],
+"center-of-gravity-07.webp":[1374,1000],
+"center-of-gravity-08.webp":[1437,1000],
+"center-of-gravity-09.webp":[1279,1000],
+"center-of-gravity-10.webp":[1064,1000],
+"center-of-gravity-11.webp":[1075,1000],
+"cornerstones-01.webp":[684,1000],
+"cornerstones-02.webp":[755,1000],
+"cornerstones-03.webp":[685,1000],
+"cornerstones-04.webp":[1385,1000],
+"cornerstones-05.webp":[750,1000],
+"cornerstones-06.webp":[734,1000],
+"cornerstones-07.webp":[667,1000],
+"cornerstones-08.webp":[755,1000],
+"cornerstones-09.webp":[723,1000],
+"cornerstones-10.webp":[741,1000],
+"im-perfect-01.webp":[1409,1000],
+"im-perfect-02.webp":[710,1000],
+"im-perfect-03.webp":[1500,1000],
+"im-perfect-04.webp":[667,1000],
+"im-perfect-05.webp":[1500,1000],
+"im-perfect-06.webp":[667,1000],
+"im-perfect-07.webp":[667,1000],
+"im-perfect-08.webp":[667,1000],
+"im-perfect-09.webp":[667,1000],
+"im-perfect-10.webp":[667,1000],
+"out-of-norm-01.jpg":[986,1400],
+"out-of-norm-02.jpg":[1400,993],
+"out-of-norm-03.jpg":[1400,993],
+"out-of-norm-04.jpg":[1400,993],
+"out-of-norm-05.jpg":[1400,993],
+"polyphony-01.jpg":[933,1400],
+"polyphony-02.jpg":[933,1400],
+"polyphony-03.jpg":[1400,933],
+"polyphony-04.jpg":[787,1400],
+"polyphony-05.jpg":[787,1400],
+"polyphony-06.jpg":[787,1400],
+"polyphony-07.jpg":[787,1400],
+"polyphony-08.jpg":[787,1400],
+"unwrapped-01.jpg":[1400,933],
+"unwrapped-02.jpg":[1400,933],
+"unwrapped-03.jpg":[1400,933],
+"unwrapped-04.jpg":[1400,933],
+"unwrapped-05.jpg":[1400,933],
+"unwrapped-06.jpg":[1400,933],
+"unwrapped-07.jpg":[1400,933],
+"unwrapped-08.jpg":[1400,933]}
