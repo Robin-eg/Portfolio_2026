@@ -31,7 +31,8 @@ body {
   letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  animation: page-in 0.5s var(--ease-out) both;
+  /* no lasting fill: a leftover filter would make fixed elements (archive preview, cursor label) follow the page instead of the cursor */
+  animation: page-in 0.5s var(--ease-out) backwards;
 }
 
 body.is-leaving {
