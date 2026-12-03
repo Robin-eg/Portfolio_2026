@@ -546,7 +546,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Phone: one centered card stack ---------- */
 @media (max-width: 640px) {
-  .card { --w: min(76vw, 58svh * 0.75); }
+  .card { --w: min(66vw, 44svh * 0.75); }
   .stage { perspective-origin: 50% 18%; }   /* cards behind peek out above */
   .card--left { left: 50%; margin-left: calc(var(--w) / -2); }
   .card--right {
