@@ -345,6 +345,12 @@
       if (e.key === "ArrowLeft") goTo(current() - 1);
     });
 
+    // copies of the same video start at different points, so each shows a different moment
+    track.querySelectorAll("video[data-start]").forEach((v) => {
+      const seek = () => { v.currentTime = Math.min(+v.dataset.start, (v.duration || 99) - 0.05); v.play().catch(() => {}); };
+      if (v.readyState >= 1) seek(); else v.addEventListener("loadedmetadata", seek, { once: true });
+    });
+
     // start at the first picture, without jumping once the page has loaded
     update();
     addEventListener("load", update);

@@ -15,7 +15,7 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const TODO = "Placeholder text — replace with your own project description.";
 const P = [
   { slug: "torque", title: "Torque", kind: "Motion Graphics", giant: ["Torque"], year: 2025, format: "Motion", tools: "After Effects", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Type set in motion.", text: ["Each of us was given a single word to translate into motion. Mine was \"Drehen\", German for \"to turn\". In After Effects I worked a lot with effects such as Cylinder and 3D to find as many ways as possible of showing the word. Sometimes the type is easy to read, sometimes the movement works without any letters at all. I chose bright, friendly colours to keep it light and playful, so turning feels lively rather than technical."], cover: "img/drehen-cover.jpg", gallery: ["img/drehen-cover.jpg"], placeholder: true, color: ["#ff4a0d", "#1b1b1b"] },
+    sub: "Type set in motion.", text: ["Each of us was given a single word to translate into motion. Mine was \"Drehen\", German for \"to turn\". In After Effects I worked a lot with effects such as Cylinder and 3D to find as many ways as possible of showing the word. Sometimes the type is easy to read, sometimes the movement works without any letters at all. I chose bright, friendly colours to keep it light and playful, so turning feels lively rather than technical."], cover: "img/drehen-cover.jpg", gallery: ["img/drehen-cover.jpg", "img/work/torque-step-2.mp4", ...[0, 1.2, 2.4, 3.5].map((t) => `img/work/torque-casino.mp4#t=${t}`)] },
   { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Poster, animation", tools: "Photography,<br>Photomontage", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
     sub: "Rethinking beauty ideals.", text: ["This project is about insecurities and how we see perfection. I photographed a friend in several series and distorted her skin, nose and eyes. For the poster and animation I worked with the idea of stamping, of labelling people. Most of us carry prejudices and label others by their looks, often without noticing. To show this, I used photomontage to burn the words \"Schön genug\" (\"beautiful enough\") into her cheek, the way a cow is branded with a hot iron. The image is meant to be unsettling. It asks how we are judged by our appearance and how we judge others in return."], cover: "img/covers/im-perfect.jpg", gallery: W("bw-rep", range(1, 5)) },
   { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
@@ -44,6 +44,8 @@ const VIDEO_CROP = {
   "wurf-clip-2.mp4": [968, 1000, 50, 48, 54, 68],
   "wurf-clip-3.mp4": [998, 1000, 36, 60, 66, 38],
   "wurf-clip-4.mp4": [1014, 1000, 42, 28, 40, 36],
+  "torque-step-2.mp4": [1080, 1920, 0, 0, 0, 0],
+  "torque-casino.mp4": [1080, 1920, 0, 0, 0, 0],
 };
 // The photos are cut out but still have empty transparent space around the object.
 // img/work/crops.json says where the object sits in each photo, so the page can show just the object.
@@ -62,11 +64,15 @@ const imageFigure = (src, alt, lazy) => {
   return `<figure class="gallery__item gallery__item--crop" style="${st.fig}">${img(st.media)}</figure>`;
 };
 const videoFigure = (src, label) => {
+  // "file.mp4#t=1.2" starts the video 1.2 s in (set by main.js), so copies of one video show different moments
+  const start = (src.match(/#t=([\d.]+)/) || [])[1];
+  src = src.split("#")[0];
+  const at = start ? ` data-start="${start}"` : "";
   const c = VIDEO_CROP[src.split("/").pop()];
-  if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
-  const [W, H, l, t, r, b] = c.map((v, i) => (i < 2 ? v : v + 3)); // 3px extra for the soft edge
+  if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}"${at} autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+  const [W, H, l, t, r, b] = c.map((v, i) => (i < 2 || !v ? v : v + 3)); // 3px extra for the soft edge
   const cw = W - l - r, ch = H - t - b, pc = (v) => +(v * 100).toFixed(3) + "%";
-  return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}" style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+  return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}"${at} style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
 };
 
 // ---- placeholder pictures (SVG) ----
@@ -153,7 +159,7 @@ ${nav(1)}
     ${giant(p.giant, p.giant.length > 1 ? 0.8 : 0.9)}
     <div class="gallery">
       <div class="gallery__track" tabindex="0" aria-label="Pictures of ${esc(p.title)}, scroll sideways">
-${p.gallery.map((src, k) => src.endsWith(".mp4")
+${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
   ? `        ${videoFigure(src, `${esc(p.title)} — animation ${k + 1}`)}`
   : `        ${imageFigure(src, `${esc(p.title)} — picture ${k + 1}`, k > 2)}`).join("\n")}
       </div>
