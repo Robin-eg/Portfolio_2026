@@ -610,6 +610,6 @@ p { margin: 0 0 1em; }
 }
 
 /* Next project: the name sits centred between the two lines */
-.next { padding: 0 var(--pad); display: grid; place-items: center; min-height: clamp(150px, 15vw, 240px); }
+.next { padding: 0 var(--pad); display: grid; align-items: center; justify-items: start; min-height: clamp(150px, 15vw, 240px); }
 .next__label { position: absolute; top: 20px; left: var(--pad); right: var(--pad); }
-.next__title { margin: 0; text-align: center; padding: 44px 0 30px; }
+.next__title { margin: 0; padding: 44px 0; }
