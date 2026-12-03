@@ -126,11 +126,13 @@ p { margin: 0 0 1em; }
   perspective-origin: 50% 52%;
   transition: perspective-origin 0.7s var(--ease-out);
   z-index: 2;
+  pointer-events: none;   /* clicks are matched to cards in main.js */
 }
 .stage__inner {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .card {
@@ -146,6 +148,7 @@ p { margin: 0 0 1em; }
   will-change: transform, opacity;
   transform-origin: 50% 50%;
   cursor: pointer;
+  pointer-events: none;   /* clicks are matched to cards in main.js, so every visible card works */
 }
 .card img {
   width: 100%; height: 100%;
@@ -156,7 +159,7 @@ p { margin: 0 0 1em; }
 .card--left  { left: 4.8vw; }
 .card--right { right: 4.8vw; }
 
-.card:hover { filter: brightness(1.04); }
+.card.is-hover, .card:focus-visible { filter: brightness(1.04); }
 
 .home__foot {
   position: absolute;
@@ -227,6 +230,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.5);
   background: #ddd;
 }
+.gallery__item video { height: 100%; width: auto; display: block; background: #fff; }
 .gallery__item img {
   height: 100%;
   width: auto;

@@ -104,11 +104,6 @@
         const card = document.createElement("a");
         card.className = `card card--${side}`;
         card.innerHTML = '<img alt="" decoding="async">';
-        card.addEventListener("pointerenter", () => {
-          const idx = +card.dataset.idx;
-          showLabel(`<b>${pad(idx)}</b>${P[idx].title}`);
-        });
-        card.addEventListener("pointerleave", hideLabel);
         inner.appendChild(card);
         return card;
       });
@@ -130,6 +125,7 @@
     });
 
     let target = 0, pos = 0;
+    let px = -1, py = -1, hovered = null;   // pointer position for the card hover
 
     const render = () => {
       const base = Math.floor(pos);
@@ -145,13 +141,16 @@
           if (s === 0) {
             // only the front card slides out: left upwards, right downwards
             const e = f * f * (3 - 2 * f);
-            t = `translate3d(0, ${dir * e * vh * 1.3}px, 0) rotate(${dir * e * 3}deg)`;
+            card._rot = dir * e * 3;
+            t = `translate3d(0, ${dir * e * vh * 1.3}px, 0) rotate(${card._rot}deg)`;
           } else {
+            card._rot = 0;
             t = `translate3d(0, 0, ${-d * GAP}px)`;
             if (d > DEPTH - 1) o = DEPTH - d;     // fade in at the very back
           }
           card.style.transform = t;
           card.style.opacity = o;
+          card._on = o > 0.01;
           card.style.zIndex = DEPTH - s;
           card.tabIndex = s === 0 ? 0 : -1;
         }
@@ -164,8 +163,55 @@
       pos += (target - pos) * k;
       if (Math.abs(target - pos) < 0.0005) pos = target;
       render();
+      updateHover();
       requestAnimationFrame(tick);
     })();
+
+    /* Clicks: browsers (Safari especially) are unreliable at telling which 3D card is under
+       the pointer, so we work it out ourselves: the front-most card that shows at that point. */
+    const all = sides.flatMap((x) => x.pool);
+    const cardAt = (x, y) => {
+      let best = null;
+      for (const c of all) {
+        if (!c._on || getComputedStyle(c).visibility === "hidden") continue;
+        if (best && +c.style.zIndex <= +best.style.zIndex) continue;
+        const r = c.getBoundingClientRect();
+        let inside;
+        if (c._rot) {
+          // the front card is tilted a little: turn the point back before testing
+          const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+          const a = (-c._rot * Math.PI) / 180, dx = x - cx, dy = y - cy;
+          const rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
+          inside = Math.abs(rx) <= c.offsetWidth / 2 && Math.abs(ry) <= c.offsetHeight / 2;
+        } else inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        if (inside) best = c;
+      }
+      return best;
+    };
+
+    const home = stage.closest("main") || document.body;
+    function updateHover() {
+      const c = px < 0 ? null : cardAt(px, py);   // px stays -1 until the first pointer move
+      if (c === hovered) return;
+      hovered?.classList.remove("is-hover");
+      hovered = c;
+      home.style.cursor = c ? "pointer" : "";
+      if (c) {
+        c.classList.add("is-hover");
+        const idx = +c.dataset.idx;
+        showLabel(`<b>${pad(idx)}</b>${P[idx].title}`);
+      } else hideLabel();
+    }
+    addEventListener("pointermove", (e) => {
+      const blocked = e.target.closest("a:not(.card), button");
+      px = blocked ? -1 : e.clientX; py = e.clientY;
+    });
+    document.addEventListener("pointerleave", () => { px = -1; });
+    home.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;   // nav, footer links and the cards' own keyboard clicks
+      const c = cardAt(e.clientX, e.clientY);
+      if (c) { e.preventDefault(); c.click(); }
+    });
 
     const nudge = (amount) => {
       if (!amount) return;
@@ -244,7 +290,7 @@
   document.querySelectorAll("[data-gallery]").forEach((g) => {
     const track = g.querySelector(".gallery__track");
     const items = [...track.children];
-    const imgs = items.map((f) => f.querySelector("img"));
+    const imgs = items.map((f) => f.querySelector("img")).filter(Boolean); // videos play in place, pictures open big
     const counter = g.querySelector(".gallery__count");
     const bar = g.querySelector(".gallery__progress i");
 

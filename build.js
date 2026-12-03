@@ -9,42 +9,38 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const CORNER_TEXT = `Corner shops are small reflections of urban life, shaped by local culture, visual identity and everyday encounters. For two weeks in London, 20 students each studied a different shop in detail, using a variety of methods. At the same time, eight of us, the rovers, were constantly on the move and visited every shop once. My concept is based on a travel journal that the rovers continued to fill, so that each shop ended up with eight different reactions. The book guides readers through its pages the way you walk through a corner shop: first the facade at different times of day, then the entrance, the selection of goods, the shop owner and finally the exit.`;
 
 // ---- the ten projects (edit texts here, then re-run) ----
+// title = big name, kind = course / module, sub = short line above the description
+const W = (prefix, nums) => nums.map((n) => `img/work/${prefix}-${n}.webp`);
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const TODO = "Placeholder text — replace with your own project description.";
 const P = [
-  { slug: "around-the-corner", title: "Around the corner", giant: ["Around", "Corner"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", type: "Book", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
-    sub: "The little things", text: [CORNER_TEXT], cover: "img/corner-spread.jpg", gallery: ["img/corner-page.jpg", "img/corner-spread.jpg", "img/corner-owner.jpg"], color: ["#cfd3cf", "#2f6f68"] },
-  { slug: "blickwechsel", title: "Blickwechsel", giant: ["Blick", "Wechsel"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", type: "Book", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
-    sub: "I’m perfect", text: [CORNER_TEXT], cover: "img/corner-owner.jpg", gallery: ["img/corner-spread.jpg", "img/corner-owner.jpg", "img/corner-page.jpg"], color: ["#d6d6d2", "#1b1b1b"] },
-  { slug: "drehen", title: "Drehen", giant: ["Drehen"], year: 2025, format: "210mm x 297mm", tools: "Indesign,<br>Typography", type: "Editorial", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Turn it around", text: ["Drehen is a typographic booklet about rotation. One word, repeated until it stops being a word and becomes a texture. Every spread asks the reader to physically turn the publication, so reading becomes a movement of the hands as much as of the eyes.", "The bright orange cover carries the word in tone-on-tone type: visible from close up, almost invisible from a distance."], cover: "img/drehen-cover.jpg", gallery: ["img/drehen-cover.jpg"], color: ["#ff4a0d", "#e23a00"] },
-  { slug: "abdruck", title: "Abdruck", giant: ["Abdruck"], year: 2025, format: "297mm x 420mm", tools: "Stamp print,<br>Charcoal", type: "Print", collab: "Workshop at the<br>Fachklasse<br>Grafik Luzern.",
-    sub: "Pressure and trace", text: ["Abdruck explores what is left behind when something presses against paper. Hand-cut letter stamps in red meet rubbed charcoal surfaces; the paper is folded, creased and printed again until letters and texture can no longer be separated.", "The result is a series of large sheets where the process stays readable: every mistake is a trace, every trace is part of the type."], cover: "img/stamp-spread.jpg", gallery: ["img/stamp-spread.jpg"], color: ["#e9e5df", "#d1394b"] },
-  { slug: "rover-journal", title: "Rover Journal", giant: ["Rover", "Journal"], year: 2026, format: "148mm x 210mm", tools: "Handwriting,<br>Collage", type: "Journal", collab: "With the eight<br>rovers of the<br>London trip.",
-    sub: "Eight reactions", text: ["While the other students each stayed with a single shop, the rovers moved through the whole city and visited every shop once. This journal travelled with them. Each rover added a handwritten reaction, a sketch or a found object, so every shop ended up with eight different voices.", "The journal became the raw material for the book Around the corner."], cover: "img/corner-page.jpg", gallery: ["img/corner-page.jpg", "img/corner-spread.jpg"], color: ["#dcdcd8", "#3a3a3a"] },
-  { slug: "schriftmuster", title: "Schriftmuster", giant: ["Schrift", "Muster"], year: 2025, format: "170mm x 240mm", tools: "Glyphs,<br>Indesign", type: "Type specimen", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Aa to Zz", text: ["A specimen for a self-drawn display typeface. The booklet shows the alphabet at every size from 6 to 600 points, and tests the letters in headlines, numbers and short texts about the city of Luzern.", "Placeholder text — replace with your own project description."], cover: "img/schriftmuster.svg", color: ["#2340ff", "#ffffff"] },
-  { slug: "laerm", title: "Lärm", giant: ["Lärm"], year: 2025, format: "F4 Poster", tools: "Illustrator,<br>Screen print", type: "Poster series", collab: "For the Südpol<br>Luzern.",
-    sub: "Loud on the wall", text: ["A series of three screen-printed posters for a noise and experimental music evening. The letters are stretched and stacked until they vibrate like sound.", "Placeholder text — replace with your own project description."], cover: "img/laerm.svg", color: ["#d8ff3d", "#0b0b0b"] },
-  { slug: "fanzine-03", title: "Fanzine 03", giant: ["Fanzine", "03"], year: 2024, format: "A5, 24 pages", tools: "Photocopy,<br>Collage", type: "Zine", collab: "Self-published.",
-    sub: "Cut, copy, paste", text: ["The third issue of a small self-published zine. Photocopied collages, interviews with friends and a centre spread that unfolds into a poster.", "Placeholder text — replace with your own project description."], cover: "img/fanzine.svg", color: ["#111111", "#ff7ac8"] },
-  { slug: "kalender-2027", title: "Kalender 2027", giant: ["Kalender", "2027"], year: 2026, format: "300mm x 420mm", tools: "Indesign,<br>Risograph", type: "Calendar", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Twelve grids", text: ["A wall calendar in which each month is built on a different grid. The numbers stay the same, the system changes, and so the year becomes a small study in layout.", "Placeholder text — replace with your own project description."], cover: "img/kalender.svg", color: ["#f1ead8", "#e0301e"] },
-  { slug: "signet", title: "Signet", giant: ["Signet"], year: 2024, format: "Identity", tools: "Illustrator,<br>Branding", type: "Identity", collab: "For a local<br>bakery.",
-    sub: "A small round mark", text: ["A visual identity for a small neighbourhood bakery: a round signet that works as a stamp on paper bags, as a sticker and as a sign above the door.", "Placeholder text — replace with your own project description."], cover: "img/signet.svg", color: ["#c9c2f2", "#2b1f6b"] },
+  { slug: "torque", title: "Torque", kind: "Motion Graphics", giant: ["Torque"], year: 2025, format: "Motion", tools: "After Effects,<br>Typography", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Type set in motion.", text: ["Torque is a study in rotation. One word, turned again and again until it stops being a word and becomes movement and texture.", TODO], cover: "img/drehen-cover.jpg", gallery: ["img/drehen-cover.jpg"], placeholder: true, color: ["#ff4a0d", "#1b1b1b"] },
+  { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Newspaper", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
+    sub: "Rethinking beauty ideals.", text: [TODO], cover: "img/covers/im-perfect.jpg", gallery: W("bw-rep", range(1, 5)) },
+  { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
+    sub: "Stories of London’s cornershops.", text: [CORNER_TEXT], cover: "img/covers/cornerstones.jpg", gallery: [...W("lon-rep", ["01", "02"]), ...W("lon-rep", range(1, 17))] },
+  { slug: "out-of-norm", title: "Out of Norm", kind: "Paris Vorprojekt", giant: ["Out of", "Norm"], year: 2026, format: "Booklet", tools: "Indesign,<br>Photography", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Breaking DIN standards playfully.", text: [TODO], cover: "img/covers/out-of-norm.jpg", gallery: W("norm-rep", range(1, 7)) },
+  { slug: "between-the-lines", title: "Between the Lines", kind: "Typozine", giant: ["Between", "the Lines"], year: 2025, format: "Zine", tools: "Indesign,<br>Letterpress", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Leading, made visible.", text: [TODO], cover: "img/covers/between-the-lines.jpg", gallery: W("zab-rep", range(1, 5)) },
+  { slug: "polyphony", title: "Polyphony", kind: "Master Abschluss", giant: ["Polyphony"], year: 2026, format: "Poster series", tools: "Illustrator,<br>Print", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Torn layers, many voices.", text: [TODO], cover: "img/covers/polyphony.jpg", gallery: W("ma-rep", range(1, 9)) },
+  { slug: "beneath-the-surface", title: "Beneath the Surface", kind: "Lutz Woche", giant: ["Beneath", "the Surface"], year: 2026, format: "Information design", tools: "Illustrator,<br>Indesign", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Biodiversity shapes soil temperature.", text: [TODO], cover: "img/beneath-the-surface.svg", placeholder: true, color: ["#3b2a1e", "#e9dcc4"] },
+  { slug: "unwrapped", title: "Unwrapped", kind: "Bildwelten", giant: ["Unwrapped"], year: 2025, format: "Packaging", tools: "Photoshop,<br>Illustrator", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Packaging codes, broken.", text: [TODO], cover: "img/unwrapped.svg", placeholder: true, color: ["#f2f0ea", "#e4002b"] },
+  { slug: "center-of-gravity", title: "Center of Gravity", kind: "Würfel", giant: ["Center of", "Gravity"], year: 2025, format: "Animation", tools: "Layout,<br>Animation", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Layout guides perception.", text: [TODO], cover: "img/covers/center-of-gravity.jpg", gallery: range(1, 4).map((n) => `img/work/wurf-clip-${n}.mp4`) },
+  { slug: "around-the-clock", title: "Around the Clock", kind: "Foto/Layout", giant: ["Around", "the Clock"], year: 2025, format: "Magazine", tools: "Indesign,<br>Photography", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "One day, many eyes.", text: [TODO], cover: "img/covers/around-the-clock.jpg", gallery: W("lay-rep", range(1, 6)) },
 ];
+P.forEach((p) => (p.type = p.kind));
 
 // ---- placeholder pictures (SVG) ----
-const coverSvg = {
-  schriftmuster: ([bg, fg]) => `<rect width="600" height="800" fill="${bg}"/><text x="40" y="560" font-family="Georgia, serif" font-size="520" fill="${fg}" letter-spacing="-20">Aa</text><text x="44" y="70" font-family="Helvetica, Arial" font-weight="700" font-size="26" fill="${fg}">SCHRIFTMUSTER</text><text x="44" y="760" font-family="Helvetica, Arial" font-size="22" fill="${fg}">6 — 600 pt</text>`,
-  laerm: ([bg, fg]) => `<rect width="600" height="800" fill="${bg}"/>${[0, 1, 2, 3, 4].map((i) => `<text x="300" y="${200 + i * 150}" text-anchor="middle" font-family="Impact, Haettenschweiler, Arial Narrow Bold, sans-serif" font-size="${190 + i * 12}" fill="${fg}" transform="scale(1,${1 + i * 0.07})" opacity="${1 - i * 0.12}">LÄRM</text>`).join("")}`,
-  fanzine: ([bg, fg]) => `<rect width="600" height="800" fill="${bg}"/><circle cx="300" cy="360" r="230" fill="${fg}"/><text x="300" y="470" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="300" fill="${bg}">03</text><text x="40" y="760" font-family="Courier New, monospace" font-size="30" fill="${fg}">FANZINE / CUT COPY PASTE</text>`,
-  kalender: ([bg, fg]) => `<rect width="600" height="800" fill="${bg}"/><text x="40" y="190" font-family="Helvetica, Arial" font-weight="700" font-size="150" fill="${fg}">2027</text>${Array.from({ length: 35 }, (_, i) => `<text x="${50 + (i % 7) * 75}" y="${300 + Math.floor(i / 7) * 95}" font-family="Helvetica, Arial" font-size="${i % 9 === 0 ? 64 : 34}" fill="${fg}" opacity="${i % 9 === 0 ? 1 : 0.55}">${(i % 31) + 1}</text>`).join("")}`,
-  signet: ([bg, fg]) => `<rect width="600" height="800" fill="${bg}"/><circle cx="300" cy="380" r="200" fill="none" stroke="${fg}" stroke-width="22"/><circle cx="300" cy="380" r="90" fill="${fg}"/><path id="c" d="M300,380 m-150,0 a150,150 0 1,1 300,0" fill="none"/><text font-family="Helvetica, Arial" font-weight="700" font-size="30" letter-spacing="8" fill="${fg}"><textPath href="#c" startOffset="50%" text-anchor="middle">BÄCKEREI · LUZERN</textPath></text><text x="300" y="720" text-anchor="middle" font-family="Helvetica, Arial" font-size="24" fill="${fg}">SIGNET</text>`,
-};
+const coverSvg = (p) => { const [bg, fg] = p.color; return `<rect width="600" height="800" fill="${bg}"/>${p.giant.map((l, i) => `<text x="40" y="${420 + i * 130}" font-family="Impact, Haettenschweiler, Arial Narrow Bold, sans-serif" font-size="${Math.min(130, Math.floor(900 / l.length))}" fill="${fg}">${esc(l.toUpperCase())}</text>`).join("")}<text x="44" y="70" font-family="Helvetica, Arial" font-weight="700" font-size="24" fill="${fg}">${esc(p.kind.toUpperCase())}</text><text x="44" y="760" font-family="Helvetica, Arial" font-size="20" fill="${fg}" opacity="0.7">Placeholder — pictures follow</text>`; };
 const svg = (wd, ht, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${wd}" height="${ht}" viewBox="0 0 ${wd} ${ht}">${body}</svg>\n`;
-for (const p of P) {
-  const key = p.cover.match(/img\/(\w+)\.svg/);
-  if (key) w(p.cover, svg(600, 800, coverSvg[key[1]](p.color)));
-}
+for (const p of P) if (p.cover.endsWith(".svg")) w(p.cover, svg(600, 800, coverSvg(p)));
 // detail pictures for every project: a spread, a close-up page, a mock-up
 const textLines = (x, y, wd, n, col) => Array.from({ length: n }, (_, i) => `<rect x="${x}" y="${y + i * 16}" width="${i % 6 === 5 ? wd * 0.55 : wd}" height="6" fill="${col}" opacity="0.35"/>`).join("");
 const details = (p, i) => {
@@ -60,6 +56,8 @@ const details = (p, i) => {
 };
 for (const p of P) {
   p.gallery = [...(p.gallery || [p.cover])];
+  if (!p.placeholder) continue;          // real pictures: no placeholder details
+  if (!p.color) p.color = ["#cfd3cf", "#1b1b1b"];
   for (let i = 0; i < 3; i++) {
     const f = `img/${p.slug}-detail-${i + 1}.svg`;
     w(f, details(p, i));
@@ -123,7 +121,9 @@ ${nav(1)}
     ${giant(p.giant, p.giant.length > 1 ? 0.8 : 0.9)}
     <div class="gallery">
       <div class="gallery__track" tabindex="0" aria-label="Pictures of ${esc(p.title)}, scroll sideways">
-${p.gallery.map((src, k) => `        <figure class="gallery__item"><img src="../${src}" alt="${esc(p.title)} — picture ${k + 1}" ${k > 2 ? 'loading="lazy" ' : ""}draggable="false"></figure>`).join("\n")}
+${p.gallery.map((src, k) => src.endsWith(".mp4")
+  ? `        <figure class="gallery__item gallery__item--video"><video src="../${src}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.title)} — animation ${k + 1}"></video></figure>`
+  : `        <figure class="gallery__item"><img src="../${src}" alt="${esc(p.title)} — picture ${k + 1}" ${k > 2 ? 'loading="lazy" ' : ""}draggable="false"></figure>`).join("\n")}
       </div>
     </div>
     <div class="gallery__ui">
@@ -144,6 +144,7 @@ ${p.gallery.map((src, k) => `        <figure class="gallery__item"><img src="../
       <p>${p.tools}</p>
     </div>
     <div class="meta-r">
+      <p>${esc(p.kind)}</p>
       <p>${p.collab}</p>
     </div>
     <div class="text-page__body">
@@ -194,7 +195,7 @@ w("library.html", `${head("Archive — Ann-Robin Egli", 0)}
 ${nav(0, "library")}
 <main class="library">
   ${giant(["Archive"])}
-  <div class="library__head"><span>Selected work, ${P[P.length - 1].year}–${P[0].year}</span><span>${pad(P.length)} projects</span></div>
+  <div class="library__head"><span>Selected work, ${Math.min(...P.map((p) => p.year))}–${Math.max(...P.map((p) => p.year))}</span><span>${pad(P.length)} projects</span></div>
   <ul class="list">
 ${P.map((p, i) => `    <li><a href="projects/${p.slug}.html" data-img="${p.cover}">
       <img class="list__thumb" src="${p.cover}" alt="" loading="lazy">
