@@ -26,6 +26,7 @@
     const safeTop = parseFloat(getComputedStyle(safe).paddingTop) || 0;
     safe.remove();
     const vGap = phone ? Math.round(innerHeight * 0.08) : 0;
+    const topGap = phone ? vGap + safeTop : 0;   // the same space above every big title on phones
     document.querySelectorAll(".giant").forEach((g) => {
       const spans = [...g.querySelectorAll("span")];
       // every line gets its own size so it fills the full width of the screen
@@ -38,7 +39,8 @@
 
       // project pages: the letters span exactly the screen height, as wide as that allows
       if (g.closest(".project-hero")) {
-        const H = g.clientHeight;
+        // phones: keep the same space above (and below) the letters as on the other pages
+        const H = g.clientHeight - topGap - vGap;
         let inks = spans.map((s, i) => ink(s, sizes[i]));
         const minGap = spans.length > 1 ? H * 0.015 : 0;
         const total = inks.reduce((a, k) => a + k.bottom - k.top, 0) + minGap * (spans.length - 1);
@@ -50,7 +52,7 @@
         const inkSum = inks.reduce((a, k) => a + k.bottom - k.top, 0);
         // first line touches the top edge, last line the bottom edge, gaps shared evenly
         const gap = spans.length > 1 ? (H - inkSum) / (spans.length - 1) : 0;
-        let y = 0;
+        let y = topGap;
         spans.forEach((s, i) => {
           s.style.cssText = `font-size:${sizes[i]}px;line-height:1;position:absolute;left:0;right:0;top:${y - inks[i].top}px`;
           y += inks[i].bottom - inks[i].top + gap;
@@ -81,11 +83,11 @@
           const m = inkCtx.measureText(s.textContent.toUpperCase());
           const lh = parseFloat(cs.lineHeight) || sizes[0];
           const inkTop = s.getBoundingClientRect().top + scrollY + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
-          g.style.marginTop = `${-inkTop + (g.closest(".home") ? vGap + safeTop : 0)}px`;
+          g.style.marginTop = `${-inkTop + topGap}px`;
         }
       }
       // let the page know how tall the big word is, so content can start below it
-      g.parentElement.style.setProperty("--giant-h", g.offsetHeight + "px");
+      g.parentElement.style.setProperty("--giant-h", g.offsetHeight + (g.closest(".project-hero") ? 0 : topGap) + "px");
     });
   }
   fitGiant();
