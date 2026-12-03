@@ -16,7 +16,9 @@
   }
 
   function fitGiant() {
-    const W = document.documentElement.clientWidth;
+    // phones: keep the blurred letters a little away from the screen edges, so they don't look cut off
+    const sideGap = matchMedia("(max-width: 820px)").matches ? Math.round(document.documentElement.clientWidth * 0.05) : 0;
+    const W = document.documentElement.clientWidth - 2 * sideGap;
     document.querySelectorAll(".giant").forEach((g) => {
       const spans = [...g.querySelectorAll("span")];
       // every line gets its own size so it fills the full width of the screen
