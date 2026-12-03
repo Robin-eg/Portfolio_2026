@@ -55,13 +55,15 @@
   if (document.fonts) document.fonts.ready.then(fitGiant);
   addEventListener("resize", fitGiant);
 
-  // project pages: the space between the picture row and the project title is half its natural size
+  // project pages with a one-line background title: the space between the picture row and the project title is half its natural size
   function tightenText() {
     const ui = document.querySelector(".project-hero .gallery__ui");
     const page = document.querySelector(".text-page");
     const title = page && page.querySelector(".text-page__title");
     if (!ui || !title) return;
     page.style.marginTop = "0px";
+    // only when the big blurred title in the background is a single line
+    if (document.querySelectorAll(".project-hero .giant span").length !== 1) return;
     const gap = title.getBoundingClientRect().top - ui.getBoundingClientRect().bottom;
     page.style.marginTop = `${-Math.max(0, gap / 2)}px`;
   }
