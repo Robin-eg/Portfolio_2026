@@ -443,8 +443,15 @@
     addEventListener("scroll", () => {
       if (scrollY > 40) { clearTimeout(timer); hint.classList.remove("is-on"); }
     }, { passive: true });
+    // click: scroll so the project title + text sit in the middle, same space above and below
     hint.addEventListener("click", () => {
-      document.querySelector(".text-page")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      const page = document.querySelector(".text-page");
+      if (!page) return;
+      const parts = [...page.children].map((el) => el.getBoundingClientRect()).filter((r) => r.height);
+      const top = Math.min(...parts.map((r) => r.top)) + scrollY;
+      const bottom = Math.max(...parts.map((r) => r.bottom)) + scrollY;
+      const y = bottom - top < innerHeight ? top - (innerHeight - (bottom - top)) / 2 : top - 80;
+      scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
 
