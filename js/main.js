@@ -55,6 +55,21 @@
   if (document.fonts) document.fonts.ready.then(fitGiant);
   addEventListener("resize", fitGiant);
 
+  // project pages: the space between the picture row and the project title is half its natural size
+  function tightenText() {
+    const ui = document.querySelector(".project-hero .gallery__ui");
+    const page = document.querySelector(".text-page");
+    const title = page && page.querySelector(".text-page__title");
+    if (!ui || !title) return;
+    page.style.marginTop = "0px";
+    const gap = title.getBoundingClientRect().top - ui.getBoundingClientRect().bottom;
+    page.style.marginTop = `${-Math.max(0, gap / 2)}px`;
+  }
+  tightenText();
+  addEventListener("load", tightenText);
+  addEventListener("resize", tightenText);
+  if (document.fonts) document.fonts.ready.then(tightenText);
+
   /* ---------- Soft page transitions ---------- */
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
