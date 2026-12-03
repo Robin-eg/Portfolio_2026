@@ -454,12 +454,12 @@
       clearTimeout(idle);
       idle = setTimeout(show, 900);
     }, { passive: true });
-    // centre a set of elements in the space under the menu
+    // centre a set of elements on the screen: the same space above and below
     const centre = (els) => {
       const rs = els.filter(Boolean).map((el) => el.getBoundingClientRect()).filter((r) => r.height);
       const top = Math.min(...rs.map((r) => r.top)) + scrollY, bottom = Math.max(...rs.map((r) => r.bottom)) + scrollY;
-      const space = innerHeight - navH(), h = bottom - top;
-      const y = h < space ? top - navH() - (space - h) / 2 : top - navH() - 20;
+      const h = bottom - top;
+      const y = h < innerHeight ? top - (innerHeight - h) / 2 : top - navH() - 20;
       scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
     };
     hint.addEventListener("click", () => {
