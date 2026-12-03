@@ -1,11 +1,6 @@
 /* The 10 projects shown on the home page. Order = order of the cards. */
 window.PROJECTS = [
   {
-    "title": "Torque",
-    "url": "projects/torque.html",
-    "cover": "img/drehen-cover.jpg"
-  },
-  {
     "title": "Im/perfect",
     "url": "projects/im-perfect.html",
     "cover": "img/covers/im-perfect.jpg"
@@ -29,11 +24,6 @@ window.PROJECTS = [
     "title": "Polyphony",
     "url": "projects/polyphony.html",
     "cover": "img/covers/polyphony.jpg"
-  },
-  {
-    "title": "Beneath the Surface",
-    "url": "projects/beneath-the-surface.html",
-    "cover": "img/beneath-the-surface.svg"
   },
   {
     "title": "Unwrapped",
