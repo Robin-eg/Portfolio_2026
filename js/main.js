@@ -339,8 +339,7 @@
 
     // click a picture to see it big
     imgs.forEach((im, i) => {
-      im.addEventListener("click", () => { if (!moved) lightbox.open(imgs, i); });
-      im.addEventListener("pointerenter", () => showLabel("Drag · Click to enlarge"));
+      im.addEventListener("pointerenter", () => showLabel("Drag to browse"));   // pictures are not zoomable
       im.addEventListener("pointerleave", hideLabel);
     });
 

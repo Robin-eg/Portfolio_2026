@@ -45,6 +45,22 @@ const VIDEO_CROP = {
   "wurf-clip-3.mp4": [998, 1000, 36, 60, 66, 38],
   "wurf-clip-4.mp4": [1014, 1000, 42, 28, 40, 36],
 };
+// The photos are cut out but still have empty transparent space around the object.
+// img/work/crops.json says where the object sits in each photo, so the page can show just the object.
+let PHOTO_CROP = {};
+try { PHOTO_CROP = JSON.parse(fs.readFileSync(path.join(OUT, "img/work/crops.json"), "utf8")); } catch (e) {}
+// show only the [left, top, right, bottom] part of a W x H picture, at the row's height
+const croppedStyle = ([W, H, l, t, r, b]) => {
+  const cw = W - l - r, ch = H - t - b, pc = (v) => +(v * 100).toFixed(3) + "%";
+  return { fig: `aspect-ratio:${cw}/${ch}`, media: `width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}` };
+};
+const imageFigure = (src, alt, lazy) => {
+  const c = PHOTO_CROP[src.split("/").pop()];
+  const img = (style) => `<img src="../${src}" alt="${alt}" ${lazy ? 'loading="lazy" ' : ""}draggable="false"${style ? ` style="${style}"` : ""}>`;
+  if (!c) return `<figure class="gallery__item">${img()}</figure>`;
+  const st = croppedStyle(c);
+  return `<figure class="gallery__item gallery__item--crop" style="${st.fig}">${img(st.media)}</figure>`;
+};
 const videoFigure = (src, label) => {
   const c = VIDEO_CROP[src.split("/").pop()];
   if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
@@ -139,7 +155,7 @@ ${nav(1)}
       <div class="gallery__track" tabindex="0" aria-label="Pictures of ${esc(p.title)}, scroll sideways">
 ${p.gallery.map((src, k) => src.endsWith(".mp4")
   ? `        ${videoFigure(src, `${esc(p.title)} — animation ${k + 1}`)}`
-  : `        <figure class="gallery__item"><img src="../${src}" alt="${esc(p.title)} — picture ${k + 1}" ${k > 2 ? 'loading="lazy" ' : ""}draggable="false"></figure>`).join("\n")}
+  : `        ${imageFigure(src, `${esc(p.title)} — picture ${k + 1}`, k > 2)}`).join("\n")}
       </div>
     </div>
     <div class="gallery__ui">
