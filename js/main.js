@@ -26,8 +26,9 @@
     const safeTop = parseFloat(getComputedStyle(safe).paddingTop) || 0;
     safe.remove();
     const vGap = phone ? Math.round(innerHeight * 0.08) : 0;
-    const topGap = phone ? vGap + safeTop : 0;   // the same space above every big title on phones
     document.querySelectorAll(".giant").forEach((g) => {
+      // the same space above every big title on phones (a little more on the other pages than on the home page)
+      const topGap = phone ? Math.round(innerHeight * (g.closest(".home") ? 0.08 : 0.11)) + safeTop : 0;
       const spans = [...g.querySelectorAll("span")];
       // every line gets its own size so it fills the full width of the screen
       const sizes = spans.map((s) => {
