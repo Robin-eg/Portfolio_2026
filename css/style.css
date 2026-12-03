@@ -664,6 +664,8 @@ p { margin: 0 0 1em; }
 
 /* Design process button: a visible label and a gently moving arrow, so it reads as "there is more" */
 .process__toggle { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.process__label { font-size: 13px; letter-spacing: 0; }
+/* same font as the project info (year, format, tools) */
+.process__toggle { font: inherit; letter-spacing: inherit; }
+.process__label { font-size: inherit; font-weight: inherit; }
 .process:not(.is-open) .process__toggle svg { animation: hint-bob 2.2s ease-in-out infinite; }
 .process.is-open .process__toggle svg { animation: none; }
