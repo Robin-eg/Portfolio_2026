@@ -76,8 +76,18 @@
     page.style.marginTop = "0px";
     // only when the big blurred title in the background is a single line
     if (document.querySelectorAll(".project-hero .giant span").length !== 1) return;
-    // phones: keep the project text below the first screen (under Safari's search bar)
-    if (matchMedia("(max-width: 820px)").matches) return;
+    // phones: the project title sits where a second background line would end —
+    // the bottom of its letters lines up with the bottom of the big background word box
+    if (matchMedia("(max-width: 820px)").matches) {
+      const giant = document.querySelector(".project-hero .giant");
+      const cs = getComputedStyle(title);
+      const size = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || size;
+      inkCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+      const m = inkCtx.measureText(title.textContent);
+      const inkBottom = title.getBoundingClientRect().top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
+      page.style.marginTop = `${-(inkBottom - giant.getBoundingClientRect().bottom)}px`;
+      return;
+    }
     const gap = title.getBoundingClientRect().top - ui.getBoundingClientRect().bottom;
     page.style.marginTop = `${-Math.max(0, gap / 2)}px`;
   }
