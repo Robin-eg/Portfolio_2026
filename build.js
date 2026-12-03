@@ -15,7 +15,10 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const TODO = "Placeholder text — replace with your own project description.";
 const P = [
   { slug: "torque", title: "Torque", kind: "Motion Graphics", giant: ["Torque"], year: 2025, format: "Motion", tools: "After Effects", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Type set in motion.", text: ["Each of us was given a single word to translate into motion. Mine was \"Drehen\", German for \"to turn\". In After Effects I worked a lot with effects such as Cylinder and 3D to find as many ways as possible of showing the word. Sometimes the type is easy to read, sometimes the movement works without any letters at all. I chose bright, friendly colours to keep it light and playful, so turning feels lively rather than technical."], cover: "img/drehen-cover.jpg", gallery: ["img/drehen-cover.jpg", "img/work/torque-step-2.mp4", ...[0, 1.2, 2.4, 3.5].map((t) => `img/work/torque-casino.mp4#t=${t}`)] },
+    sub: "Type set in motion.", text: ["Each of us was given a single word to translate into motion. Mine was \"Drehen\", German for \"to turn\". In After Effects I worked a lot with effects such as Cylinder and 3D to find as many ways as possible of showing the word. Sometimes the type is easy to read, sometimes the movement works without any letters at all. I chose bright, friendly colours to keep it light and playful, so turning feels lively rather than technical."], cover: "img/drehen-cover.jpg", gallery: ["img/work/torque-step-2.mp4", ...[
+    "0,1.96",     // Experiment No. 07
+    "2.01,3.96",  // Experiment No. 11
+  ].map((part) => `img/work/torque-casino.mp4#t=${part}`)] },
   { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Poster, animation", tools: "Photography,<br>Photomontage", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
     sub: "Rethinking beauty ideals.", text: ["This project is about insecurities and how we see perfection. I photographed a friend in several series and distorted her skin, nose and eyes. For the poster and animation I worked with the idea of stamping, of labelling people. Most of us carry prejudices and label others by their looks, often without noticing. To show this, I used photomontage to burn the words \"Schön genug\" (\"beautiful enough\") into her cheek, the way a cow is branded with a hot iron. The image is meant to be unsettling. It asks how we are judged by our appearance and how we judge others in return."], cover: "img/covers/im-perfect.jpg", gallery: W("bw-rep", range(1, 5)) },
   { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
@@ -65,9 +68,10 @@ const imageFigure = (src, alt, lazy) => {
 };
 const videoFigure = (src, label) => {
   // "file.mp4#t=1.2" starts the video 1.2 s in (set by main.js), so copies of one video show different moments
-  const start = (src.match(/#t=([\d.]+)/) || [])[1];
+  // "file.mp4#t=1.2,2.4" plays only that section, over and over
+  const [, start, end] = src.match(/#t=([\d.]+)(?:,([\d.]+))?/) || [];
   src = src.split("#")[0];
-  const at = start ? ` data-start="${start}"` : "";
+  const at = (start ? ` data-start="${start}"` : "") + (end ? ` data-end="${end}"` : "");
   const c = VIDEO_CROP[src.split("/").pop()];
   if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}"${at} autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
   const [W, H, l, t, r, b] = c.map((v, i) => (i < 2 || !v ? v : v + 3)); // 3px extra for the soft edge

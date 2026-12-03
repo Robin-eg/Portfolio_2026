@@ -345,11 +345,20 @@
       if (e.key === "ArrowLeft") goTo(current() - 1);
     });
 
-    // copies of the same video start at different points, so each shows a different moment
-    track.querySelectorAll("video[data-start]").forEach((v) => {
-      const seek = () => { v.currentTime = Math.min(+v.dataset.start, (v.duration || 99) - 0.05); v.play().catch(() => {}); };
+    // a video can be cut into sections: each copy plays only its own part (data-start → data-end), on repeat
+    const parts = [...track.querySelectorAll("video[data-start]")];
+    parts.forEach((v) => {
+      const seek = () => { v.currentTime = +v.dataset.start; v.play().catch(() => {}); };
       if (v.readyState >= 1) seek(); else v.addEventListener("loadedmetadata", seek, { once: true });
+      v.addEventListener("ended", seek);
     });
+    if (parts.some((v) => v.dataset.end)) (function loopParts() {
+      parts.forEach((v) => {
+        const a = +v.dataset.start, b = +v.dataset.end;
+        if (b && (v.currentTime >= b || v.currentTime < a - 0.05)) v.currentTime = a;
+      });
+      requestAnimationFrame(loopParts);
+    })();
 
     // start at the first picture, without jumping once the page has loaded
     update();
