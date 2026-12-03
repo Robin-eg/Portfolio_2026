@@ -85,7 +85,8 @@
       inkCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
       const m = inkCtx.measureText(title.textContent);
       const inkBottom = title.getBoundingClientRect().top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
-      page.style.marginTop = `${-(inkBottom - giant.getBoundingClientRect().bottom)}px`;
+      const lower = 40;   // px further down than where a second background line would end
+      page.style.marginTop = `${-(inkBottom - giant.getBoundingClientRect().bottom - lower)}px`;
       return;
     }
     const gap = title.getBoundingClientRect().top - ui.getBoundingClientRect().bottom;
