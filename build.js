@@ -51,7 +51,11 @@ const processBlock = (p) => {
   const files = Object.keys(PROCESS).filter((f) => f.startsWith(p.slug + "-")).sort();
   if (!files.length) return "";
   const wide = (f) => PROCESS[f][0] / PROCESS[f][1] > 1.15;
-  const fig = (f, k, cls) => `<figure class="process__item process__item--${cls}"><img src="../img/process/${f}" alt="${esc(p.title)} — process ${k + 1}" loading="lazy" draggable="false" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}"></figure>`;
+  // .mp4 files play as short silent loops; the .jpg with the same name is shown until the video starts
+  const media = (f, k) => /\.mp4$/.test(f)
+    ? `<video src="../img/process/${f}" poster="../img/process/${f.replace(/\.mp4$/, ".jpg")}" muted loop playsinline preload="none" aria-label="${esc(p.title)} — process ${k + 1}" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}"></video>`
+    : `<img src="../img/process/${f}" alt="${esc(p.title)} — process ${k + 1}" loading="lazy" draggable="false" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}">`;
+  const fig = (f, k, cls) => `<figure class="process__item process__item--${cls}">${media(f, k)}</figure>`;
   const out = [];
   for (let k = 0; k < files.length; k++) {
     const f = files[k], g = files[k + 1];

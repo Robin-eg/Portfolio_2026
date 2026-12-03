@@ -514,7 +514,17 @@
       btn.setAttribute("aria-expanded", open);
       label.textContent = open ? "Hide the design process" : "Show the design process";
       if (open) setTimeout(() => box.querySelector(".process__grid").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+      else box.querySelectorAll("video").forEach((v) => v.pause());
     });
+    // process clips: play only while open and on screen (and not for people who prefer less motion)
+    const vids = box.querySelectorAll("video");
+    if (vids.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting && box.classList.contains("is-open")) e.target.play().catch(() => {});
+        else e.target.pause();
+      }), { threshold: 0.25 });
+      vids.forEach((v) => io.observe(v));
+    }
   });
 
   /* year in footers */
