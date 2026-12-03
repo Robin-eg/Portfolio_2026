@@ -621,3 +621,11 @@ p { margin: 0 0 1em; }
   transform: translateY(calc(-50% + 30px)) rotate(3deg);
 }
 .next:hover .next__thumb { transform: translateY(-50%) rotate(3deg); }
+
+/* Next project picture: a bit taller than the block, so it covers the arrow and overlaps both lines */
+.next { overflow: visible; }
+.next__thumb {
+  z-index: 3;
+  width: auto;
+  height: calc(100% + 28px);
+}
