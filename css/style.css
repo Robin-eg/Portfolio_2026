@@ -443,8 +443,8 @@ p { margin: 0 0 1em; }
 .about-hero > img {
   /* cut-out photo in front of the blurred title, on the right */
   position: absolute; z-index: 1;
-  left: 42.5%; top: 31.5%;
-  width: 59.5%; height: auto;
+  left: 28.85%; top: 17.9%;
+  width: 72.3%; height: auto;
   max-width: none;
 }
 .about-hero__text, .about-hero__contact { z-index: 2; }
