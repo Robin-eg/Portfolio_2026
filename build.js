@@ -62,7 +62,7 @@ const processBlock = (p) => {
   return `
   <div class="process">
     <button class="process__toggle" type="button" aria-expanded="false" aria-controls="process-${p.slug}">
-      <span class="sr-only">Show the design process</span>
+      <span class="process__label">Show the design process</span>
       <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 L24 21 L46 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     </button>
     <section class="process__body" id="process-${p.slug}" aria-label="Design process">

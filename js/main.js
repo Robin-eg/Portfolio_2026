@@ -436,29 +436,44 @@
     });
   }
 
-  /* ---------- PROJECT: scroll hint appears after a few seconds, goes once you scroll ---------- */
+  /* ---------- PROJECT: floating scroll arrow ----------
+     Appears after a few seconds at the bottom of the screen. It stays around (after you stop scrolling)
+     until the "design process" button is in view, so it's clear there is more below.
+     1st click: centres the project title + text. Next click: brings the design process button into view. */
   const hint = document.querySelector(".scroll-hint");
   if (hint) {
-    const timer = setTimeout(() => { if (scrollY < 40) hint.classList.add("is-on"); }, 3000);
+    const page = document.querySelector(".text-page");
+    const toggle = document.querySelector(".process__toggle");
+    const navH = () => document.querySelector(".nav")?.getBoundingClientRect().bottom || 0;
+    let ready = false, idle;
+    const toggleBelow = () => !toggle || toggle.getBoundingClientRect().top > innerHeight - 20;
+    const show = () => hint.classList.toggle("is-on", ready && toggleBelow());
+    setTimeout(() => { ready = true; show(); }, 3000);
     addEventListener("scroll", () => {
-      if (scrollY > 40) { clearTimeout(timer); hint.classList.remove("is-on"); }
+      hint.classList.remove("is-on");
+      clearTimeout(idle);
+      idle = setTimeout(show, 900);
     }, { passive: true });
-    // click: scroll so the project title + text sit in the middle, same space above and below
-    hint.addEventListener("click", () => {
-      const page = document.querySelector(".text-page");
-      if (!page) return;
-      const parts = [...page.children].map((el) => el.getBoundingClientRect()).filter((r) => r.height);
-      const top = Math.min(...parts.map((r) => r.top)) + scrollY;
-      const bottom = Math.max(...parts.map((r) => r.bottom)) + scrollY;
-      const y = bottom - top < innerHeight ? top - (innerHeight - (bottom - top)) / 2 : top - 80;
+    // centre a set of elements in the space under the menu
+    const centre = (els) => {
+      const rs = els.filter(Boolean).map((el) => el.getBoundingClientRect()).filter((r) => r.height);
+      const top = Math.min(...rs.map((r) => r.top)) + scrollY, bottom = Math.max(...rs.map((r) => r.bottom)) + scrollY;
+      const space = innerHeight - navH(), h = bottom - top;
+      const y = h < space ? top - navH() - (space - h) / 2 : top - navH() - 20;
       scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    hint.addEventListener("click", () => {
+      if (!page) return;
+      const textTop = page.firstElementChild.getBoundingClientRect().top;
+      if (textTop > navH() + 30) centre([...page.children]);          // first: the project text
+      else centre([toggle]);                                             // then: the design process button
     });
   }
 
   /* ---------- PROJECT: design process opens under the arrow ---------- */
   document.querySelectorAll(".process").forEach((box) => {
     const btn = box.querySelector(".process__toggle");
-    const label = btn.querySelector(".sr-only");
+    const label = btn.querySelector(".process__label");
     btn.addEventListener("click", () => {
       const open = box.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", open);

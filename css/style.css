@@ -649,7 +649,7 @@ p { margin: 0 0 1em; }
 /* Scroll hint: the same arrow as the process toggle, bottom centre of the first screen.
    It fades in after a few seconds and disappears once you scroll. */
 .scroll-hint {
-  position: absolute; z-index: 3;
+  position: fixed; z-index: 40;
   left: 50%; top: calc(100svh - 64px);
   transform: translateX(-50%);
   padding: 12px; background: none; border: 0; cursor: pointer;
@@ -661,3 +661,9 @@ p { margin: 0 0 1em; }
 .scroll-hint svg { display: block; animation: hint-bob 2.2s ease-in-out infinite; }
 @keyframes hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
+
+/* Design process button: a visible label and a gently moving arrow, so it reads as "there is more" */
+.process__toggle { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.process__label { font-size: 13px; letter-spacing: 0; }
+.process:not(.is-open) .process__toggle svg { animation: hint-bob 2.2s ease-in-out infinite; }
+.process.is-open .process__toggle svg { animation: none; }
