@@ -153,7 +153,7 @@ const head = (title, depth, desc = "Ann-Robin Egli — graphic design student fr
 const nav = (depth, current) => {
   const r = "../".repeat(depth);
   return `<nav class="nav" aria-label="Main">
-  <a href="${r}index.html"${current === "gallery" ? ' aria-current="page"' : ""}>Gallery</a>
+  <a href="${r}index.html"${current === "gallery" ? ' aria-current="page" class="nav__here"' : ""}>Gallery</a>
   <a href="${r}about.html"${current === "about" ? ' aria-current="page"' : ""}>About me</a>
 </nav>`;
 };
@@ -241,7 +241,7 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 <body>
 ${nav(0, "gallery")}
 <main class="home">
-  ${giant(["Ann-Robin"])}
+  ${giant(["Ann-Robin", "Gallery"])}
   <h2 class="sr-only">Ann-Robin Egli — selected projects</h2>
   <div class="stage" data-stage>
     <div class="stage__inner"></div>

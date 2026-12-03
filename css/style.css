@@ -669,3 +669,6 @@ p { margin: 0 0 1em; }
 .process__label { font-size: inherit; font-weight: inherit; }
 .process:not(.is-open) .process__toggle svg { animation: hint-bob 2.2s ease-in-out infinite; }
 .process.is-open .process__toggle svg { animation: none; }
+
+/* Home: "Gallery" is the big background word under the name, so the small menu link is hidden there */
+.nav a.nav__here { visibility: hidden; }
