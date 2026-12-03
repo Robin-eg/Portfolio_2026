@@ -573,7 +573,7 @@ p { margin: 0 0 1em; }
 /* ==========================================================
    Design process: arrow under the text opens a column of pictures
    ========================================================== */
-.text-page { padding-bottom: 50px; }
+.text-page { padding-bottom: clamp(90px, 9vw, 140px); }
 .process { position: relative; z-index: 2; padding: 0 var(--pad) 40px; }
 .process__toggle {
   display: block; margin: 0 auto;
