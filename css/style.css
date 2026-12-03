@@ -396,14 +396,14 @@ p { margin: 0 0 1em; }
 .list { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
 .list a {
   display: grid;
-  grid-template-columns: 60px 1fr 1fr 80px;
+  grid-template-columns: 60px 1fr 80px;
   gap: 20px;
   align-items: baseline;
   padding: 16px 0 12px;
   border-bottom: 1px solid var(--line);
   transition: padding 0.4s var(--ease-out), color 0.3s;
 }
-.list__no, .list__type, .list__year { font-size: 13px; letter-spacing: 0; }
+.list__no, .list__year { font-size: 13px; letter-spacing: 0; }
 .list__year { text-align: right; }
 .list__title {
   font-family: var(--font-title);
@@ -491,7 +491,6 @@ p { margin: 0 0 1em; }
   .list__thumb { display: block; grid-row: span 2; width: 64px; aspect-ratio: 3/4; object-fit: cover; }
   .list__no { display: none; }
   .list__year { text-align: left; }
-  .list__type { display: none; }
   .preview { display: none; }
 
   .about-hero { aspect-ratio: auto; height: auto; }
@@ -602,3 +601,15 @@ p { margin: 0 0 1em; }
 .process__item--full { grid-column: 1 / -1; }
 .process__item--single { grid-column: 1 / -1; width: 70%; justify-self: center; }
 @media (max-width: 640px) { .process__grid { gap: 8px; } .process__item--single { width: 80%; } }
+
+/* Round buttons: drawn arrows, same line weight as the rules, centred in the circle */
+.btn-round .arrow {
+  display: block; width: 18px; height: 12px;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: butt; stroke-linejoin: miter;
+}
+
+/* Next project: the name sits centred between the two lines */
+.next { padding: 0 var(--pad); display: grid; place-items: center; min-height: clamp(150px, 15vw, 240px); }
+.next__label { position: absolute; top: 20px; left: var(--pad); right: var(--pad); }
+.next__title { margin: 0; text-align: center; padding: 44px 0 30px; }

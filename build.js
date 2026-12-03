@@ -195,8 +195,8 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
       <span class="gallery__count">01 / ${pad(p.gallery.length)}</span>
       <span class="gallery__progress"><i></i></span>
       <span class="gallery__btns">
-        <button class="btn-round" data-prev aria-label="Previous picture">←</button>
-        <button class="btn-round" data-next aria-label="Next picture">→</button>
+        <button class="btn-round" data-prev aria-label="Previous picture"><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M17 6H1.5M6.5 1 1.5 6l5 5"/></svg></button>
+        <button class="btn-round" data-next aria-label="Next picture"><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5"/></svg></button>
       </span>
     </div>
   </section>
@@ -266,7 +266,6 @@ ${P.map((p, i) => `    <li><a href="projects/${p.slug}.html" data-img="${p.cover
       <img class="list__thumb" src="${p.cover}" alt="" loading="lazy">
       <span class="list__no">${pad(i + 1)}</span>
       <span class="list__title">${esc(p.title)}</span>
-      <span class="list__type">${esc(p.type)}</span>
       <span class="list__year">${p.year}</span>
     </a></li>`).join("\n")}
   </ul>

@@ -295,15 +295,26 @@
     const bar = g.querySelector(".gallery__progress i");
 
     // no snapping: the row stays exactly where you leave it
-    const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-    const current = () => {   // the first picture that is mostly in view on the left
-      const left = track.scrollLeft + padL();
-      const i = items.findIndex((it) => it.offsetLeft + it.offsetWidth / 2 > left);
-      return i < 0 ? items.length - 1 : i;
+    // centre of the visible row, and of each picture
+    const mid = () => track.scrollLeft + track.clientWidth / 2;
+    const centre = (it) => it.offsetLeft + it.offsetWidth / 2;
+    const current = () => {   // the picture you are looking at
+      const max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft <= 2) return 0;
+      if (track.scrollLeft >= max - 2) return items.length - 1;
+      let best = 0;
+      items.forEach((it, i) => { if (Math.abs(centre(it) - mid()) < Math.abs(centre(items[best]) - mid())) best = i; });
+      return best;
     };
-    const goTo = (i) => {     // arrows: line the picture up with the left edge
+    const goTo = (i) => {     // arrows: bring the picture to the middle of the screen
       i = Math.max(0, Math.min(items.length - 1, i));
-      track.scrollTo({ left: items[i].offsetLeft - padL(), behavior: reduceMotion ? "auto" : "smooth" });
+      track.scrollTo({ left: centre(items[i]) - track.clientWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    // next = first picture whose middle is right of the screen's middle; previous = last one left of it
+    const step = (dir) => {
+      const m = mid();
+      if (dir > 0) { const i = items.findIndex((it) => centre(it) > m + 4); goTo(i < 0 ? items.length - 1 : i); }
+      else { let i = -1; items.forEach((it, k) => { if (centre(it) < m - 4) i = k; }); goTo(Math.max(0, i)); }
     };
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
@@ -312,8 +323,8 @@
     };
     track.addEventListener("scroll", update, { passive: true });
 
-    g.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current() - 1));
-    g.querySelector("[data-next]")?.addEventListener("click", () => goTo(current() + 1));
+    g.querySelector("[data-prev]")?.addEventListener("click", () => step(-1));
+    g.querySelector("[data-next]")?.addEventListener("click", () => step(1));
 
     // drag to scroll with the mouse
     let down = false, moved = false, startX = 0, startLeft = 0;
@@ -341,8 +352,8 @@
 
     addEventListener("keydown", (e) => {
       if (lightbox.isOpen()) return;
-      if (e.key === "ArrowRight") goTo(current() + 1);
-      if (e.key === "ArrowLeft") goTo(current() - 1);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     });
 
     // a video can be cut into sections: each copy plays only its own part (data-start → data-end), on repeat
