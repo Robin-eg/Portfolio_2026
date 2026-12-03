@@ -199,6 +199,9 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
         <button class="btn-round" data-next aria-label="Next picture"><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5"/></svg></button>
       </span>
     </div>
+    <button class="scroll-hint" type="button" aria-label="Scroll down to the project text">
+      <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 L24 21 L46 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
   </section>
 
   <article class="text-page">

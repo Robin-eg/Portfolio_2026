@@ -436,6 +436,18 @@
     });
   }
 
+  /* ---------- PROJECT: scroll hint appears after a few seconds, goes once you scroll ---------- */
+  const hint = document.querySelector(".scroll-hint");
+  if (hint) {
+    const timer = setTimeout(() => { if (scrollY < 40) hint.classList.add("is-on"); }, 3000);
+    addEventListener("scroll", () => {
+      if (scrollY > 40) { clearTimeout(timer); hint.classList.remove("is-on"); }
+    }, { passive: true });
+    hint.addEventListener("click", () => {
+      document.querySelector(".text-page")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
   /* ---------- PROJECT: design process opens under the arrow ---------- */
   document.querySelectorAll(".process").forEach((box) => {
     const btn = box.querySelector(".process__toggle");

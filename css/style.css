@@ -645,3 +645,19 @@ p { margin: 0 0 1em; }
     padding: 58px 0 calc(100lvh - 100svh);
   }
 }
+
+/* Scroll hint: the same arrow as the process toggle, bottom centre of the first screen.
+   It fades in after a few seconds and disappears once you scroll. */
+.scroll-hint {
+  position: absolute; z-index: 3;
+  left: 50%; top: calc(100svh - 64px);
+  transform: translateX(-50%);
+  padding: 12px; background: none; border: 0; cursor: pointer;
+  color: #fff; mix-blend-mode: difference;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.8s;
+}
+.scroll-hint.is-on { opacity: 1; pointer-events: auto; }
+.scroll-hint svg { display: block; animation: hint-bob 2.2s ease-in-out infinite; }
+@keyframes hint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
