@@ -47,6 +47,18 @@
           y += inks[i].bottom - inks[i].top + gap;
         });
       }
+      // phones: the letters of the first line touch the top of the screen exactly
+      else {
+        g.style.marginTop = "0px";
+        if (matchMedia("(max-width: 820px)").matches && spans[0]) {
+          const s = spans[0], cs = getComputedStyle(s);
+          inkCtx.font = `${cs.fontWeight} ${sizes[0]}px ${cs.fontFamily}`;
+          const m = inkCtx.measureText(s.textContent.toUpperCase());
+          const lh = parseFloat(cs.lineHeight) || sizes[0];
+          const inkTop = s.getBoundingClientRect().top + scrollY + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+          g.style.marginTop = `${-inkTop}px`;
+        }
+      }
       // let the page know how tall the big word is, so content can start below it
       g.parentElement.style.setProperty("--giant-h", g.offsetHeight + "px");
     });
