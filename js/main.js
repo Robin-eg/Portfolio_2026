@@ -48,6 +48,18 @@
         });
       }
       // phones: the letters of the first line touch the top of the screen exactly
+      // home: the bottom word's letters sit exactly on the bottom edge of the screen
+      else if (g.classList.contains("giant--bottom")) {
+        g.style.marginBottom = "0px";
+        const s = spans[0], cs = getComputedStyle(s);
+        inkCtx.font = `${cs.fontWeight} ${sizes[0]}px ${cs.fontFamily}`;
+        const m = inkCtx.measureText(s.textContent.toUpperCase());
+        const lh = parseFloat(cs.lineHeight) || sizes[0];
+        const r = s.getBoundingClientRect();
+        const inkBottom = r.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
+        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom)}px`;
+        return;
+      }
       else {
         g.style.marginTop = "0px";
         if (matchMedia("(max-width: 820px)").matches && spans[0]) {

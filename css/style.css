@@ -120,6 +120,7 @@ p { margin: 0 0 1em; }
   position: relative;
 }
 .home .giant { top: -0.12em; }
+.home .giant--bottom { top: auto; bottom: 0; }
 
 .stage {
   position: absolute;
@@ -170,10 +171,12 @@ p { margin: 0 0 1em; }
   display: flex; justify-content: space-between; align-items: end; gap: 20px;
   font-size: 13px;
   letter-spacing: 0;
-  color: var(--muted);
+  color: #fff;
+  mix-blend-mode: difference;   /* stays readable over the big black word */
   pointer-events: none;
 }
-.home__foot strong { color: var(--ink); font-weight: 600; }
+.home__foot > span:last-child { opacity: 0.7; }
+.home__foot strong { color: #fff; font-weight: 600; }
 
 /* Cursor label (home + library) */
 .cursor-label {

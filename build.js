@@ -167,7 +167,7 @@ const foot = (depth) => {
   <a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">Instagram</a>
 </footer>`;
 };
-const giant = (lines, fit) => `<h1 class="giant" aria-hidden="true"${fit ? ` data-fit="${fit}"` : ""}>${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h1>`;
+const giant = (lines, fit, cls) => `<h1 class="giant${cls ? " " + cls : ""}" aria-hidden="true"${fit ? ` data-fit="${fit}"` : ""}>${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h1>`;
 const pad = (n) => String(n).padStart(2, "0");
 
 // ---- js/projects.js (data for the home stream) ----
@@ -241,7 +241,8 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 <body>
 ${nav(0, "gallery")}
 <main class="home">
-  ${giant(["Ann-Robin", "Gallery"])}
+  ${giant(["Gallery"])}
+  ${giant(["Ann-Robin"], 0, "giant--bottom")}
   <h2 class="sr-only">Ann-Robin Egli — selected projects</h2>
   <div class="stage" data-stage>
     <div class="stage__inner"></div>
