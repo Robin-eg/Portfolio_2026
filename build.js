@@ -43,6 +43,38 @@ const VIDEO_CROP = {
 };
 // The photos are cut out but still have empty transparent space around the object.
 // img/work/crops.json says where the object sits in each photo, so the page can show just the object.
+// Design process pictures (img/process/<slug>-NN.jpg) and their sizes
+let PROCESS = {};
+try { PROCESS = JSON.parse(fs.readFileSync(path.join(OUT, "img/process/sizes.json"), "utf8")); } catch (e) {}
+// Like a layout sheet: wide pictures get a full row, two upright ones share a row, a single upright one sits centred
+const processBlock = (p) => {
+  const files = Object.keys(PROCESS).filter((f) => f.startsWith(p.slug + "-")).sort();
+  if (!files.length) return "";
+  const wide = (f) => PROCESS[f][0] / PROCESS[f][1] > 1.15;
+  const fig = (f, k, cls) => `<figure class="process__item process__item--${cls}"><img src="../img/process/${f}" alt="${esc(p.title)} — process ${k + 1}" loading="lazy" draggable="false" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}"></figure>`;
+  const out = [];
+  for (let k = 0; k < files.length; k++) {
+    const f = files[k], g = files[k + 1];
+    if (wide(f)) out.push(fig(f, k, "full"));
+    else if (g && !wide(g)) { out.push(fig(f, k, "half"), fig(g, k + 1, "half")); k++; }
+    else out.push(fig(f, k, "single"));
+  }
+  return `
+  <div class="process">
+    <button class="process__toggle" type="button" aria-expanded="false" aria-controls="process-${p.slug}">
+      <span class="sr-only">Show the design process</span>
+      <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 L24 21 L46 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <section class="process__body" id="process-${p.slug}" aria-label="Design process">
+      <div class="process__inner">
+        <div class="process__grid">
+${out.map((x) => "          " + x).join("\n")}
+        </div>
+      </div>
+    </section>
+  </div>
+`;
+};
 let PHOTO_CROP = {};
 try { PHOTO_CROP = JSON.parse(fs.readFileSync(path.join(OUT, "img/work/crops.json"), "utf8")); } catch (e) {}
 // show only the [left, top, right, bottom] part of a W x H picture, at the row's height
@@ -185,7 +217,7 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
 ${p.text.map((t) => `      <p>${esc(t)}</p>`).join("\n")}
     </div>
   </article>
-
+${processBlock(p)}
   <a class="next" href="${next.slug}.html">
     <span class="next__label"><span>Next project — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}</span><span>→</span></span>
     <span class="next__title">${esc(next.title)}</span>
@@ -262,30 +294,6 @@ ${nav(0, "about")}
     </dl>
   </section>
 
-  <section class="about-more">
-    <div>
-      <h2>Education</h2>
-      <ul>
-        <li><span>Fachklasse Grafik Luzern</span><span>now</span></li>
-        <li><span>London study trip, corner shops</span><span>2026</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Tools</h2>
-      <ul>
-        <li><span>InDesign</span><span>Editorial</span></li>
-        <li><span>Photoshop, Illustrator</span><span>Image &amp; Vector</span></li>
-        <li><span>Photography</span><span>Analog &amp; digital</span></li>
-        <li><span>Print</span><span>Stamp, Riso, Screen</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Projects</h2>
-      <ul>
-${P.map((p) => `        <li><a href="projects/${p.slug}.html">${esc(p.title)}</a><span>${p.year}</span></li>`).join("\n")}
-      </ul>
-    </div>
-  </section>
 </main>
 ${foot(0)}
 <script src="js/main.js?v=${V}"></script>

@@ -383,6 +383,18 @@
     });
   }
 
+  /* ---------- PROJECT: design process opens under the arrow ---------- */
+  document.querySelectorAll(".process").forEach((box) => {
+    const btn = box.querySelector(".process__toggle");
+    const label = btn.querySelector(".sr-only");
+    btn.addEventListener("click", () => {
+      const open = box.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open);
+      label.textContent = open ? "Hide the design process" : "Show the design process";
+      if (open) setTimeout(() => box.querySelector(".process__grid").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    });
+  });
+
   /* year in footers */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
