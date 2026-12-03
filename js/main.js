@@ -76,6 +76,8 @@
     page.style.marginTop = "0px";
     // only when the big blurred title in the background is a single line
     if (document.querySelectorAll(".project-hero .giant span").length !== 1) return;
+    // phones: keep the project text below the first screen (under Safari's search bar)
+    if (matchMedia("(max-width: 820px)").matches) return;
     const gap = title.getBoundingClientRect().top - ui.getBoundingClientRect().bottom;
     page.style.marginTop = `${-Math.max(0, gap / 2)}px`;
   }
