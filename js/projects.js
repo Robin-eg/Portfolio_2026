@@ -28,7 +28,7 @@ window.PROJECTS = [
   {
     "title": "Unwrapped",
     "url": "projects/unwrapped.html",
-    "cover": "img/unwrapped.svg"
+    "cover": "img/covers/unwrapped.jpg"
   },
   {
     "title": "Center of Gravity",
