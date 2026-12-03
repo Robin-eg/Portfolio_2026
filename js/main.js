@@ -19,7 +19,13 @@
     const W = document.documentElement.clientWidth;
     // phones, home page: the two words keep a little distance from the top and bottom of the screen
     const phone = matchMedia("(max-width: 820px)").matches;
-    const vGap = phone ? Math.round(innerHeight * 0.05) : 0;
+    // (plus the iPhone status bar / home bar areas, so the blur is never hidden behind them)
+    const safe = document.createElement("div");
+    safe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+    document.body.appendChild(safe);
+    const safeTop = parseFloat(getComputedStyle(safe).paddingTop) || 0, safeBottom = parseFloat(getComputedStyle(safe).paddingBottom) || 0;
+    safe.remove();
+    const vGap = phone ? Math.round(innerHeight * 0.08) : 0;
     document.querySelectorAll(".giant").forEach((g) => {
       const spans = [...g.querySelectorAll("span")];
       // every line gets its own size so it fills the full width of the screen
@@ -60,7 +66,7 @@
         const lh = parseFloat(cs.lineHeight) || sizes[0];
         const r = s.getBoundingClientRect();
         const inkBottom = r.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
-        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom) + vGap}px`;
+        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom) + (phone ? vGap + safeBottom : 0)}px`;
         return;
       }
       else {
@@ -71,7 +77,7 @@
           const m = inkCtx.measureText(s.textContent.toUpperCase());
           const lh = parseFloat(cs.lineHeight) || sizes[0];
           const inkTop = s.getBoundingClientRect().top + scrollY + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
-          g.style.marginTop = `${-inkTop + (g.closest(".home") ? vGap : 0)}px`;
+          g.style.marginTop = `${-inkTop + (g.closest(".home") ? vGap + safeTop : 0)}px`;
         }
       }
       // let the page know how tall the big word is, so content can start below it
