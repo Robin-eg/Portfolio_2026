@@ -13,7 +13,7 @@ window.PROJECTS = [
   {
     "title": "Cornerstones",
     "url": "projects/cornerstones.html",
-    "cover": "img/covers/cornerstones.jpg"
+    "cover": "img/covers/cornerstones.png"
   },
   {
     "title": "Out of Norm",
@@ -23,7 +23,7 @@ window.PROJECTS = [
   {
     "title": "Between the Lines",
     "url": "projects/between-the-lines.html",
-    "cover": "img/covers/between-the-lines.jpg"
+    "cover": "img/covers/between-the-lines.png"
   },
   {
     "title": "Polyphony",

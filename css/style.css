@@ -143,7 +143,7 @@ p { margin: 0 0 1em; }
   width: var(--w);
   aspect-ratio: 3 / 4;
   margin-top: calc(var(--w) * -0.62);
-  background: #d8d8d8;
+  background: transparent;
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
   will-change: transform, opacity;
   transform-origin: 50% 50%;
@@ -227,10 +227,10 @@ p { margin: 0 0 1em; }
   scroll-snap-align: center;
   height: clamp(260px, 38vw + 22svh, 764px);
   max-height: 64svh;
-  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.5);
-  background: #ddd;
+  background: transparent;   /* the photos are cut out: let the page show through */
 }
-.gallery__item video { height: 100%; width: auto; display: block; background: #fff; }
+.gallery__item--video { position: relative; overflow: hidden; }
+.gallery__item video { display: block; position: absolute; max-width: none; }
 .gallery__item img {
   height: 100%;
   width: auto;

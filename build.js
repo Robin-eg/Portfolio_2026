@@ -19,11 +19,11 @@ const P = [
   { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Newspaper", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
     sub: "Rethinking beauty ideals.", text: [TODO], cover: "img/covers/im-perfect.jpg", gallery: W("bw-rep", range(1, 5)) },
   { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
-    sub: "Stories of London’s cornershops.", text: [CORNER_TEXT], cover: "img/covers/cornerstones.jpg", gallery: [...W("lon-rep", ["01", "02"]), ...W("lon-rep", range(1, 17))] },
+    sub: "Stories of London’s cornershops.", text: [CORNER_TEXT], cover: "img/covers/cornerstones.png", gallery: [...W("lon-rep", ["01", "02"]), ...W("lon-rep", range(1, 17))] },
   { slug: "out-of-norm", title: "Out of Norm", kind: "Paris Vorprojekt", giant: ["Out of", "Norm"], year: 2026, format: "Booklet", tools: "Indesign,<br>Photography", collab: "Fachklasse<br>Grafik Luzern.",
     sub: "Breaking DIN standards playfully.", text: [TODO], cover: "img/covers/out-of-norm.jpg", gallery: W("norm-rep", range(1, 7)) },
   { slug: "between-the-lines", title: "Between the Lines", kind: "Typozine", giant: ["Between", "the Lines"], year: 2025, format: "Zine", tools: "Indesign,<br>Letterpress", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Leading, made visible.", text: [TODO], cover: "img/covers/between-the-lines.jpg", gallery: W("zab-rep", range(1, 5)) },
+    sub: "Leading, made visible.", text: [TODO], cover: "img/covers/between-the-lines.png", gallery: W("zab-rep", range(1, 5)) },
   { slug: "polyphony", title: "Polyphony", kind: "Master Abschluss", giant: ["Polyphony"], year: 2026, format: "Poster series", tools: "Illustrator,<br>Print", collab: "Fachklasse<br>Grafik Luzern.",
     sub: "Torn layers, many voices.", text: [TODO], cover: "img/covers/polyphony.jpg", gallery: W("ma-rep", range(1, 9)) },
   { slug: "beneath-the-surface", title: "Beneath the Surface", kind: "Lutz Woche", giant: ["Beneath", "the Surface"], year: 2026, format: "Information design", tools: "Illustrator,<br>Indesign", collab: "Fachklasse<br>Grafik Luzern.",
@@ -36,6 +36,22 @@ const P = [
     sub: "One day, many eyes.", text: [TODO], cover: "img/covers/around-the-clock.jpg", gallery: W("lay-rep", range(1, 6)) },
 ];
 P.forEach((p) => (p.type = p.kind));
+
+// The Würfel videos have a black frame where the photo was transparent (videos can't be).
+// Measured size of each video and how much black to cut off: [width, height, left, top, right, bottom]
+const VIDEO_CROP = {
+  "wurf-clip-1.mp4": [1018, 1000, 34, 20, 34, 24],
+  "wurf-clip-2.mp4": [968, 1000, 50, 48, 54, 68],
+  "wurf-clip-3.mp4": [998, 1000, 36, 60, 66, 38],
+  "wurf-clip-4.mp4": [1014, 1000, 42, 28, 40, 36],
+};
+const videoFigure = (src, label) => {
+  const c = VIDEO_CROP[src.split("/").pop()];
+  if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+  const [W, H, l, t, r, b] = c.map((v, i) => (i < 2 ? v : v + 3)); // 3px extra for the soft edge
+  const cw = W - l - r, ch = H - t - b, pc = (v) => +(v * 100).toFixed(3) + "%";
+  return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}" style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+};
 
 // ---- placeholder pictures (SVG) ----
 const coverSvg = (p) => { const [bg, fg] = p.color; return `<rect width="600" height="800" fill="${bg}"/>${p.giant.map((l, i) => `<text x="40" y="${420 + i * 130}" font-family="Impact, Haettenschweiler, Arial Narrow Bold, sans-serif" font-size="${Math.min(130, Math.floor(900 / l.length))}" fill="${fg}">${esc(l.toUpperCase())}</text>`).join("")}<text x="44" y="70" font-family="Helvetica, Arial" font-weight="700" font-size="24" fill="${fg}">${esc(p.kind.toUpperCase())}</text><text x="44" y="760" font-family="Helvetica, Arial" font-size="20" fill="${fg}" opacity="0.7">Placeholder — pictures follow</text>`; };
@@ -122,7 +138,7 @@ ${nav(1)}
     <div class="gallery">
       <div class="gallery__track" tabindex="0" aria-label="Pictures of ${esc(p.title)}, scroll sideways">
 ${p.gallery.map((src, k) => src.endsWith(".mp4")
-  ? `        <figure class="gallery__item gallery__item--video"><video src="../${src}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.title)} — animation ${k + 1}"></video></figure>`
+  ? `        ${videoFigure(src, `${esc(p.title)} — animation ${k + 1}`)}`
   : `        <figure class="gallery__item"><img src="../${src}" alt="${esc(p.title)} — picture ${k + 1}" ${k > 2 ? 'loading="lazy" ' : ""}draggable="false"></figure>`).join("\n")}
       </div>
     </div>
