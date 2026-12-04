@@ -6,13 +6,10 @@ const OUT = process.argv[2];
 const w = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const CORNER_TEXT = `Corner shops are small reflections of urban life, shaped by local culture, visual identity and everyday encounters. For two weeks in London, 20 students each studied a different shop in detail, using a variety of methods. At the same time, eight of us, the rovers, were constantly on the move and visited every shop once. My concept is based on a travel journal that the rovers continued to fill, so that each shop ended up with eight different reactions. The book guides readers through its pages the way you walk through a corner shop: first the facade at different times of day, then the entrance, the selection of goods, the shop owner and finally the exit.`;
-
 // ---- the projects (edit texts here, then re-run) ----
 // title = big name, kind = course / module, sub = short line above the description
 const W = (prefix, nums) => nums.map((n) => `img/work/${prefix}-${n}.webp`);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-const TODO = "Placeholder text — replace with your own project description.";
 const P = [
   { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Poster, Animation", tools: "Photography,<br>Photomontage", collab: "In collaboration<br>with the students<br>of Fachklasse<br>Grafik Luzern.",
     sub: "Rethinking beauty ideals.", text: ["This project is about insecurities and how we see perfection. I photographed a friend in several series and distorted her skin, nose and eyes. For the poster and animation I worked with the idea of stamping, of labelling people. Most of us carry prejudices and label others by their looks, often without noticing. To show this, I used photomontage to burn the words \"Schön genug\" (\"beautiful enough\") into her cheek, the way a cow is branded with a hot iron. The image is meant to be unsettling. It asks how we are judged by our appearance and how we judge others in return."], cover: "img/covers/im-perfect.jpg", gallery: ["img/work/imp-poster.jpg", "img/work/imp-erase.mp4", "img/work/imp-flip.mp4", ...W("bw-rep", range(1, 5))] },
@@ -31,7 +28,6 @@ const P = [
   { slug: "around-the-clock", title: "Around the Clock", kind: "Foto/Layout", giant: ["Around", "the Clock"], year: 2025, format: "Book", tools: "InDesign,<br>Photography", collab: "After Christian<br>Marclay’s<br>The Clock.",
     sub: "One day, many eyes.", text: ["The starting point was Christian Marclay’s film The Clock. He edits countless film scenes showing a clock into a 24-hour film. Following this idea, each of us was given a time of day that followed on from the previous one. For it we wrote a story and planned a series of six images. From this material I designed a screenplay. A timeline runs down the right edge of every page through the whole book and links the images to their times. Together our stories make up a full day, much like the many fragments in Marclay’s film."], cover: "img/covers/around-the-clock.jpg", gallery: W("lay-rep", range(1, 6)) },
 ];
-P.forEach((p) => (p.type = p.kind));
 
 // ---- German versions (shown when a visitor switches the language to DE) ----
 const DE = {
@@ -122,38 +118,11 @@ const videoFigure = (src, label) => {
   return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}"${at} style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" muted loop playsinline preload="metadata" aria-label="${label}"></video></figure>`;
 };
 
-// ---- placeholder pictures (SVG) ----
-const coverSvg = (p) => { const [bg, fg] = p.color; return `<rect width="600" height="800" fill="${bg}"/>${p.giant.map((l, i) => `<text x="40" y="${420 + i * 130}" font-family="Impact, Haettenschweiler, Arial Narrow Bold, sans-serif" font-size="${Math.min(130, Math.floor(900 / l.length))}" fill="${fg}">${esc(l.toUpperCase())}</text>`).join("")}<text x="44" y="70" font-family="Helvetica, Arial" font-weight="700" font-size="24" fill="${fg}">${esc(p.kind.toUpperCase())}</text><text x="44" y="760" font-family="Helvetica, Arial" font-size="20" fill="${fg}" opacity="0.7">Placeholder — pictures follow</text>`; };
-const svg = (wd, ht, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${wd}" height="${ht}" viewBox="0 0 ${wd} ${ht}">${body}</svg>\n`;
-for (const p of P) if (p.cover.endsWith(".svg")) w(p.cover, svg(600, 800, coverSvg(p)));
-// detail pictures for every project: a spread, a close-up page, a mock-up
-const textLines = (x, y, wd, n, col) => Array.from({ length: n }, (_, i) => `<rect x="${x}" y="${y + i * 16}" width="${i % 6 === 5 ? wd * 0.55 : wd}" height="6" fill="${col}" opacity="0.35"/>`).join("");
-const details = (p, i) => {
-  const [a, b] = p.color;
-  const paper = "#f3f2ee";
-  const label = (x, y) => `<text x="${x}" y="${y}" font-family="Helvetica, Arial" font-size="15" fill="#888">Placeholder · ${esc(p.title)} · Bild 0${i + 2}</text>`;
-  if (i === 0) // open spread
-    return svg(1100, 800, `<rect width="1100" height="800" fill="#e2e2e0"/><rect x="50" y="60" width="500" height="680" fill="${paper}"/><rect x="550" y="60" width="500" height="680" fill="#fbfaf7"/><rect x="90" y="110" width="420" height="330" fill="${a}"/><text x="90" y="520" font-family="Impact, Arial Narrow, sans-serif" font-size="70" fill="${b === "#ffffff" ? a : b}">${esc(p.title.toUpperCase())}</text>${textLines(590, 120, 420, 26, "#000")}${textLines(90, 560, 420, 9, "#000")}${label(60, 780)}`);
-  if (i === 1) // single page close-up
-    return svg(600, 800, `<rect width="600" height="800" fill="${paper}"/><rect x="0" y="0" width="600" height="470" fill="${a}"/><circle cx="420" cy="230" r="120" fill="${b}" opacity="0.85"/>${textLines(50, 520, 500, 13, "#000")}${label(50, 775)}`);
-  // mock-up on the table
-  return svg(900, 800, `<rect width="900" height="800" fill="#cfcfcb"/><g transform="rotate(-8 450 400)"><rect x="235" y="120" width="430" height="570" fill="#000" opacity="0.18" transform="translate(16 18)"/><rect x="235" y="120" width="430" height="570" fill="${a}"/><text x="265" y="640" font-family="Impact, Arial Narrow, sans-serif" font-size="64" fill="${b}">${esc(p.title.toUpperCase())}</text></g>${label(40, 775)}`);
-};
-for (const p of P) {
-  p.gallery = [...(p.gallery || [p.cover])];
-  if (!p.placeholder) continue;          // real pictures: no placeholder details
-  if (!p.color) p.color = ["#cfd3cf", "#1b1b1b"];
-  for (let i = 0; i < 3; i++) {
-    const f = `img/${p.slug}-detail-${i + 1}.svg`;
-    w(f, details(p, i));
-    p.gallery.push(f);
-  }
-  if (!p.gallery.includes(p.cover)) p.gallery.unshift(p.cover);
-}
+for (const p of P) p.gallery = [...(p.gallery || [p.cover])];
 
 // ---- shared bits ----
 // public address of the site (for link previews, sitemap and the 404 page)
-const SITE = "https://robin-eg.github.io/Portfolio_2026/";
+const SITE = "https://ann-robin-egli.ch/";
 const head = (title, depth, desc = "Ann-Robin Egli — graphic design student from Switzerland. Books, editorial design, typography and photography.", image = "img/covers/im-perfect.jpg", page = "") => {
   const r = "../".repeat(depth);
   return `<!DOCTYPE html>

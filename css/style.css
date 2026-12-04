@@ -634,9 +634,7 @@ p { margin: 0 0 1em; }
 .process.is-open .process__grid { opacity: 1; transform: none; transition-delay: 0.15s; }
 .process__item { margin: 0 0 14px; break-inside: avoid; }
 .process__item img, .process__item video { display: block; width: 100%; height: auto; object-fit: cover; }
-.process__item--full { grid-column: auto; }
-.process__item--single { grid-column: 1 / -1; width: 70%; justify-self: center; }
-@media (max-width: 640px) { .process__grid { column-gap: 8px; } .process__item { margin-bottom: 8px; } .process__item--single { width: 80%; } }
+@media (max-width: 640px) { .process__grid { column-gap: 8px; } .process__item { margin-bottom: 8px; } }
 
 /* Round buttons: drawn arrows, same line weight as the rules, centred in the circle */
 .arrow {

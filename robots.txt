@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://robin-eg.github.io/Portfolio_2026/sitemap.xml
+Sitemap: https://ann-robin-egli.ch/sitemap.xml

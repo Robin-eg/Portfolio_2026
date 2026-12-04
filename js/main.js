@@ -8,8 +8,11 @@
   let lang = "en";
   try { lang = localStorage.getItem("lang") === "de" ? "de" : "en"; } catch (e) {}
   const L = (en, de) => (lang === "de" ? de : en);
+  const TITLE = document.title;
+  const TITLE_DE = TITLE.replace(/^Archive —/, "Archiv —").replace(/^About me —/, "Über mich —").replace(/^Page not found —/, "Seite nicht gefunden —").replace("Graphic Design Portfolio", "Grafikdesign-Portfolio");
   function applyLang() {
     document.documentElement.lang = lang;
+    document.title = lang === "de" ? TITLE_DE : TITLE;
     document.querySelectorAll("[data-de]").forEach((el) => {
       if (el.dataset.en == null) el.dataset.en = el.innerHTML;
       const html = lang === "de" ? el.dataset.de : el.dataset.en;
