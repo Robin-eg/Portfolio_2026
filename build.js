@@ -159,7 +159,7 @@ const foot = (depth) => {
   <span>© <span data-year>2026</span> Ann-Robin Egli</span>
   <a href="${r}library.html"${tr("Archiv")}>Archive</a>
   <a href="${r}about.html"${tr("Über mich")}>About me</a>
-  <a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a>
+  <a href="mailto:Robin_Egli2@sluz.ch">Robin_Egli2@sluz.ch</a>
   <a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">Instagram</a>
 </footer>`;
 };
@@ -290,7 +290,7 @@ ${nav(0, "about")}
     <div class="giant about-giant" aria-hidden="true"><span${tr("Über mich")}>About me</span></div>
     <p class="about-hero__text"${tr("Ich heisse Ann-Robin Egli. Ich bin 19 Jahre alt und in der Ausbildung an der Fachklasse Grafik in Luzern. Ich liebe Bücher, Gedrucktes und die kleinen Dinge im Alltag: Corner Shops, handgeschriebene Schilder, Stempel und Übriggebliebenes. In meiner Arbeit verbinde ich Editorial Design, Typografie und Fotografie.")}>My name is Ann-Robin Egli. I am a 19-year-old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
     <dl class="about-hero__contact">
-      <dt>Mail:</dt><dd><a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a></dd>
+      <dt>Mail:</dt><dd><a href="mailto:Robin_Egli2@sluz.ch">Robin_Egli2@sluz.ch</a></dd>
       <dt>Instagram:</dt><dd><a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">@r3d_sketch</a></dd>
     </dl>
   </section>
