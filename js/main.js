@@ -7,7 +7,6 @@
   // elements with data-de="…" get their German text swapped in; the English one is kept in data-en
   let lang = "en";
   try { lang = localStorage.getItem("lang") === "de" ? "de" : "en"; } catch (e) {}
-  const L = (en, de) => (lang === "de" ? de : en);
   const TITLE = document.title;
   const TITLE_DE = TITLE.replace(/^Archive —/, "Archiv —").replace(/^About me —/, "Über mich —").replace(/^Page not found —/, "Seite nicht gefunden —").replace("Graphic Design Portfolio", "Grafikdesign-Portfolio");
   function applyLang() {
@@ -356,57 +355,9 @@
   }
 
   /* ---------- PROJECT: horizontal picture row ---------- */
-  const lightbox = (() => {
-    let box, img, count, list = [], at = 0;
-    const build = () => {
-      box = document.createElement("div");
-      box.className = "lightbox";
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-modal", "true");
-      box.innerHTML = `
-        <img alt="">
-        <button class="btn-round lightbox__close" aria-label="Close">✕</button>
-        <button class="btn-round lightbox__prev" aria-label="Previous picture">←</button>
-        <button class="btn-round lightbox__next" aria-label="Next picture">→</button>
-        <div class="lightbox__count"></div>`;
-      document.body.appendChild(box);
-      img = box.querySelector("img");
-      count = box.querySelector(".lightbox__count");
-      box.querySelector(".lightbox__close").onclick = close;
-      box.querySelector(".lightbox__prev").onclick = () => show(at - 1);
-      box.querySelector(".lightbox__next").onclick = () => show(at + 1);
-      box.addEventListener("click", (e) => { if (e.target === box) close(); });
-      addEventListener("keydown", (e) => {
-        if (!box.classList.contains("is-open")) return;
-        if (e.key === "Escape") close();
-        if (e.key === "ArrowLeft") show(at - 1);
-        if (e.key === "ArrowRight") show(at + 1);
-      });
-    };
-    const show = (i) => {
-      at = (i + list.length) % list.length;
-      img.src = list[at].src;
-      img.alt = list[at].alt;
-      count.textContent = `${at + 1} / ${list.length}`;
-    };
-    const open = (imgs, i) => {
-      back = document.activeElement;
-      if (!box) build();
-      list = imgs;
-      show(i);
-      box.classList.add("is-open");
-      box.querySelector(".lightbox__close").focus();
-    };
-    let back = null;   // where the keyboard focus goes back to after closing
-    const close = () => { box.classList.remove("is-open"); back?.focus?.(); };
-    return { open, isOpen: () => box && box.classList.contains("is-open") };
-  })();
-
   document.querySelectorAll("[data-gallery]").forEach((g) => {
     const track = g.querySelector(".gallery__track");
     const items = [...track.children];
-    const imgs = items.map((f) => f.querySelector("img")).filter(Boolean); // videos play in place, pictures open big
-    const bigList = () => imgs.map((im) => ({ src: im.currentSrc || im.src, alt: im.alt }));
     const counter = g.querySelector(".gallery__count");
     const bar = g.querySelector(".gallery__progress i");
 
@@ -460,16 +411,9 @@
       track.classList.remove("is-dragging");
     });
 
-    // click a picture to see it big (a drag only scrolls the row)
-    imgs.forEach((im, i) => {
-      im.addEventListener("pointerenter", () => showLabel(L("Click to enlarge", "Klicken zum Vergrössern")));
-      im.addEventListener("pointerleave", hideLabel);
-      im.addEventListener("click", () => { if (!moved) { hideLabel(); lightbox.open(bigList(), i); } });
-    });
-
     // left / right arrow keys move the row, but only while it is on screen and the keys are not needed elsewhere
     addEventListener("keydown", (e) => {
-      if (lightbox.isOpen() || !keyFree(e)) return;
+      if (!keyFree(e)) return;
       const r = track.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       if (e.key === "ArrowRight") step(1);

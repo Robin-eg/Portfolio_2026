@@ -388,26 +388,6 @@ p { margin: 0 0 1em; }
 }
 .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Lightbox */
-.lightbox {
-  position: fixed; inset: 0; z-index: 100;
-  background: rgba(236, 236, 236, 0.96);
-  backdrop-filter: blur(10px);
-  display: grid; place-items: center;
-  opacity: 0; visibility: hidden;
-  transition: opacity 0.3s, visibility 0.3s;
-}
-.lightbox.is-open { opacity: 1; visibility: visible; }
-.lightbox img {
-  max-width: 88vw; max-height: 84svh;
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
-}
-.lightbox .btn-round { position: absolute; }
-.lightbox__close { top: 22px; right: var(--pad); }
-.lightbox__prev  { left: var(--pad); top: 50%; }
-.lightbox__next  { right: var(--pad); top: 50%; }
-.lightbox__count { position: absolute; bottom: 24px; font-size: 13px; letter-spacing: 0; }
-
 /* ==========================================================
    LIBRARY
    ========================================================== */
@@ -719,11 +699,11 @@ main:has(> .next) + .foot { padding-top: 64px; }
 #process-center-of-gravity .process__item:nth-child(5) { break-before: column; -webkit-column-break-before: always; }
 
 /* Polyphony: the poster photos are brightened so their paper is as light as the final poster (paper brightness measured per photo) */
-.gallery__item img[src$="ma-rep-1.webp"], .lightbox img[src$="ma-rep-1.webp"] { filter: brightness(1.22); }
-.gallery__item img[src$="ma-rep-3.webp"], .lightbox img[src$="ma-rep-3.webp"] { filter: brightness(1.19); }
-.gallery__item img[src$="ma-rep-4.webp"], .lightbox img[src$="ma-rep-4.webp"] { filter: brightness(1.18); }
-.gallery__item img[src$="ma-rep-5.webp"], .lightbox img[src$="ma-rep-5.webp"] { filter: brightness(1.18); }
-.gallery__item img[src$="ma-rep-6.webp"], .lightbox img[src$="ma-rep-6.webp"] { filter: brightness(1.18); }
-.gallery__item img[src$="ma-rep-7.webp"], .lightbox img[src$="ma-rep-7.webp"] { filter: brightness(1.24); }
-.gallery__item img[src$="ma-rep-8.webp"], .lightbox img[src$="ma-rep-8.webp"] { filter: brightness(1.28); }
-.gallery__item img[src$="ma-rep-9.webp"], .lightbox img[src$="ma-rep-9.webp"] { filter: brightness(1.21); }
+.gallery__item img[src$="ma-rep-1.webp"] { filter: brightness(1.22); }
+.gallery__item img[src$="ma-rep-3.webp"] { filter: brightness(1.19); }
+.gallery__item img[src$="ma-rep-4.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-5.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-6.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-7.webp"] { filter: brightness(1.24); }
+.gallery__item img[src$="ma-rep-8.webp"] { filter: brightness(1.28); }
+.gallery__item img[src$="ma-rep-9.webp"] { filter: brightness(1.21); }
