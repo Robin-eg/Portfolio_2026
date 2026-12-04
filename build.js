@@ -198,7 +198,9 @@ const giant = (lines, fit, cls) => `<div class="giant${cls ? " " + cls : ""}" ar
 const pad = (n) => String(n).padStart(2, "0");
 
 // ---- js/projects.js (data for the home stream) ----
-w("js/projects.js", `/* The ${P.length} projects shown on the home page. Order = order of the cards. */\nwindow.PROJECTS = ${JSON.stringify(P.map((p) => ({ title: p.title, url: `projects/${p.slug}.html`, cover: p.cover })), null, 2)};\n`);
+w("js/projects.js", `/* The ${P.length} projects shown on the home page. Order = order of the cards. */\nwindow.PROJECTS = ${JSON.stringify(P.map((p) => ({ title: p.title, url: `projects/${p.slug}.html`,
+  // home cards show a small detail shot (img/teasers/<slug>.jpg) instead of the full cover, if there is one
+  cover: fs.existsSync(path.join(OUT, `img/teasers/${p.slug}.jpg`)) ? `img/teasers/${p.slug}.jpg` : p.cover })), null, 2)};\n`);
 
 // ---- project pages ----
 P.forEach((p, i) => {
