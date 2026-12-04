@@ -77,6 +77,9 @@ p { margin: 0 0 1em; }
   mix-blend-mode: difference;
   color: #fff;
 }
+.nav { transition: transform 0.35s var(--ease-out), opacity 0.35s; }
+.nav--away { transform: translateY(-100%); opacity: 0; }
+.nav--away a { pointer-events: none; }
 .nav a { pointer-events: auto; position: relative; }
 .nav a::after {
   content: "";
@@ -524,12 +527,11 @@ p { margin: 0 0 1em; }
   overflow: visible;
 }
 
-/* counter + arrows stay readable on top of the black word */
-.gallery__ui { color: #fff; mix-blend-mode: difference; }
-.gallery__ui .btn-round { color: #fff; border-color: #fff; }
-.gallery__ui .btn-round:hover { background: #fff; color: #000; }
-.gallery__progress { background: rgba(255, 255, 255, 0.3); }
-.gallery__progress i { background: #fff; }
+/* counter + arrows stay readable on top of the black word: dark on a light chip */
+.gallery__count { background: var(--bg); padding: 4px 10px; margin-left: -10px; border-radius: 999px; }
+.gallery__ui .btn-round { background: var(--bg); }
+.gallery__ui .btn-round:hover { background: var(--ink); color: var(--bg); }
+.gallery__progress { background: rgba(0, 0, 0, 0.25); box-shadow: 0 0 0 3px var(--bg); border-radius: 2px; }
 
 /* More air between the big blurred title and the text section */
 .text-page { padding-top: clamp(90px, 11vw, 200px); }
@@ -675,3 +677,9 @@ p { margin: 0 0 1em; }
 .process.is-open .process__toggle svg { animation: none; }
 
 /* Home: "Gallery" is the big background word under the name, so the small menu link is hidden there */
+
+/* 404 page */
+.notfound { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 0 var(--pad); }
+.notfound .giant { top: 50%; transform: translateY(-50%); font-size: 40vw; line-height: 1; }
+.notfound__text { position: relative; z-index: 1; margin: 0; font: inherit; text-align: center; background: var(--bg); padding: 8px 14px; }
+.notfound__text a { text-decoration: underline; text-underline-offset: 3px; }

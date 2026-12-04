@@ -129,17 +129,37 @@
   label.className = "cursor-label";
   label.setAttribute("aria-hidden", "true");
   document.body.appendChild(label);
-  let mx = 0, my = 0, lx = 0, ly = 0;
-  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; });
-  (function follow() {
+  let mx = 0, my = 0, lx = 0, ly = 0, following = false;
+  // the loop only runs while the label is catching up with the mouse (never on touch screens)
+  const follow = () => {
     lx += (mx - lx) * 0.25;
     ly += (my - ly) * 0.25;
     label.style.left = lx + "px";
     label.style.top = ly + "px";
-    requestAnimationFrame(follow);
-  })();
+    following = Math.abs(mx - lx) + Math.abs(my - ly) > 0.5;
+    if (following) requestAnimationFrame(follow);
+  };
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (finePointer && !following) { following = true; requestAnimationFrame(follow); }
+  });
   const showLabel = (html) => { if (!finePointer) return; label.innerHTML = html; label.classList.add("is-on"); };
   const hideLabel = () => label.classList.remove("is-on");
+
+  const keyFree = (e) => !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) && !e.target.closest("input, textarea, select, [contenteditable]");
+
+  /* ---------- Menu: slides away while you scroll down, comes back when you scroll up ---------- */
+  const navEl = document.querySelector(".nav");
+  if (navEl) {
+    let lastY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      navEl.classList.toggle("nav--away", y > lastY && y > 80);
+      lastY = y;
+    }, { passive: true });
+    navEl.addEventListener("focusin", () => navEl.classList.remove("nav--away"));
+  }
 
   /* ---------- HOME: card stacks that move only when you scroll ---------- */
   const stage = document.querySelector("[data-stage]");
@@ -208,19 +228,25 @@
           card._on = o > 0.01;
           card.style.zIndex = DEPTH - s;
           card.tabIndex = s === 0 ? 0 : -1;
+          if (s === 0) card.removeAttribute("aria-hidden"); else card.setAttribute("aria-hidden", "true");
         }
       });
     };
 
-    (function tick() {
+    // the loop runs only while the cards are moving; scrolling, the mouse or a resize start it again
+    let running = false;
+    const tick = () => {
       // no snapping: the stack stays exactly where scrolling stopped
       const k = reduceMotion ? 1 : 0.12;
       pos += (target - pos) * k;
       if (Math.abs(target - pos) < 0.0005) pos = target;
       render();
       updateHover();
-      requestAnimationFrame(tick);
-    })();
+      running = pos !== target;
+      if (running) requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+    addEventListener("resize", kick);
 
     /* Clicks: browsers (Safari especially) are unreliable at telling which 3D card is under
        the pointer, so we work it out ourselves: the front-most card that shows at that point. */
@@ -260,8 +286,9 @@
     addEventListener("pointermove", (e) => {
       const blocked = e.target.closest("a:not(.card), button");
       px = blocked ? -1 : e.clientX; py = e.clientY;
+      kick();
     });
-    document.addEventListener("pointerleave", () => { px = -1; });
+    document.addEventListener("pointerleave", () => { px = -1; kick(); });
     home.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;   // nav, footer links and the cards' own keyboard clicks
       const c = cardAt(e.clientX, e.clientY);
@@ -277,6 +304,7 @@
       hideHint();
       // keep the motion close to what is on screen, so fast flicks stay readable
       target = Math.max(pos - reach, Math.min(pos + reach, target + amount));
+      kick();
     };
 
     addEventListener("wheel", (e) => {
@@ -303,10 +331,13 @@
       touchY = null;
     });
 
+    // the home page is one screen without scrolling, so these keys move the cards instead
     addEventListener("keydown", (e) => {
-      if (["ArrowDown", "PageDown", "ArrowRight", " "].includes(e.key)) { e.preventDefault(); hideHint(); target = Math.floor(target + 1e-6) + 1; }
-      if (["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); hideHint(); target = Math.ceil(target - 1e-6) - 1; }
+      if (!keyFree(e)) return;
+      if (["ArrowDown", "PageDown", "ArrowRight", " "].includes(e.key)) { e.preventDefault(); hideHint(); target = Math.floor(target + 1e-6) + 1; kick(); }
+      if (["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); hideHint(); target = Math.ceil(target - 1e-6) - 1; kick(); }
     });
+    render();
   }
 
   /* ---------- PROJECT: horizontal picture row ---------- */
@@ -344,13 +375,15 @@
       count.textContent = `${at + 1} / ${list.length}`;
     };
     const open = (imgs, i) => {
+      back = document.activeElement;
       if (!box) build();
       list = imgs;
       show(i);
       box.classList.add("is-open");
       box.querySelector(".lightbox__close").focus();
     };
-    const close = () => box.classList.remove("is-open");
+    let back = null;   // where the keyboard focus goes back to after closing
+    const close = () => { box.classList.remove("is-open"); back?.focus?.(); };
     return { open, isOpen: () => box && box.classList.contains("is-open") };
   })();
 
@@ -358,6 +391,7 @@
     const track = g.querySelector(".gallery__track");
     const items = [...track.children];
     const imgs = items.map((f) => f.querySelector("img")).filter(Boolean); // videos play in place, pictures open big
+    const bigList = () => imgs.map((im) => ({ src: im.currentSrc || im.src, alt: im.alt }));
     const counter = g.querySelector(".gallery__count");
     const bar = g.querySelector(".gallery__progress i");
 
@@ -411,17 +445,31 @@
       track.classList.remove("is-dragging");
     });
 
-    // click a picture to see it big
+    // click a picture to see it big (a drag only scrolls the row)
     imgs.forEach((im, i) => {
-      im.addEventListener("pointerenter", () => showLabel("Drag to browse"));   // pictures are not zoomable
+      im.addEventListener("pointerenter", () => showLabel("Click to enlarge"));
       im.addEventListener("pointerleave", hideLabel);
+      im.addEventListener("click", () => { if (!moved) { hideLabel(); lightbox.open(bigList(), i); } });
     });
 
+    // left / right arrow keys move the row, but only while it is on screen and the keys are not needed elsewhere
     addEventListener("keydown", (e) => {
-      if (lightbox.isOpen()) return;
+      if (lightbox.isOpen() || !keyFree(e)) return;
+      const r = track.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     });
+
+    // videos in the row play only while they are on screen (they do not all download when the page opens)
+    const vids = [...track.querySelectorAll("video")];
+    if (vids.length && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting && !reduceMotion) en.target.play().catch(() => {});
+        else en.target.pause();
+      }), { threshold: 0.2 });
+      vids.forEach((v) => io.observe(v));
+    } else vids.forEach((v) => v.play().catch(() => {}));
 
     // a video can be cut into sections: each copy plays only its own part (data-start → data-end), on repeat
     const parts = [...track.querySelectorAll("video[data-start]")];
@@ -447,14 +495,16 @@
   const preview = document.querySelector(".preview");
   if (preview) {
     const pimg = preview.querySelector("img");
-    let px = 0, py = 0;
-    (function loop() {
+    let px = 0, py = 0, moving = false;
+    const loop = () => {
       px += (mx - px) * 0.18;
       py += (my - py) * 0.18;
       preview.style.left = px + "px";
       preview.style.top = py + "px";
-      requestAnimationFrame(loop);
-    })();
+      moving = Math.abs(mx - px) + Math.abs(my - py) > 0.5;
+      if (moving) requestAnimationFrame(loop);
+    };
+    addEventListener("pointermove", () => { if (finePointer && !moving) { moving = true; requestAnimationFrame(loop); } });
     document.querySelectorAll(".list a").forEach((a) => {
       a.addEventListener("pointerenter", () => { pimg.src = a.dataset.img; preview.classList.add("is-on"); });
       a.addEventListener("pointerleave", () => preview.classList.remove("is-on"));
@@ -474,7 +524,8 @@
     // Once you stop scrolling it comes back after a short pause (the second arrow, pointing to the design process),
     // as long as the design process button is still below the screen.
     const toggleBelow = () => !toggle || toggle.getBoundingClientRect().top > innerHeight - 20;
-    const show = () => hint.classList.toggle("is-on", toggleBelow());
+    const nearEnd = () => scrollY + innerHeight > document.documentElement.scrollHeight - 300;   // never on top of the footer
+    const show = () => hint.classList.toggle("is-on", toggleBelow() && !nearEnd());
     let idle;
     show();
     addEventListener("scroll", () => {

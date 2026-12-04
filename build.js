@@ -8,28 +8,28 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const CORNER_TEXT = `Corner shops are small reflections of urban life, shaped by local culture, visual identity and everyday encounters. For two weeks in London, 20 students each studied a different shop in detail, using a variety of methods. At the same time, eight of us, the rovers, were constantly on the move and visited every shop once. My concept is based on a travel journal that the rovers continued to fill, so that each shop ended up with eight different reactions. The book guides readers through its pages the way you walk through a corner shop: first the facade at different times of day, then the entrance, the selection of goods, the shop owner and finally the exit.`;
 
-// ---- the ten projects (edit texts here, then re-run) ----
+// ---- the projects (edit texts here, then re-run) ----
 // title = big name, kind = course / module, sub = short line above the description
 const W = (prefix, nums) => nums.map((n) => `img/work/${prefix}-${n}.webp`);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const TODO = "Placeholder text — replace with your own project description.";
 const P = [
-  { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Poster, animation", tools: "Photography,<br>Photomontage", collab: "In collaboration<br>with the Students<br>of Fachklasse<br>Grafik Luzern.",
+  { slug: "im-perfect", title: "Im/perfect", kind: "Blickwechsel", giant: ["Im/perfect"], year: 2026, format: "Poster, Animation", tools: "Photography,<br>Photomontage", collab: "In collaboration<br>with the students<br>of Fachklasse<br>Grafik Luzern.",
     sub: "Rethinking beauty ideals.", text: ["This project is about insecurities and how we see perfection. I photographed a friend in several series and distorted her skin, nose and eyes. For the poster and animation I worked with the idea of stamping, of labelling people. Most of us carry prejudices and label others by their looks, often without noticing. To show this, I used photomontage to burn the words \"Schön genug\" (\"beautiful enough\") into her cheek, the way a cow is branded with a hot iron. The image is meant to be unsettling. It asks how we are judged by our appearance and how we judge others in return."], cover: "img/covers/im-perfect.jpg", gallery: W("bw-rep", range(1, 5)) },
-  { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124mm x 235mm", tools: "Indesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
-    sub: "Stories of London’s cornershops.", text: ["Corner shops are small reflections of city life, shaped by local culture, their own look and everyday encounters. For two weeks in London, 20 students each studied one shop using different methods. Eight of us, the rovers, were on the move the whole time and visited every shop once. My concept is based on a travel journal the rovers kept adding to, so each shop ended up with eight different reactions. The book works like a visit to the shop: first the facade at different times of day, then the entrance, the goods, the owner and finally the exit. The longer texts by the 20 students run vertically as the main text, with some rover notes set horizontally and the rest placed freely. Since every rover wrote by hand, the book carries many voices."], cover: "img/covers/cornerstones.png", gallery: [...W("lon-rep", ["01", "02"]), ...W("lon-rep", range(1, 17))] },
-  { slug: "out-of-norm", title: "Out of Norm", kind: "Paris Vorprojekt", giant: ["Out of", "Norm"], year: 2026, format: "Booklet", tools: "Collage,<br>Indesign", collab: "Fachklasse<br>Grafik Luzern.",
+  { slug: "cornerstones", title: "Cornerstones", kind: "London", giant: ["Corner", "stones"], year: 2026, format: "124 × 235 mm", tools: "InDesign,<br>Photography", collab: "In collaboration<br>with the<br>Fachklasse Grafik<br>Luzern.",
+    sub: "Stories of London’s corner shops.", text: ["Corner shops are small reflections of city life, shaped by local culture, their own look and everyday encounters. For two weeks in London, 20 students each studied one shop using different methods. Eight of us, the rovers, were on the move the whole time and visited every shop once. My concept is based on a travel journal the rovers kept adding to, so each shop ended up with eight different reactions. The book works like a visit to the shop: first the facade at different times of day, then the entrance, the goods, the owner and finally the exit. The longer texts by the 20 students run vertically as the main text, with some rover notes set horizontally and the rest placed freely. Since every rover wrote by hand, the book carries many voices."], cover: "img/covers/cornerstones.jpg", gallery: [...W("lon-rep", ["01", "02"]), ...W("lon-rep", range(1, 17))] },
+  { slug: "out-of-norm", title: "Out of Norm", kind: "Paris Vorprojekt", giant: ["Out of", "Norm"], year: 2026, format: "Booklet", tools: "Collage,<br>InDesign", collab: "Fachklasse<br>Grafik Luzern.",
     sub: "Breaking DIN standards playfully.", text: ["Standards quietly govern the most ordinary things in our lives, and that is what caught my interest. In this preliminary project I looked at German DIN standards, the rules behind objects we hardly ever think about. From different images I made collages that deliberately break these standards. Next to them I placed the technical specifications of the actual DIN standards. Strict regulation meets visual disorder, and the work lives off that contradiction. Looking at the pages, you might see the most unremarkable parts of everyday life a little differently."], cover: "img/covers/out-of-norm.jpg", gallery: W("norm-rep", range(1, 7)) },
-  { slug: "between-the-lines", title: "Between the Lines", kind: "Typozine", giant: ["Between", "the Lines"], year: 2025, format: "Zine, 4 pages", tools: "Indesign,<br>Letterpress", collab: "Group zine,<br>Fachklasse<br>Grafik Luzern.",
-    sub: "Leading, made visible.", text: ["In this project several students each designed a four-page layout focused on typography. My group's topic was line spacing and leading, and I wanted to handle it purely through type. The technical facts are on the first and last pages. The double-page spread in the middle shows the information boldly: white sans-serif type on black, a deliberately hard contrast. All contributions on the same topic were then bound into a zine. As a group we also set the cover by hand in letterpress, which gives the booklet a physical quality that suits the subject."], cover: "img/covers/between-the-lines.png", gallery: W("zab-rep", range(1, 5)) },
+  { slug: "between-the-lines", title: "Between the Lines", kind: "Typozine", giant: ["Between", "the Lines"], year: 2025, format: "Zine, 4 pages", tools: "InDesign,<br>Letterpress", collab: "Group zine,<br>Fachklasse<br>Grafik Luzern.",
+    sub: "Leading, made visible.", text: ["In this project several students each designed a four-page layout focused on typography. My group’s topic was line spacing and leading, and I wanted to handle it purely through type. The technical facts are on the first and last pages. The double-page spread in the middle shows the information boldly: white sans-serif type on black, a deliberately hard contrast. All contributions on the same topic were then bound into a zine. As a group we also set the cover by hand in letterpress, which gives the booklet a physical quality that suits the subject."], cover: "img/covers/between-the-lines.jpg", gallery: W("zab-rep", range(1, 5)) },
   { slug: "polyphony", title: "Polyphony", kind: "Master Abschluss", giant: ["Polyphony"], year: 2026, format: "Poster series", tools: "Analogue,<br>Torn paper", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Torn layers, many voices.", text: ["Every final concert rests on a huge amount of work the audience never sees. With this project I wanted to show how much music students put into their Master's degree. I worked entirely analogue and built the piece from several layers, each standing for a different stage of their training. I tore these layers, laid them over one another and put them back together. This shows how the students work together before anything reaches the stage. The torn edges are a reminder that a concert is never just one moment. It is the result of many years."], cover: "img/covers/polyphony.jpg", gallery: W("ma-rep", range(1, 9)) },
+    sub: "Torn layers, many voices.", text: ["Every final concert rests on a huge amount of work the audience never sees. With this project I wanted to show how much music students put into their Master’s degree. I worked entirely analogue and built the piece from several layers, each standing for a different stage of their training. I tore these layers, laid them over one another and put them back together. This shows how the students work together before anything reaches the stage. The torn edges are a reminder that a concert is never just one moment. It is the result of many years."], cover: "img/covers/polyphony.jpg", gallery: W("ma-rep", range(1, 9)) },
   { slug: "unwrapped", title: "Unwrapped", kind: "Bildwelten", giant: ["Unwrapped"], year: 2025, format: "Image series", tools: "Photoshop,<br>Illustrator", collab: "Fachklasse<br>Grafik Luzern.",
-    sub: "Packaging codes, broken.", text: ["This project looks at the typical shapes of different drinks. I wanted to find out how well we recognise a product by its shape alone, so I showed each drink in several ways. First as we know it from everyday life. Then reduced to a black and white silhouette. In the next version only the simplified label is left. Another one shows the ingredients, because many people don't really know what they are drinking. Finally I swapped the products: the bottle keeps its shape but takes on the design of another well-known drink. It shows how closely our perception is tied to familiar shapes, and how easily it can be fooled."], cover: "img/covers/unwrapped.jpg", gallery: [...range(1, 6).map((n) => `img/work/unwrapped-${n}.jpg`), "img/work/unwrapped-clip.gif"] },
+    sub: "Packaging codes, broken.", text: ["This project looks at the typical shapes of different drinks. I wanted to find out how well we recognise a product by its shape alone, so I showed each drink in several ways. First as we know it from everyday life. Then reduced to a black and white silhouette. In the next version only the simplified label is left. Another one shows the ingredients, because many people don’t really know what they are drinking. Finally I swapped the products: the bottle keeps its shape but takes on the design of another well-known drink. It shows how closely our perception is tied to familiar shapes, and how easily it can be fooled."], cover: "img/covers/unwrapped.jpg", gallery: [...range(1, 6).map((n) => `img/work/unwrapped-${n}.jpg`), "img/work/unwrapped-clip.mp4"] },
   { slug: "center-of-gravity", title: "Center of Gravity", kind: "Würfel", giant: ["Center of", "Gravity"], year: 2025, format: "Image sequences", tools: "Layout,<br>Animation", collab: "Fachklasse<br>Grafik Luzern.",
     sub: "Layout guides perception.", text: ["In this project I tested how position and size change a layout. I designed several sequences of five images, using only black and white squares. I rotated them, split them diagonally into triangles and layered them. I also worked with negative space, so the empty areas mattered as much as the filled ones. Because I kept moving, scaling and rotating the same shapes from one image to the next, I could see exactly what a single change does. Often a small shift was enough to make the whole composition read differently. With just two colours and simple geometric shapes, this became especially clear."], cover: "img/covers/center-of-gravity.jpg", gallery: range(1, 4).map((n) => `img/work/wurf-clip-${n}.mp4`) },
-  { slug: "around-the-clock", title: "Around the Clock", kind: "Foto/Layout", giant: ["Around", "the Clock"], year: 2025, format: "Book", tools: "Indesign,<br>Photography", collab: "After Christian<br>Marclay’s<br>The Clock.",
-    sub: "One day, many eyes.", text: ["The starting point was Christian Marclay's film The Clock. He edits countless film scenes showing a clock into a 24-hour film. Following this idea, each of us was given a time of day that followed on from the previous one. For it we wrote a story and planned a series of six images. From this material I designed a screenplay. A timeline runs down the right edge of every page through the whole book and links the images to their times. Together our stories make up a full day, much like the many fragments in Marclay's film."], cover: "img/covers/around-the-clock.jpg", gallery: W("lay-rep", range(1, 6)) },
+  { slug: "around-the-clock", title: "Around the Clock", kind: "Foto/Layout", giant: ["Around", "the Clock"], year: 2025, format: "Book", tools: "InDesign,<br>Photography", collab: "After Christian<br>Marclay’s<br>The Clock.",
+    sub: "One day, many eyes.", text: ["The starting point was Christian Marclay’s film The Clock. He edits countless film scenes showing a clock into a 24-hour film. Following this idea, each of us was given a time of day that followed on from the previous one. For it we wrote a story and planned a series of six images. From this material I designed a screenplay. A timeline runs down the right edge of every page through the whole book and links the images to their times. Together our stories make up a full day, much like the many fragments in Marclay’s film."], cover: "img/covers/around-the-clock.jpg", gallery: W("lay-rep", range(1, 6)) },
 ];
 P.forEach((p) => (p.type = p.kind));
 
@@ -93,10 +93,10 @@ const videoFigure = (src, label) => {
   src = src.split("#")[0];
   const at = (start ? ` data-start="${start}"` : "") + (end ? ` data-end="${end}"` : "");
   const c = VIDEO_CROP[src.split("/").pop()];
-  if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}"${at} autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+  if (!c) return `<figure class="gallery__item gallery__item--video"><video src="../${src}"${at} muted loop playsinline preload="metadata" aria-label="${label}"></video></figure>`;
   const [W, H, l, t, r, b] = c.map((v, i) => (i < 2 || !v ? v : v + 3)); // 3px extra for the soft edge
   const cw = W - l - r, ch = H - t - b, pc = (v) => +(v * 100).toFixed(3) + "%";
-  return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}"${at} style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" autoplay muted loop playsinline preload="auto" aria-label="${label}"></video></figure>`;
+  return `<figure class="gallery__item gallery__item--video" style="aspect-ratio:${cw}/${ch}"><video src="../${src}"${at} style="width:${pc(W / cw)};height:${pc(H / ch)};left:${pc(-l / cw)};top:${pc(-t / ch)}" muted loop playsinline preload="metadata" aria-label="${label}"></video></figure>`;
 };
 
 // ---- placeholder pictures (SVG) ----
@@ -129,7 +129,9 @@ for (const p of P) {
 }
 
 // ---- shared bits ----
-const head = (title, depth, desc = "Ann-Robin Egli — graphic design student from Switzerland. Books, editorial design, typography and photography.") => {
+// public address of the site (for link previews, sitemap and the 404 page)
+const SITE = "https://robin-eg.github.io/Portfolio_2026/";
+const head = (title, depth, desc = "Ann-Robin Egli — graphic design student from Switzerland. Books, editorial design, typography and photography.", image = "img/covers/im-perfect.jpg", page = "") => {
   const r = "../".repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -140,6 +142,11 @@ const head = (title, depth, desc = "Ann-Robin Egli — graphic design student fr
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}${page}">
+<meta property="og:image" content="${SITE}${image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${SITE}${page}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ececec'/%3E%3Ctext x='50' y='78' font-family='Impact,Arial Black' font-size='80' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,17 +171,17 @@ const foot = (depth) => {
   <a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">Instagram</a>
 </footer>`;
 };
-const giant = (lines, fit, cls) => `<h1 class="giant${cls ? " " + cls : ""}" aria-hidden="true"${fit ? ` data-fit="${fit}"` : ""}>${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</h1>`;
+const giant = (lines, fit, cls) => `<div class="giant${cls ? " " + cls : ""}" aria-hidden="true"${fit ? ` data-fit="${fit}"` : ""}>${lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>`;
 const pad = (n) => String(n).padStart(2, "0");
 
 // ---- js/projects.js (data for the home stream) ----
-w("js/projects.js", `/* The 10 projects shown on the home page. Order = order of the cards. */\nwindow.PROJECTS = ${JSON.stringify(P.map((p) => ({ title: p.title, url: `projects/${p.slug}.html`, cover: p.cover })), null, 2)};\n`);
+w("js/projects.js", `/* The ${P.length} projects shown on the home page. Order = order of the cards. */\nwindow.PROJECTS = ${JSON.stringify(P.map((p) => ({ title: p.title, url: `projects/${p.slug}.html`, cover: p.cover })), null, 2)};\n`);
 
 // ---- project pages ----
 P.forEach((p, i) => {
   const next = P[(i + 1) % P.length];
   const prev = P[(i - 1 + P.length) % P.length];
-  const html = `${head(`${p.title} — Ann-Robin Egli`, 1, `${p.title} (${p.year}) — ${p.type} by Ann-Robin Egli.`)}
+  const html = `${head(`${p.title} — Ann-Robin Egli`, 1, `${p.title} (${p.year}): ${p.sub} A project by the graphic design student Ann-Robin Egli.`, p.cover, `projects/${p.slug}.html`)}
 <body>
 ${nav(1)}
 
@@ -202,7 +209,7 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
   </section>
 
   <article class="text-page">
-    <h2 class="text-page__title">${esc(p.title)}</h2>
+    <h1 class="text-page__title">${esc(p.title)}</h1>
     <div class="meta-l">
       <p>${p.year}</p>
       <p>${esc(p.format)}</p>
@@ -238,7 +245,7 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 <body>
 <main class="home">
   ${giant(["Ann-Robin"])}
-  <h2 class="sr-only">Ann-Robin Egli — selected projects</h2>
+  <h1 class="sr-only">Ann-Robin Egli — graphic design portfolio</h1>
   <div class="stage" data-stage>
     <div class="stage__inner"></div>
   </div>
@@ -254,10 +261,11 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 `);
 
 // ---- library ----
-w("library.html", `${head("Archive — Ann-Robin Egli", 0)}
+w("library.html", `${head("Archive — Ann-Robin Egli", 0, undefined, undefined, "library.html")}
 <body>
 ${nav(0, "library")}
 <main class="library">
+  <h1 class="sr-only">Archive</h1>
   ${giant(["Archive"])}
   <div class="library__head"><span>Selected work, ${Math.min(...P.map((p) => p.year))}–${Math.max(...P.map((p) => p.year))}</span><span>${pad(P.length)} projects</span></div>
   <ul class="list">
@@ -277,7 +285,7 @@ ${foot(0)}
 `);
 
 // ---- about ----
-w("about.html", `${head("About me — Ann-Robin Egli", 0)}
+w("about.html", `${head("About me — Ann-Robin Egli", 0, undefined, "img/about-portrait.webp", "about.html")}
 <body>
 ${nav(0, "about")}
 <main>
@@ -285,16 +293,37 @@ ${nav(0, "about")}
     <img src="img/about-portrait.webp" alt="Ann-Robin Egli sitting on the floor, leaning on one knee">
     <h1 class="sr-only">About me</h1>
     <div class="giant about-giant" aria-hidden="true"><span>About me</span></div>
-    <p class="about-hero__text">My name is Ann-Robin Egli. I am a 19 year old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
+    <p class="about-hero__text">My name is Ann-Robin Egli. I am a 19-year-old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
     <dl class="about-hero__contact">
       <dt>Mail:</dt><dd><a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a></dd>
-      <dt>Instagram:</dt><dd><a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">@r3d_sketch Design</a></dd>
+      <dt>Instagram:</dt><dd><a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">@r3d_sketch</a></dd>
     </dl>
   </section>
 
 </main>
 ${foot(0)}
 <script src="js/main.js?v=${V}"></script>
+</body>
+</html>
+`);
+w("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", "about.html", "library.html", ...P.map((p) => `projects/${p.slug}.html`)].map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+// 404: GitHub Pages shows it for any wrong address, so all links are absolute
+w("404.html", `${head("Page not found — Ann-Robin Egli", 0).replace('href="css/', 'href="' + SITE + 'css/').replace("<head>", '<head>\n<meta name="robots" content="noindex">')}
+<body>
+<nav class="nav" aria-label="Main">
+  <a href="${SITE}">Gallery</a>
+  <a href="${SITE}about.html">About me</a>
+</nav>
+<main class="notfound">
+  <div class="giant" aria-hidden="true"><span>404</span></div>
+  <h1 class="notfound__text">This page does not exist. <a href="${SITE}">Back to the projects</a></h1>
+</main>
+<script src="${SITE}js/main.js?v=${V}"></script>
 </body>
 </html>
 `);
