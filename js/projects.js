@@ -1,4 +1,4 @@
-/* The 10 projects shown on the home page. Order = order of the cards. */
+/* The 8 projects shown on the home page. Order = order of the cards. */
 window.PROJECTS = [
   {
     "title": "Im/perfect",
@@ -8,7 +8,7 @@ window.PROJECTS = [
   {
     "title": "Cornerstones",
     "url": "projects/cornerstones.html",
-    "cover": "img/covers/cornerstones.png"
+    "cover": "img/covers/cornerstones.jpg"
   },
   {
     "title": "Out of Norm",
@@ -18,7 +18,7 @@ window.PROJECTS = [
   {
     "title": "Between the Lines",
     "url": "projects/between-the-lines.html",
-    "cover": "img/covers/between-the-lines.png"
+    "cover": "img/covers/between-the-lines.jpg"
   },
   {
     "title": "Polyphony",
