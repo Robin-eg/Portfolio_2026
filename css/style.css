@@ -531,7 +531,12 @@ p { margin: 0 0 1em; }
 .gallery__count { background: var(--bg); padding: 4px 10px; margin-left: -10px; border-radius: 999px; }
 .gallery__ui .btn-round { background: var(--bg); }
 .gallery__ui .btn-round:hover { background: var(--ink); color: var(--bg); }
-.gallery__progress { background: rgba(0, 0, 0, 0.25); box-shadow: 0 0 0 3px var(--bg); border-radius: 2px; }
+/* the progress line inverts against whatever is behind it (white over black, black over grey) */
+/* black on the light background, white over the black title; the filled part is a little thicker */
+/* (the row must not be its own layer, otherwise the line has nothing to invert against) */
+.gallery__ui { z-index: auto; }
+.gallery__progress { height: 1px; background: #fff; mix-blend-mode: difference; overflow: visible; }
+.gallery__progress i { background: #fff; inset: -1px 0; }
 
 /* More air between the big blurred title and the text section */
 .text-page { padding-top: clamp(90px, 11vw, 200px); }
