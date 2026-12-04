@@ -694,5 +694,5 @@ main:has(> .next) + .foot { padding-top: 64px; }
 .notfound__text { position: relative; z-index: 1; margin: 0; font: inherit; text-align: center; background: var(--bg); padding: 8px 14px; }
 .notfound__text a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Center of Gravity: the second column starts with the "Projekt 1" sketch (picture 6) */
-#process-center-of-gravity .process__item:nth-child(6) { break-before: column; -webkit-column-break-before: always; }
+/* Center of Gravity: the second column starts with the "Projekt 1" sketch (picture 5) */
+#process-center-of-gravity .process__item:nth-child(5) { break-before: column; -webkit-column-break-before: always; }
