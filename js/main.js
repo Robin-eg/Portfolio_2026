@@ -462,23 +462,26 @@
   }
 
   /* ---------- PROJECT: floating scroll arrow ----------
-     Shows at the bottom of the screen from the start (project pages + about) and is removed after the first scroll.
+     Shows at the bottom of the screen from the start and fades away as soon as you scroll;
+     after you stop it comes back with a short delay until the design process button is in view.
      1st click: centres the project title + text. Next click: brings the design process button into view. */
   const hint = document.querySelector(".scroll-hint");
   if (hint) {
     const page = document.querySelector(".text-page");
     const toggle = document.querySelector(".process__toggle");
     const navH = () => document.querySelector(".nav")?.getBoundingClientRect().bottom || 0;
-    // visible right away (if there is anything below), removed for good after the first scroll
-    const more = () => document.documentElement.scrollHeight > innerHeight + 20;
-    if (scrollY < 10 && more()) hint.classList.add("is-on");
-    const gone = () => {
-      if (scrollY < 2) return;
-      removeEventListener("scroll", gone);
+    // visible right away at the top of the page, gone as soon as you scroll.
+    // Once you stop scrolling it comes back after a short pause (the second arrow, pointing to the design process),
+    // as long as the design process button is still below the screen.
+    const toggleBelow = () => !toggle || toggle.getBoundingClientRect().top > innerHeight - 20;
+    const show = () => hint.classList.toggle("is-on", toggleBelow());
+    let idle;
+    show();
+    addEventListener("scroll", () => {
       hint.classList.remove("is-on");
-      setTimeout(() => hint.remove(), 250);
-    };
-    addEventListener("scroll", gone, { passive: true });
+      clearTimeout(idle);
+      idle = setTimeout(show, 1500);
+    }, { passive: true });
     // centre a set of elements on the screen: the same space above and below
     const centre = (els) => {
       const rs = els.filter(Boolean).map((el) => el.getBoundingClientRect()).filter((r) => r.height);
@@ -488,7 +491,7 @@
       scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
     };
     hint.addEventListener("click", () => {
-      if (!page) { centre([document.querySelector(".about-hero__text"), document.querySelector(".about-hero__contact")]); return; }
+      if (!page) return;
       const textTop = page.firstElementChild.getBoundingClientRect().top;
       if (textTop > navH() + 30) centre([...page.children]);          // first: the project text
       else centre([toggle]);                                             // then: the design process button
