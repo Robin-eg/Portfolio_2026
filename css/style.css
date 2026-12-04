@@ -77,9 +77,6 @@ p { margin: 0 0 1em; }
   mix-blend-mode: difference;
   color: #fff;
 }
-.nav { transition: transform 0.35s var(--ease-out), opacity 0.35s; }
-.nav--away { transform: translateY(-100%); opacity: 0; }
-.nav--away a { pointer-events: none; }
 .nav a { pointer-events: auto; position: relative; }
 .nav a::after {
   content: "";
@@ -90,6 +87,26 @@ p { margin: 0 0 1em; }
 }
 .nav a:hover::after,
 .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* language switch EN / DE (in the menu, and top right on the home page) */
+.nav__end { display: flex; align-items: center; gap: clamp(18px, 2vw, 32px); }
+.lang {
+  font: inherit; letter-spacing: inherit; color: inherit;
+  background: none; border: 0; padding: 4px 0; margin: -4px 0;
+  cursor: pointer; pointer-events: auto;
+  display: inline-flex; gap: 0.5em;
+}
+.lang span { opacity: 0.4; transition: opacity 0.25s; }
+.lang span.is-on { opacity: 1; }
+.lang:hover span:not(.is-on) { opacity: 0.75; }
+.home__lang {
+  position: fixed; top: 0; right: 0; z-index: 50;
+  padding: clamp(16px, 1.6vw, 26px) var(--pad);
+  padding-top: calc(clamp(16px, 1.6vw, 26px) + env(safe-area-inset-top, 0px));
+  font-size: clamp(16px, 0.9rem + 0.35vw, 19px);
+  font-weight: 600; letter-spacing: -0.04em;
+  color: #fff; mix-blend-mode: difference;
+}
 
 /* ---------- Giant blurred word ---------- */
 
@@ -698,3 +715,13 @@ main:has(> .next) + .foot { padding-top: 64px; }
 
 /* Center of Gravity: the second column starts with the "Projekt 1" sketch (picture 5) */
 #process-center-of-gravity .process__item:nth-child(5) { break-before: column; -webkit-column-break-before: always; }
+
+/* Polyphony: the poster photos are brightened so their paper is as light as the final poster (paper brightness measured per photo) */
+.gallery__item img[src$="ma-rep-1.webp"], .lightbox img[src$="ma-rep-1.webp"] { filter: brightness(1.22); }
+.gallery__item img[src$="ma-rep-3.webp"], .lightbox img[src$="ma-rep-3.webp"] { filter: brightness(1.19); }
+.gallery__item img[src$="ma-rep-4.webp"], .lightbox img[src$="ma-rep-4.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-5.webp"], .lightbox img[src$="ma-rep-5.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-6.webp"], .lightbox img[src$="ma-rep-6.webp"] { filter: brightness(1.18); }
+.gallery__item img[src$="ma-rep-7.webp"], .lightbox img[src$="ma-rep-7.webp"] { filter: brightness(1.24); }
+.gallery__item img[src$="ma-rep-8.webp"], .lightbox img[src$="ma-rep-8.webp"] { filter: brightness(1.28); }
+.gallery__item img[src$="ma-rep-9.webp"], .lightbox img[src$="ma-rep-9.webp"] { filter: brightness(1.21); }

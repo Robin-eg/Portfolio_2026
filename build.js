@@ -33,6 +33,29 @@ const P = [
 ];
 P.forEach((p) => (p.type = p.kind));
 
+// ---- German versions (shown when a visitor switches the language to DE) ----
+const DE = {
+  "im-perfect": { format: "Plakat, Animation", tools: "Fotografie,<br>Fotomontage", collab: "In Zusammenarbeit<br>mit den Lernenden<br>der Fachklasse<br>Grafik Luzern.",
+    sub: "Schönheitsideale neu denken.", text: ["In diesem Projekt geht es um Unsicherheiten und darum, wie wir Perfektion sehen. Ich habe eine Freundin in mehreren Serien fotografiert und ihre Haut, Nase und Augen verzerrt. Für das Plakat und die Animation habe ich mit der Idee des Stempelns gearbeitet, also damit, Menschen zu etikettieren. Die meisten von uns tragen Vorurteile mit sich und stempeln andere nach ihrem Aussehen ab, oft ohne es zu merken. Um das zu zeigen, habe ich mit einer Fotomontage die Worte «Schön genug» in ihre Wange eingebrannt, so wie man eine Kuh mit einem heissen Eisen brandmarkt. Das Bild soll verstören. Es fragt, wie wir nach unserem Aussehen beurteilt werden und wie wir selbst andere beurteilen."] },
+  "cornerstones": { format: "124 × 235 mm", tools: "InDesign,<br>Fotografie", collab: "In Zusammenarbeit<br>mit der<br>Fachklasse Grafik<br>Luzern.",
+    sub: "Geschichten aus Londons Corner Shops.", text: ["Corner Shops sind kleine Spiegel des Stadtlebens, geprägt von lokaler Kultur, ihrem eigenen Look und alltäglichen Begegnungen. Zwei Wochen lang untersuchten 20 Lernende in London je einen Laden mit verschiedenen Methoden. Acht von uns, die Rover, waren die ganze Zeit unterwegs und besuchten jeden Laden einmal. Mein Konzept basiert auf einem Reisetagebuch, das die Rover laufend ergänzten, sodass jeder Laden acht verschiedene Reaktionen erhielt. Das Buch funktioniert wie ein Besuch im Laden: zuerst die Fassade zu verschiedenen Tageszeiten, dann der Eingang, die Waren, der Besitzer und schliesslich der Ausgang. Die längeren Texte der 20 Lernenden laufen vertikal als Haupttext, einige Rover-Notizen sind horizontal gesetzt und der Rest ist frei platziert. Da jeder Rover von Hand schrieb, trägt das Buch viele Stimmen."] },
+  "out-of-norm": { format: "Heft", tools: "Collage,<br>InDesign", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "DIN-Normen spielerisch brechen.", text: ["Normen bestimmen still die gewöhnlichsten Dinge in unserem Leben, und genau das hat mein Interesse geweckt. In diesem Vorprojekt habe ich mich mit deutschen DIN-Normen beschäftigt, den Regeln hinter Gegenständen, über die wir kaum nachdenken. Aus verschiedenen Bildern habe ich Collagen gestaltet, die diese Normen bewusst brechen. Daneben stehen die technischen Angaben der tatsächlichen DIN-Normen. Strenge Regulierung trifft auf visuelle Unordnung, und von diesem Widerspruch lebt die Arbeit. Beim Betrachten der Seiten sieht man die unscheinbarsten Teile des Alltags vielleicht etwas anders."] },
+  "between-the-lines": { format: "Zine, 4 Seiten", tools: "InDesign,<br>Buchdruck", collab: "Gruppen-Zine,<br>Fachklasse<br>Grafik Luzern.",
+    sub: "Zeilenabstand, sichtbar gemacht.", text: ["In diesem Projekt gestalteten mehrere Lernende je ein vierseitiges Layout mit Fokus auf Typografie. Das Thema meiner Gruppe war der Zeilenabstand, und ich wollte es rein über die Schrift umsetzen. Die technischen Fakten stehen auf der ersten und der letzten Seite. Die Doppelseite in der Mitte zeigt die Information plakativ: weisse serifenlose Schrift auf Schwarz, ein bewusst harter Kontrast. Alle Beiträge zum gleichen Thema wurden anschliessend zu einem Zine gebunden. Als Gruppe haben wir zudem das Cover von Hand im Buchdruck gesetzt, was dem Heft eine haptische Qualität gibt, die zum Thema passt."] },
+  "polyphony": { format: "Plakatserie", tools: "Analog,<br>Gerissenes Papier", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Zerrissene Schichten, viele Stimmen.", text: ["Hinter jedem Abschlusskonzert steckt enorm viel Arbeit, die das Publikum nie sieht. Mit diesem Projekt wollte ich zeigen, wie viel Musikstudierende in ihren Master stecken. Ich habe vollständig analog gearbeitet und das Werk aus mehreren Schichten aufgebaut, die je für eine andere Phase ihrer Ausbildung stehen. Diese Schichten habe ich zerrissen, übereinandergelegt und wieder zusammengesetzt. So wird sichtbar, wie die Studierenden zusammenarbeiten, bevor etwas auf die Bühne kommt. Die gerissenen Kanten erinnern daran, dass ein Konzert nie nur ein Moment ist. Es ist das Ergebnis vieler Jahre."] },
+  "unwrapped": { format: "Bildserie", tools: "Photoshop,<br>Illustrator", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Verpackungscodes, gebrochen.", text: ["Dieses Projekt untersucht die typischen Formen verschiedener Getränke. Ich wollte herausfinden, wie gut wir ein Produkt allein an seiner Form erkennen, und habe jedes Getränk deshalb auf mehrere Arten gezeigt. Zuerst so, wie wir es aus dem Alltag kennen. Dann reduziert auf eine schwarz-weisse Silhouette. In der nächsten Version bleibt nur die vereinfachte Etikette übrig. Eine weitere zeigt die Inhaltsstoffe, weil viele gar nicht genau wissen, was sie trinken. Zum Schluss habe ich die Produkte vertauscht: Die Flasche behält ihre Form, übernimmt aber das Design eines anderen bekannten Getränks. Das zeigt, wie eng unsere Wahrnehmung an vertraute Formen gebunden ist und wie leicht sie sich täuschen lässt."] },
+  "center-of-gravity": { format: "Bildsequenzen", tools: "Layout,<br>Animation", collab: "Fachklasse<br>Grafik Luzern.",
+    sub: "Layout lenkt die Wahrnehmung.", text: ["In diesem Projekt habe ich getestet, wie Position und Grösse ein Layout verändern. Ich gestaltete mehrere Sequenzen aus fünf Bildern, nur mit schwarzen und weissen Quadraten. Ich drehte sie, teilte sie diagonal in Dreiecke und legte sie übereinander. Ausserdem arbeitete ich mit Negativraum, sodass die leeren Flächen ebenso zählten wie die gefüllten. Weil ich dieselben Formen von Bild zu Bild verschob, skalierte und drehte, konnte ich genau sehen, was eine einzelne Änderung bewirkt. Oft reichte eine kleine Verschiebung, damit die ganze Komposition anders wirkte. Mit nur zwei Farben und einfachen geometrischen Formen wurde das besonders deutlich."] },
+  "around-the-clock": { format: "Buch", tools: "InDesign,<br>Fotografie", collab: "Nach Christian<br>Marclays<br>The Clock.",
+    sub: "Ein Tag, viele Blicke.", text: ["Ausgangspunkt war Christian Marclays Film The Clock. Darin schneidet er unzählige Filmszenen, in denen eine Uhr zu sehen ist, zu einem 24-Stunden-Film zusammen. Nach dieser Idee bekam jede und jeder von uns eine Tageszeit, die an die vorherige anschloss. Dazu schrieben wir eine Geschichte und planten eine Serie aus sechs Bildern. Aus diesem Material gestaltete ich ein Drehbuch. Am rechten Rand jeder Seite läuft eine Zeitleiste durch das ganze Buch und verbindet die Bilder mit ihren Uhrzeiten. Zusammen ergeben unsere Geschichten einen ganzen Tag, ähnlich wie die vielen Fragmente in Marclays Film."] },
+};
+// data-de="…": the German version of an element's content; main.js swaps it in when the visitor picks DE
+const tr = (deHtml) => (deHtml == null ? "" : ` data-de="${esc(deHtml)}"`);
+const langBtn = `<button class="lang" type="button" data-lang-toggle aria-label="Sprache wechseln / switch language"><span data-l="en">EN</span><span data-l="de">DE</span></button>`;
+
 // The Würfel videos have a black frame where the photo was transparent (videos can't be).
 // Measured size of each video and how much black to cut off: [width, height, left, top, right, bottom]
 const VIDEO_CROP = {
@@ -59,7 +82,7 @@ const processBlock = (p) => {
   return `
   <div class="process">
     <button class="process__toggle" type="button" aria-expanded="false" aria-controls="process-${p.slug}">
-      <span class="process__label">Show the design process</span>
+      <span class="process__label" data-en="Show the design process" data-de="Gestaltungsprozess zeigen">Show the design process</span>
       <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 L24 21 L46 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     </button>
     <section class="process__body" id="process-${p.slug}" aria-label="Design process">
@@ -157,16 +180,16 @@ const head = (title, depth, desc = "Ann-Robin Egli — graphic design student fr
 const nav = (depth, current) => {
   const r = "../".repeat(depth);
   return `<nav class="nav" aria-label="Main">
-  <a href="${r}index.html">Gallery</a>
-  <a href="${r}about.html"${current === "about" ? ' aria-current="page"' : ""}>About me</a>
+  <a href="${r}index.html"${tr("Galerie")}>Gallery</a>
+  <span class="nav__end">${langBtn}<a href="${r}about.html"${current === "about" ? ' aria-current="page"' : ""}${tr("Über mich")}>About me</a></span>
 </nav>`;
 };
 const foot = (depth) => {
   const r = "../".repeat(depth);
   return `<footer class="foot">
   <span>© <span data-year>2026</span> Ann-Robin Egli</span>
-  <a href="${r}library.html">Archive</a>
-  <a href="${r}about.html">About me</a>
+  <a href="${r}library.html"${tr("Archiv")}>Archive</a>
+  <a href="${r}about.html"${tr("Über mich")}>About me</a>
   <a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a>
   <a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">Instagram</a>
 </footer>`;
@@ -212,21 +235,21 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
     <h1 class="text-page__title">${esc(p.title)}</h1>
     <div class="meta-l">
       <p>${p.year}</p>
-      <p>${esc(p.format)}</p>
-      <p>${p.tools}</p>
+      <p${tr(DE[p.slug]?.format)}>${esc(p.format)}</p>
+      <p${tr(DE[p.slug]?.tools)}>${p.tools}</p>
     </div>
     <div class="meta-r">
       <p>${esc(p.kind)}</p>
-      <p>${p.collab}</p>
+      <p${tr(DE[p.slug]?.collab)}>${p.collab}</p>
     </div>
     <div class="text-page__body">
-      <h2>${esc(p.sub)}</h2>
-${p.text.map((t) => `      <p>${esc(t)}</p>`).join("\n")}
+      <h2${tr(DE[p.slug]?.sub)}>${esc(p.sub)}</h2>
+${p.text.map((t, k) => `      <p${tr(DE[p.slug]?.text?.[k])}>${esc(t)}</p>`).join("\n")}
     </div>
   </article>
 ${processBlock(p)}
   <a class="next" href="${next.slug}.html">
-    <span class="next__label"><span>Next project — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5"/></svg></span>
+    <span class="next__label"><span${tr(`Nächstes Projekt — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}`)}>Next project — ${pad(((i + 1) % P.length) + 1)} / ${pad(P.length)}</span><svg class="arrow" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.5M11.5 1l5 5-5 5"/></svg></span>
     <span class="next__title">${esc(next.title)}</span>
     <img class="next__thumb" src="../${next.cover}" alt="" loading="lazy">
   </a>
@@ -245,13 +268,14 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 <body>
 <main class="home">
   ${giant(["Ann-Robin"])}
+  <div class="home__lang">${langBtn}</div>
   <h1 class="sr-only">Ann-Robin Egli — graphic design portfolio</h1>
   <div class="stage" data-stage>
     <div class="stage__inner"></div>
   </div>
   <div class="home__foot">
-    <span>Scroll to browse</span>
-    <span>Click a picture to open the project</span>
+    <span data-de="Scrollen zum Blättern">Scroll to browse</span>
+    <span data-de="Klicke auf ein Bild, um das Projekt zu öffnen">Click a picture to open the project</span>
   </div>
 </main>
 <script src="js/projects.js?v=${V}"></script>
@@ -265,9 +289,9 @@ w("library.html", `${head("Archive — Ann-Robin Egli", 0, undefined, undefined,
 <body>
 ${nav(0, "library")}
 <main class="library">
-  <h1 class="sr-only">Archive</h1>
-  ${giant(["Archive"])}
-  <div class="library__head"><span>Selected work, ${Math.min(...P.map((p) => p.year))}–${Math.max(...P.map((p) => p.year))}</span><span>${pad(P.length)} projects</span></div>
+  <h1 class="sr-only"${tr("Archiv")}>Archive</h1>
+  <div class="giant" aria-hidden="true"><span${tr("Archiv")}>Archive</span></div>
+  <div class="library__head"><span${tr(`Ausgewählte Arbeiten, ${Math.min(...P.map((p) => p.year))}–${Math.max(...P.map((p) => p.year))}`)}>Selected work, ${Math.min(...P.map((p) => p.year))}–${Math.max(...P.map((p) => p.year))}</span><span${tr(`${pad(P.length)} Projekte`)}>${pad(P.length)} projects</span></div>
   <ul class="list">
 ${P.map((p, i) => `    <li><a href="projects/${p.slug}.html" data-img="${p.cover}">
       <img class="list__thumb" src="${p.cover}" alt="" loading="lazy">
@@ -291,9 +315,9 @@ ${nav(0, "about")}
 <main>
   <section class="about-hero">
     <img src="img/about-portrait.webp" alt="Ann-Robin Egli sitting on the floor, leaning on one knee">
-    <h1 class="sr-only">About me</h1>
-    <div class="giant about-giant" aria-hidden="true"><span>About me</span></div>
-    <p class="about-hero__text">My name is Ann-Robin Egli. I am a 19-year-old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
+    <h1 class="sr-only"${tr("Über mich")}>About me</h1>
+    <div class="giant about-giant" aria-hidden="true"><span${tr("Über mich")}>About me</span></div>
+    <p class="about-hero__text"${tr("Ich heisse Ann-Robin Egli. Ich bin 19 Jahre alt und in der Ausbildung an der Fachklasse Grafik in Luzern. Ich liebe Bücher, Gedrucktes und die kleinen Dinge im Alltag: Corner Shops, handgeschriebene Schilder, Stempel und Übriggebliebenes. In meiner Arbeit verbinde ich Editorial Design, Typografie und Fotografie.")}>My name is Ann-Robin Egli. I am a 19-year-old graphic design student from Switzerland, currently at the Fachklasse Grafik in Luzern. I love books, printed matter and the little things in everyday life: corner shops, handwritten signs, stamps and leftovers. In my work I combine editorial design, typography and photography.</p>
     <dl class="about-hero__contact">
       <dt>Mail:</dt><dd><a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a></dd>
       <dt>Instagram:</dt><dd><a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">@r3d_sketch</a></dd>
@@ -316,12 +340,12 @@ ${["", "about.html", "library.html", ...P.map((p) => `projects/${p.slug}.html`)]
 w("404.html", `${head("Page not found — Ann-Robin Egli", 0).replace('href="css/', 'href="' + SITE + 'css/').replace("<head>", '<head>\n<meta name="robots" content="noindex">')}
 <body>
 <nav class="nav" aria-label="Main">
-  <a href="${SITE}">Gallery</a>
-  <a href="${SITE}about.html">About me</a>
+  <a href="${SITE}"${tr("Galerie")}>Gallery</a>
+  <span class="nav__end">${langBtn}<a href="${SITE}about.html"${tr("Über mich")}>About me</a></span>
 </nav>
 <main class="notfound">
   <div class="giant" aria-hidden="true"><span>404</span></div>
-  <h1 class="notfound__text">This page does not exist. <a href="${SITE}">Back to the projects</a></h1>
+  <h1 class="notfound__text"${tr(`Diese Seite gibt es nicht. <a href="${SITE}">Zurück zu den Projekten</a>`)}>This page does not exist. <a href="${SITE}">Back to the projects</a></h1>
 </main>
 <script src="${SITE}js/main.js?v=${V}"></script>
 </body>

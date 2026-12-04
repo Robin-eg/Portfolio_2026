@@ -3,6 +3,30 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
 
+  /* ---------- Language: English (default) or German ---------- */
+  // elements with data-de="…" get their German text swapped in; the English one is kept in data-en
+  let lang = "en";
+  try { lang = localStorage.getItem("lang") === "de" ? "de" : "en"; } catch (e) {}
+  const L = (en, de) => (lang === "de" ? de : en);
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-de]").forEach((el) => {
+      if (el.dataset.en == null) el.dataset.en = el.innerHTML;
+      const html = lang === "de" ? el.dataset.de : el.dataset.en;
+      if (el.innerHTML !== html) el.innerHTML = html;
+    });
+    document.querySelectorAll("[data-l]").forEach((s) => s.classList.toggle("is-on", s.dataset.l === lang));
+    document.querySelectorAll("[data-lang-toggle]").forEach((b) => b.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln"));
+  }
+  applyLang();
+  document.querySelectorAll("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => {
+    lang = lang === "de" ? "en" : "de";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    applyLang();
+    fitGiant();
+    tightenText();
+  }));
+
   /* ---------- Giant blurred words: fit each line to the screen width ---------- */
   const inkCtx = document.createElement("canvas").getContext("2d");
   // where the visible letters sit inside a line box with line-height 1 (in px, for a given size)
@@ -148,19 +172,6 @@
 
   const keyFree = (e) => !(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) && !e.target.closest("input, textarea, select, [contenteditable]");
 
-  /* ---------- Menu: slides away while you scroll down, comes back when you scroll up ---------- */
-  const navEl = document.querySelector(".nav");
-  if (navEl) {
-    let lastY = scrollY;
-    addEventListener("scroll", () => {
-      const y = scrollY;
-      if (Math.abs(y - lastY) < 6) return;
-      navEl.classList.toggle("nav--away", y > lastY && y > 80);
-      lastY = y;
-    }, { passive: true });
-    navEl.addEventListener("focusin", () => navEl.classList.remove("nav--away"));
-  }
-
   /* ---------- HOME: card stacks that move only when you scroll ---------- */
   const stage = document.querySelector("[data-stage]");
   if (stage && window.PROJECTS) {
@@ -195,9 +206,10 @@
     };
 
     // on touch screens the hint says swipe instead of scroll
-    if (!finePointer) document.querySelectorAll(".home__foot span").forEach((el) => {
-      el.firstChild && el.firstChild.nodeType === 3 && (el.firstChild.textContent = el.firstChild.textContent.replace("Scroll to browse", "Swipe to browse"));
-    });
+    if (!finePointer) {
+      const first = document.querySelector(".home__foot span");
+      if (first) { first.dataset.en = "Swipe to browse"; first.dataset.de = "Wischen zum Blättern"; applyLang(); }
+    }
 
     let target = 0, pos = 0;
     let px = -1, py = -1, hovered = null;   // pointer position for the card hover
@@ -447,7 +459,7 @@
 
     // click a picture to see it big (a drag only scrolls the row)
     imgs.forEach((im, i) => {
-      im.addEventListener("pointerenter", () => showLabel("Click to enlarge"));
+      im.addEventListener("pointerenter", () => showLabel(L("Click to enlarge", "Klicken zum Vergrössern")));
       im.addEventListener("pointerleave", hideLabel);
       im.addEventListener("click", () => { if (!moved) { hideLabel(); lightbox.open(bigList(), i); } });
     });
@@ -556,7 +568,9 @@
     btn.addEventListener("click", () => {
       const open = box.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", open);
-      label.textContent = open ? "Hide the design process" : "Show the design process";
+      label.dataset.en = open ? "Hide the design process" : "Show the design process";
+      label.dataset.de = open ? "Gestaltungsprozess ausblenden" : "Gestaltungsprozess zeigen";
+      applyLang();
       if (open) setTimeout(() => box.querySelector(".process__grid").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
       else box.querySelectorAll("video").forEach((v) => v.pause());
     });
