@@ -138,7 +138,7 @@ p { margin: 0 0 1em; }
 }
 
 .card {
-  --w: min(37.3vw, 76svh * 0.75);
+  --w: min(37.3vw, 76svh * 0.75, 490px);
   transition: left 0.7s var(--ease-out), right 0.7s var(--ease-out), margin 0.7s var(--ease-out), visibility 0s;
   position: absolute;
   top: calc(50% + 6svh);
@@ -158,8 +158,8 @@ p { margin: 0 0 1em; }
   pointer-events: none;
   user-select: none;
 }
-.card--left  { left: 4.8vw; }
-.card--right { right: 4.8vw; }
+.card--left  { left: max(4.8vw, 50% - var(--w) * 1.5); }
+.card--right { right: max(4.8vw, 50% - var(--w) * 1.5); }
 
 .card.is-hover, .card:focus-visible { filter: brightness(1.04); }
 
