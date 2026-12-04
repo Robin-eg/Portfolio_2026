@@ -46,23 +46,16 @@ const VIDEO_CROP = {
 // Design process pictures (img/process/<slug>-NN.jpg) and their sizes
 let PROCESS = {};
 try { PROCESS = JSON.parse(fs.readFileSync(path.join(OUT, "img/process/sizes.json"), "utf8")); } catch (e) {}
-// Like a layout sheet: wide pictures get a full row, two upright ones share a row, a single upright one sits centred
 const processBlock = (p) => {
   const files = Object.keys(PROCESS).filter((f) => f.startsWith(p.slug + "-")).sort();
   if (!files.length) return "";
-  const wide = (f) => PROCESS[f][0] / PROCESS[f][1] > 1.15;
   // .mp4 files play as short silent loops; the .jpg with the same name is shown until the video starts
   const media = (f, k) => /\.mp4$/.test(f)
     ? `<video src="../img/process/${f}" poster="../img/process/${f.replace(/\.mp4$/, ".jpg")}" muted loop playsinline preload="none" aria-label="${esc(p.title)} — process ${k + 1}" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}"></video>`
     : `<img src="../img/process/${f}" alt="${esc(p.title)} — process ${k + 1}" loading="lazy" draggable="false" style="aspect-ratio:${PROCESS[f][0]} / ${PROCESS[f][1]}">`;
   const fig = (f, k, cls) => `<figure class="process__item process__item--${cls}">${media(f, k)}</figure>`;
-  const out = [];
-  for (let k = 0; k < files.length; k++) {
-    const f = files[k], g = files[k + 1];
-    if (wide(f)) out.push(fig(f, k, "full"));
-    else if (g && !wide(g)) { out.push(fig(f, k, "half"), fig(g, k + 1, "half")); k++; }
-    else out.push(fig(f, k, "single"));
-  }
+  // one column: every picture the full width of the column, one under the other
+  const out = files.map((f, k) => fig(f, k, "full"));
   return `
   <div class="process">
     <button class="process__toggle" type="button" aria-expanded="false" aria-controls="process-${p.slug}">
