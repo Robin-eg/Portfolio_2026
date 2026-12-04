@@ -637,6 +637,10 @@ p { margin: 0 0 1em; }
   height: calc(100% + 28px);
 }
 
+/* Next project picture: never catches the mouse, and the footer links sit well below it */
+.next__thumb { pointer-events: none; }
+main:has(> .next) + .foot { padding-top: 64px; }
+
 /* Next project: the small arrow matches the gallery button arrows */
 .next__label { align-items: center; }
 
