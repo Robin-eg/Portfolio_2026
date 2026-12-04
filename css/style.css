@@ -239,6 +239,8 @@ p { margin: 0 0 1em; }
 }
 .gallery__item--video, .gallery__item--crop { position: relative; overflow: hidden; }
 .gallery__item video { display: block; position: absolute; max-width: none; }
+/* videos that are not cropped: as tall as the row, width from the video itself */
+.gallery__item--video:not([style]) video { position: static; height: 100%; width: auto; }
 .gallery__item--crop img { position: absolute; max-width: none; }
 .gallery__item img {
   height: 100%;
