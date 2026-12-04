@@ -693,3 +693,6 @@ main:has(> .next) + .foot { padding-top: 64px; }
 .notfound .giant { top: 50%; transform: translateY(-50%); font-size: 40vw; line-height: 1; }
 .notfound__text { position: relative; z-index: 1; margin: 0; font: inherit; text-align: center; background: var(--bg); padding: 8px 14px; }
 .notfound__text a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Center of Gravity: the second column starts with the "Projekt 1" sketch (picture 6) */
+#process-center-of-gravity .process__item:nth-child(6) { break-before: column; -webkit-column-break-before: always; }
