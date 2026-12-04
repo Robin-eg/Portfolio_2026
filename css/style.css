@@ -170,13 +170,13 @@ p { margin: 0 0 1em; }
   display: flex; justify-content: center; align-items: end; gap: 20px;
   text-align: center;
   font-size: inherit;            /* same size as the other small text (nav, project info) */
-  color: #fff;
-  mix-blend-mode: difference;   /* stays readable over the pictures */
+  color: #000;
   pointer-events: none;
   animation: foot-in 0.9s ease 3s both;   /* shows up after a few seconds */
 }
 .home__foot { flex-direction: column; align-items: center; gap: 2px; line-height: 1.3; }
-.home__foot > span { opacity: 0.7; }
+.home__foot > span { transition: opacity 0.2s ease; }
+.home__foot.is-gone > span { opacity: 0; }
 @keyframes foot-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Cursor label (home + library) */
@@ -651,7 +651,7 @@ p { margin: 0 0 1em; }
 }
 
 /* Scroll hint: the same arrow as the process toggle, bottom centre of the first screen.
-   It fades in after a few seconds and disappears once you scroll. */
+   Visible from the start; it disappears (as fast as the home hint) once you scroll. */
 .scroll-hint {
   position: fixed; z-index: 40;
   left: 50%; top: calc(100svh - 64px);
@@ -659,7 +659,7 @@ p { margin: 0 0 1em; }
   padding: 12px; background: none; border: 0; cursor: pointer;
   color: #fff; mix-blend-mode: difference;
   opacity: 0; pointer-events: none;
-  transition: opacity 0.8s;
+  transition: opacity 0.2s ease;
 }
 .scroll-hint.is-on { opacity: 1; pointer-events: auto; }
 .scroll-hint svg { display: block; animation: hint-bob 2.2s ease-in-out infinite; }

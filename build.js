@@ -245,7 +245,6 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
   <div class="home__foot">
     <span>Scroll to browse</span>
     <span>Click a picture to open the project</span>
-    <span><a href="library.html" style="pointer-events:auto;text-decoration:underline">All ${P.length} projects</a></span>
   </div>
 </main>
 <script src="js/projects.js?v=${V}"></script>
@@ -291,6 +290,9 @@ ${nav(0, "about")}
       <dt>Mail:</dt><dd><a href="mailto:ar.egli@gmx.ch">ar.egli@gmx.ch</a></dd>
       <dt>Instagram:</dt><dd><a href="https://www.instagram.com/r3d_sketch/" target="_blank" rel="noopener">@r3d_sketch Design</a></dd>
     </dl>
+    <button class="scroll-hint" type="button" aria-label="Scroll down to the text">
+      <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 L24 21 L46 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
   </section>
 
 </main>
