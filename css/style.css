@@ -324,6 +324,7 @@ p { margin: 0 0 1em; }
 .meta-l { grid-column: 1; text-align: right; }
 .meta-r { grid-column: 3; max-width: 13em; }
 .meta-l p, .meta-r p { margin: 0; }
+.meta-r p:first-child { white-space: nowrap; }   /* the project / course name always stays on one line */
 
 .text-page__body {
   grid-column: 3;
