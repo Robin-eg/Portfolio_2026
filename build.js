@@ -157,7 +157,7 @@ const head = (title, depth, desc = "Ann-Robin Egli — graphic design student fr
 const nav = (depth, current) => {
   const r = "../".repeat(depth);
   return `<nav class="nav" aria-label="Main">
-  <a href="${r}index.html"${current === "gallery" ? ' aria-current="page" class="nav__here"' : ""}>Gallery</a>
+  <a href="${r}index.html">Gallery</a>
   <a href="${r}about.html"${current === "about" ? ' aria-current="page"' : ""}>About me</a>
 </nav>`;
 };
@@ -243,16 +243,13 @@ ${foot(1)}
 // ---- home ----
 w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
 <body>
-${nav(0, "gallery")}
 <main class="home">
-  ${giant(["Gallery"])}
-  ${giant(["Ann-Robin"], 0, "giant--bottom")}
+  ${giant(["Ann-Robin"])}
   <h2 class="sr-only">Ann-Robin Egli — selected projects</h2>
   <div class="stage" data-stage>
     <div class="stage__inner"></div>
   </div>
   <div class="home__foot">
-    <span><strong>Ann-Robin Egli</strong> — Graphic design student, Luzern (CH)</span>
     <span>Scroll to browse · Click a picture to open the project · <a href="library.html" style="pointer-events:auto;text-decoration:underline">All ${P.length} projects</a></span>
   </div>
 </main>

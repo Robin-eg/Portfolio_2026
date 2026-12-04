@@ -60,22 +60,6 @@
         });
       }
       // phones: the letters of the first line touch the top of the screen exactly
-      // home: the bottom word sits right above the small footer text
-      else if (g.classList.contains("giant--bottom")) {
-        g.style.marginBottom = "0px";
-        const s = spans[0], cs = getComputedStyle(s);
-        inkCtx.font = `${cs.fontWeight} ${sizes[0]}px ${cs.fontFamily}`;
-        const m = inkCtx.measureText(s.textContent.toUpperCase());
-        const lh = parseFloat(cs.lineHeight) || sizes[0];
-        const r = s.getBoundingClientRect();
-        const inkBottom = r.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent + m.actualBoundingBoxDescent;
-        // the small footer text sits underneath the name, so the name's letters end just above it
-        const foot = g.parentElement.querySelector(".home__foot");
-        const footSpace = foot ? g.parentElement.getBoundingClientRect().bottom - foot.getBoundingClientRect().top : 0;
-        const above = phone ? 14 : 18;   // space between the name and the small text
-        g.style.marginBottom = `${-(g.getBoundingClientRect().bottom - inkBottom) + footSpace + above}px`;
-        return;
-      }
       else {
         g.style.marginTop = "0px";
         if (matchMedia("(max-width: 820px)").matches && spans[0]) {
