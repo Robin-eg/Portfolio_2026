@@ -210,7 +210,7 @@ ${p.gallery.map((src, k) => /\.mp4(#|$)/.test(src)
       <p${tr(DE[p.slug]?.tools)}>${p.tools}</p>
     </div>
     <div class="meta-r">
-      <p${tr({ Solitary: "Einzelarbeit", Collaboration: "Kollaboration" }[p.kind])}>${esc(p.kind)}</p>
+      <p${tr({ Solitary: "Eigenarbeit", Collaboration: "Kollaboration" }[p.kind])}>${esc(p.kind)}</p>
       <p${tr(DE[p.slug]?.collab)}>${p.collab}</p>
     </div>
     <div class="text-page__body">
