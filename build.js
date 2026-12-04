@@ -243,7 +243,9 @@ w("index.html", `${head("Ann-Robin Egli — Graphic Design Portfolio", 0)}
     <div class="stage__inner"></div>
   </div>
   <div class="home__foot">
-    <span>Scroll to browse · Click a picture to open the project · <a href="library.html" style="pointer-events:auto;text-decoration:underline">All ${P.length} projects</a></span>
+    <span>Scroll to browse</span>
+    <span>Click a picture to open the project</span>
+    <span><a href="library.html" style="pointer-events:auto;text-decoration:underline">All ${P.length} projects</a></span>
   </div>
 </main>
 <script src="js/projects.js?v=${V}"></script>

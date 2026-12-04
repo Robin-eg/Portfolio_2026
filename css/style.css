@@ -138,10 +138,10 @@ p { margin: 0 0 1em; }
 }
 
 .card {
-  --w: min(31vw, 64svh * 0.75);
+  --w: min(37.3vw, 76svh * 0.75);
   transition: left 0.7s var(--ease-out), right 0.7s var(--ease-out), margin 0.7s var(--ease-out), visibility 0s;
   position: absolute;
-  top: 50%;
+  top: calc(50% + 6svh);
   width: var(--w);
   aspect-ratio: 3 / 4;
   margin-top: calc(var(--w) * -0.62);
@@ -175,6 +175,7 @@ p { margin: 0 0 1em; }
   pointer-events: none;
   animation: foot-in 0.9s ease 3s both;   /* shows up after a few seconds */
 }
+.home__foot { flex-direction: column; align-items: center; gap: 2px; line-height: 1.3; }
 .home__foot > span { opacity: 0.7; }
 @keyframes foot-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -546,7 +547,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Phone: one centered card stack ---------- */
 @media (max-width: 640px) {
-  .card { --w: min(66vw, 44svh * 0.75); }
+  .card { --w: min(66vw, 44svh * 0.75); top: 50%; }
   .stage { perspective-origin: 50% 18%; }   /* cards behind peek out above */
   .card--left { left: 50%; margin-left: calc(var(--w) / -2); }
   .card--right {
