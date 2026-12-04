@@ -543,7 +543,7 @@
     addEventListener("scroll", () => {
       hint.classList.remove("is-on");
       clearTimeout(idle);
-      idle = setTimeout(show, 1500);
+      idle = setTimeout(show, 750);
     }, { passive: true });
     // centre a set of elements on the screen: the same space above and below
     const centre = (els) => {
