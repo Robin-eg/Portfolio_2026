@@ -60,24 +60,6 @@
         });
       }
       // home on larger screens: the name is only so big that the pictures cover the lower half of its letters
-      else if (g.closest(".home") && !phone && spans[0]) {
-        const home = g.closest(".home"), H = home.clientHeight;
-        const cardW = Math.min(0.373 * innerWidth, 0.76 * H * 0.75);   // same as the .card width in the CSS
-        const cardTop = H / 2 - 0.62 * cardW;                            // top edge of the pictures
-        const s = spans[0], cs = getComputedStyle(s);
-        inkCtx.font = `${cs.fontWeight} 100px ${cs.fontFamily}`;
-        const m = inkCtx.measureText(s.textContent.toUpperCase());
-        const inkPer100 = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-        const size = Math.min(sizes[0], (2 * cardTop / inkPer100) * 100);   // letters end at twice the picture top
-        s.style.cssText = `font-size:${size}px`;
-        // the top of the letters sits on the top edge of the screen
-        g.style.marginTop = "0px";
-        inkCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-        const m2 = inkCtx.measureText(s.textContent.toUpperCase());
-        const lh = parseFloat(getComputedStyle(s).lineHeight) || size;
-        const inkTop = s.getBoundingClientRect().top + scrollY + (lh - (m2.fontBoundingBoxAscent + m2.fontBoundingBoxDescent)) / 2 + m2.fontBoundingBoxAscent - m2.actualBoundingBoxAscent;
-        g.style.marginTop = `${-inkTop}px`;
-      }
       // phones: the letters of the first line touch the top of the screen exactly
       else {
         g.style.marginTop = "0px";

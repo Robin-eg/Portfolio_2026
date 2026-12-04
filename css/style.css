@@ -138,7 +138,7 @@ p { margin: 0 0 1em; }
 }
 
 .card {
-  --w: min(37.3vw, 76svh * 0.75);
+  --w: min(31vw, 64svh * 0.75);
   transition: left 0.7s var(--ease-out), right 0.7s var(--ease-out), margin 0.7s var(--ease-out), visibility 0s;
   position: absolute;
   top: 50%;
