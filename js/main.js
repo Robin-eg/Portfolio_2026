@@ -312,7 +312,7 @@
     // the hint fades away as soon as the visitor starts browsing,
     // and comes back when they have not scrolled for a while
     const foot = document.querySelector(".home__foot");
-    const HINT_IDLE_MS = 4000;
+    const HINT_IDLE_MS = 2000;
     let hintTimer = 0;
     const hideHint = () => {
       if (!foot) return;
