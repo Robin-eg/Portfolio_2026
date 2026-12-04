@@ -309,9 +309,17 @@
       if (c) { e.preventDefault(); c.click(); }
     });
 
-    // the hint fades away as soon as the visitor starts browsing
+    // the hint fades away as soon as the visitor starts browsing,
+    // and comes back when they have not scrolled for a while
     const foot = document.querySelector(".home__foot");
-    const hideHint = () => foot && foot.classList.add("is-gone");
+    const HINT_IDLE_MS = 4000;
+    let hintTimer = 0;
+    const hideHint = () => {
+      if (!foot) return;
+      foot.classList.add("is-gone");
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => foot.classList.remove("is-gone"), HINT_IDLE_MS);
+    };
 
     const nudge = (amount, reach = 1.5) => {
       if (!amount) return;
