@@ -6,7 +6,7 @@ window.PROJECTS = [
     "cover": "img/covers/im-perfect.jpg"
   },
   {
-    "title": "Cornerstones",
+    "title": "Around the Corner",
     "url": "projects/cornerstones.html",
     "cover": "img/covers/cornerstones.jpg"
   },
